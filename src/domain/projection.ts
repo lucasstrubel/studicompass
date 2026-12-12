@@ -11,7 +11,12 @@ import type {
 } from "./types";
 import { compare, format, next, semesterNumber } from "./terms";
 import { passedModuleRecords, targetEcts, usedAttempts } from "./progress";
-import { nextOfferingTerm, trafficLight } from "./rules";
+import {
+  ATTEMPT_RULE,
+  FOUNDATION_RULE,
+  nextOfferingTerm,
+  trafficLight,
+} from "./rules";
 
 /** Return the calendar semester at a one-based curriculum position. */
 function curriculumTerm(start: Term, semester: number): Term {
@@ -318,12 +323,14 @@ function calculate(
       ruleId:
         projectShift > 0 ? "DR-11" : internshipShift > 0 ? "DR-6" : "DR-4",
     });
-  if (openFoundationAfterTerm >= 3)
+  const { maxOpenFoundation } = FOUNDATION_RULE;
+  if (openFoundationAfterTerm >= maxOpenFoundation)
     consequences.push({
       id: "foundation-limit",
-      severity: openFoundationAfterTerm > 3 ? "critical" : "tight",
+      severity:
+        openFoundationAfterTerm > maxOpenFoundation ? "critical" : "tight",
       title:
-        openFoundationAfterTerm > 3
+        openFoundationAfterTerm > maxOpenFoundation
           ? "Grenze überschritten"
           : "Grenze erreicht",
       detail: `${openFoundationAfterTerm} Prüfungen der Bachelorvorprüfung sind nach diesem Semester offen. Für Prüfungen des Hauptstudiums dürfen höchstens drei fehlen.`,
@@ -390,7 +397,7 @@ export function projectPlan(
         )
           ? 1
           : 0) >=
-        3,
+        ATTEMPT_RULE.maxAttempts,
   );
   if (blocked.length > 0) {
     // Validate moves even when an unrelated module already blocks the prognosis.
@@ -450,7 +457,7 @@ export function projectPlan(
         severity: "critical",
         title: `${module.title}: Prüfungsversuche ausgeschöpft`,
         detail:
-          "Drei Prüfungsversuche sind genutzt. Ein weiterer regulärer Versuch ist nicht vorgesehen. Praxis- und Abschlusstermin sind offen; kläre das weitere Vorgehen mit dem Zentrale Prüfungsverwaltung.",
+          "Drei Prüfungsversuche sind genutzt. Ein weiterer regulärer Versuch ist nicht vorgesehen. Praxis- und Abschlusstermin sind offen; kläre das weitere Vorgehen mit der Zentralen Prüfungsverwaltung.",
         ruleId: "DR-8",
       })),
     };

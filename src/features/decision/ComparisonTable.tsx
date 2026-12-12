@@ -9,6 +9,7 @@ import type {
   Rule,
   Term,
 } from "@/domain/types";
+import { ATTEMPT_RULE } from "@/domain/rules";
 import { format } from "@/domain/terms";
 import { cn } from "@/lib/utils";
 
@@ -194,7 +195,9 @@ export function ComparisonTable({
   const baseId = useId();
   const [openRows, setOpenRows] = useState<string[]>([]);
   const target = outcomes[0]?.targetEndOfTerm ?? 0;
-  const maxAttempts = Number(rules["DR-8"]?.params.maxAttempts ?? 3);
+  const maxAttempts = Number(
+    rules["DR-8"]?.params.maxAttempts ?? ATTEMPT_RULE.maxAttempts,
+  );
   const tableRows = rows(module, currentTerm, target, maxAttempts);
   const toggle = (id: string) =>
     setOpenRows((current) =>

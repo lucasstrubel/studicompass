@@ -1,4 +1,9 @@
 import { LOAD_RULE } from "@/domain/load";
+import {
+  ATTEMPT_RULE,
+  FOUNDATION_RULE,
+  TRAFFIC_LIGHT_RULE,
+} from "@/domain/rules";
 import type { Citation, Rule } from "@/domain/types";
 
 /** Studien- und Prüfungsordnung, nichtamtliche Lesefassung; verbindlich sind die Originalfassungen. */
@@ -50,10 +55,10 @@ export const rules: Rule[] = [
   rule(
     "DR-3",
     ownRule(
-      "Bis 6 ECTS im Plan, 7–23 knapp, ab 24 kritisch; verschobene Meilensteine sind kritisch.",
+      `Bis ${TRAFFIC_LIGHT_RULE.onTrackMaxDeficit} ECTS im Plan, ${TRAFFIC_LIGHT_RULE.onTrackMaxDeficit + 1}–${TRAFFIC_LIGHT_RULE.criticalMinDeficit - 1} knapp, ab ${TRAFFIC_LIGHT_RULE.criticalMinDeficit} kritisch; verschobene Meilensteine sind kritisch.`,
     ),
     undefined,
-    { onTrackMaxDeficit: 6, criticalMinDeficit: 24 },
+    { ...TRAFFIC_LIGHT_RULE },
   ),
   rule(
     "DR-4",
@@ -88,7 +93,7 @@ export const rules: Rule[] = [
       "Prüfungen des Hauptstudiums darfst du ablegen, wenn zur Bachelorvorprüfung höchstens drei Prüfungsleistungen fehlen. Weitere Ausnahmen genehmigt der Prüfungsausschuss.",
     ),
     "o-pa",
-    { maxOpenFoundation: 3 },
+    { ...FOUNDATION_RULE },
   ),
   rule(
     "DR-8",
@@ -97,7 +102,7 @@ export const rules: Rule[] = [
       "Eine nicht bestandene Prüfung kannst du zweimal wiederholen, also höchstens dreimal ablegen. Ein Viertversuch ist nicht möglich.",
     ),
     "o-pa",
-    { maxAttempts: 3 },
+    { ...ATTEMPT_RULE },
   ),
   rule(
     "DR-9",
