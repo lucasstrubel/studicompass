@@ -55,6 +55,6 @@ Wir liefern StudiCompass als statische Single-Page-App aus und betreiben weder S
 
 ## Bezug
 
-- Code: [`vercel.json`](../../vercel.json), [`src/store/demo-store.ts`](../../src/store/demo-store.ts) (`persist`, `safeStorage`, `migrate`), [`src/config/demo.ts`](../../src/config/demo.ts) (`DATA_VERSION`, `DEMO_STORAGE_KEY`)
+- Code: [`vercel.json`](../../vercel.json), [`src/store/demo-store.ts`](../../src/store/demo-store.ts) (`persist`, `migrate`), [`src/store/persistence.ts`](../../src/store/persistence.ts) (`safeStorage`, `readPersisted`), [`src/config/demo.ts`](../../src/config/demo.ts) (`DATA_VERSION`, `DEMO_STORAGE_KEY`)
 - Tests: `e2e/hero-flow.e2e.ts` („stays on its own origin“), [`demo-store.test.ts`](../../src/store/demo-store.test.ts) (Persistenz, Migration), [`preferences.test.ts`](../../src/store/preferences.test.ts)
 - Dokumentation: [arc42, Abschnitte 2, 7, 8.2](../architektur/arc42.md), [TECHNIK.md](../TECHNIK.md) („Deployment“)

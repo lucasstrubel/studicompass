@@ -5,8 +5,10 @@ Details zu Daten, Architektur, Gestaltung und Tests. Den Einstieg gibt das [READ
 ## Unit-Tests, Überdeckung und Architekturtest
 
 - Vorgehen, Stufen und Endekriterien beschreibt das [Testkonzept](testkonzept.md).
-- `npm run coverage` misst Anweisungs-, Zweig-, Funktions- und Zeilenüberdeckung mit V8 (`@vitest/coverage-v8`). Die Schwellen stehen in `vite.config.ts` (gesamt 90/80/85/90 %, `src/domain` 97/90/100/97 %); darunter schlägt der Befehl fehl. Der HTML-Bericht liegt danach unter `coverage/index.html` und wird nicht eingecheckt. CI führt den Befehl nach `npm run check` aus, danach `npm audit --audit-level=high`.
-- `src/architecture.test.ts` prüft die Schichtenregeln und „jetzt nur aus `DEMO_NOW`“ als normalen Vitest-Test. Bekannte Verstöße stehen in `KNOWN_VIOLATIONS`; ein Eintrag, der nicht mehr vorkommt, lässt den Test fehlschlagen.
+- `npm run coverage` misst Anweisungs-, Zweig-, Funktions- und Zeilenüberdeckung mit V8 (`@vitest/coverage-v8`). Die Schwellen stehen in `vite.config.ts` (gesamt 90/82/88/91 %, `src/domain` 99/96/100/99 %); darunter schlägt der Befehl fehl. Der HTML-Bericht liegt danach unter `coverage/index.html` und wird nicht eingecheckt. CI führt den Befehl nach `npm run check` aus, danach `npm audit --audit-level=high`.
+- `src/architecture.test.ts` prüft die Schichtenregeln, „jetzt nur aus `DEMO_NOW`“, dass die Oberfläche aus `src/services` nur Typen nimmt, und dass kein Modul Teil eines Importzyklus ist (Typ-Importe eingeschlossen), als normalen Vitest-Test. Bekannte Verstöße stünden in `KNOWN_VIOLATIONS`; die Liste ist seit dem 12.12.2026 leer und darf nur schrumpfen. Ein Eintrag, der nicht mehr vorkommt, lässt den Test fehlschlagen.
+- `npm run mutation` startet den Mutationstest mit Stryker für `src/domain` (`stryker.config.json`). Er nutzt eine eigene, schlanke Vitest-Konfiguration ohne jsdom (`vitest.domain.config.ts`) und dauert lokal etwa vier Minuten. Unter einem Mutation Score von 94 % (`thresholds.break`) endet er mit Fehler. Der HTML-Bericht liegt danach unter `reports/mutation/index.html` (nicht eingecheckt). In CI läuft er als eigener Workflow `mutation.yml`, wenn sich Fachlogik, Daten oder Testdaten ändern; er ist keine Pflichtprüfung. Stand und Auswertung: [Testkonzept, Abschnitt 11](testkonzept.md#11-wirksamkeit-der-tests-mutationstest).
+- Der Usability-Test ist nicht automatisiert; Leitfaden und Beobachtungsbogen stehen in [usability-test.md](usability-test.md).
 - Dateien `*.boundaries.test.ts` enthalten Testfälle aus Äquivalenzklassen und Grenzwerten; die Klassennamen (g1, u1 …) verweisen auf die [Qualitäts-Übung](uebungen/qualitaet.md). `*.spec.ts` sind Abnahmetests aus der Fachspezifikation.
 
 ## End-to-End-Tests
@@ -21,10 +23,10 @@ Details zu Daten, Architektur, Gestaltung und Tests. Den Einstieg gibt das [READ
 
 - `src/data/` enthält die Demodaten. Regeln stammen aus der StuPO Bachelor der TH Mannheim (Fassung ab 01.09.2026, nichtamtliche Lesefassung, § 56 für UIB) und nennen ihren Paragraphen, Module aus dem [Modulhandbuch UIB](https://module.informatik.th-mannheim.de/UIB). Noten, Termine, Mails und Kontaktdaten sind erfunden; eigene Rechenregeln bleiben mit `verified: false` als „Beispiel“ gekennzeichnet.
 - Sechs Services laden POS, Moodle, Mail, Website, Regelwerk und Assistent unabhängig voneinander. Die Mocks warten 500 ms; `FLAGS.simulateErrors` in `src/config/demo.ts` aktiviert Fehler. Es gibt keine Hochschul-Requests.
-- `src/store/demo-store.ts` hält Ladezustände, Einstellungen und Simulationen. `hydrate()` lädt die Daten, `retry()` wiederholt einen einzelnen Service. Unter `/_ui` lassen sich Ladezustände und Fehler beobachten; Übersicht, Folgen-Check und Studienverlauf zeigen sie je Kanal (Phase 3).
+- Der Store besteht seit dem 12.12.2026 aus Slices: `src/store/demo-store.ts` setzt sie zusammen und konfiguriert `persist`; `slices/resources.ts` hält Ladezustände (`hydrate()` lädt die Daten, `retry()` wiederholt einen einzelnen Service), `slices/simulation.ts` Abmeldung, „Ich trete an“, Snapshot und Was-wäre-wenn, `slices/assistant.ts` den Gesprächsverlauf, `slices/preferences.ts` Einstellungen, Profil und Lesestatus, `slices/own-entries.ts` Notizen, Kurs-Links, Prüfungsvorleistungen und eigene Termine. `state.ts` enthält den Typ `DemoState`, `persistence.ts` Lesen und Prüfen gespeicherter Stände, `validation.ts` die Grenzen eigener Einträge. Unter `/_ui` lassen sich Ladezustände und Fehler beobachten; Übersicht, Folgen-Check und Studienverlauf zeigen sie je Kanal (Phase 3).
 - `src/store/selectors.ts` liefert akademischen Zustand, Studienstand, Prognose, Postfach, Fristen und Benachrichtigungen. Berechnete Selektoren liefern bei unverändertem Store stabile Referenzen für React.
 - Abmeldung speichert einen Snapshot; `undo()` stellt ihn wieder her, auch nach einem Neuladen. Was-wäre-wenn bleibt temporär. Nutzeränderungen werden unter `DEMO_STORAGE_KEY` gespeichert und durch `resetDemo()` zurückgesetzt. Nach Änderungen an den Beispieldaten `DATA_VERSION` erhöhen. Version 4 (P5-15: Zuständigkeiten und A-09) übernimmt Einstellungen, Simulationen und gültige eigene Einträge aus Version 2 und 3 additiv; ältere Datenversionen werden verworfen. Der Profilname ersetzt nur die Anzeige, nicht die POS-Daten oder akademische Berechnungen. Der Gesprächsverlauf des Assistenten (`assistantThread`) liegt nur im Speicher; `resetDemo()` leert ihn.
-- `src/domain/` enthält ausschließlich reine TypeScript-Berechnungen. Nach drei Fehlversuchen wird die Prognose blockiert; zukünftige Praxis- und Abschlusstermine bleiben offen.
+- `src/domain/` enthält ausschließlich reine TypeScript-Berechnungen. Nach drei Fehlversuchen wird die Prognose blockiert; zukünftige Praxis- und Abschlusstermine bleiben offen. Die Zahlen der Regeln (Ampel DR-3, offene Grundlagenprüfungen DR-7, Versuche DR-8, Belastung DR-10) stehen als Konstanten in der Fachlogik; `src/data/rules.ts` bildet Parameter und Text daraus ([ADR 0007](adr/0007-regelparameter-in-der-fachlogik.md)). Ungültige Eingaben weist die Fachlogik mit `RangeError` ab ([ADR 0008](adr/0008-ungueltige-eingaben-in-der-fachlogik.md)). Die Kanalliste `CHANNELS` und ihre Beschriftungen stehen in `src/domain/channels.ts`.
 
 ## Ergänzende Funktionen
 
@@ -105,10 +107,10 @@ src/
   app/          App-Komponente, Routing (Routen, Root-Layout, 404), Provider
   features/     ein Ordner je Bereich (dashboard, planner, modules, decision, …); dev-ui/ = Route /_ui
   components/   ui/ (shadcn), layout/ (App-Shell), common/ (gemeinsame Bausteine)
-  domain/       reine Fachlogik in TypeScript, unit-getestet
+  domain/       reine Fachlogik in TypeScript, unit-getestet; Regelkonstanten, Kanalliste (channels.ts)
   services/     Schnittstelle je Kanal und für das Regelwerk, Mocks unter mock/
   data/         Dummy-Daten
-  store/        Zustand-Store und Selektoren
+  store/        Zustand-Store aus Slices (slices/), DemoState (state.ts), Persistenz, Validierung, Selektoren
   config/       Demo-Konfiguration (App-Name, Demo-Zeit, …)
   lib/          Hilfsfunktionen
   styles/       globale Styles und Design-Tokens

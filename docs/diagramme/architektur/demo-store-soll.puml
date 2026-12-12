@@ -3,7 +3,7 @@
 !include ../_stil.puml
 set separator none
 hide empty members
-title Vorschlag: Store aus Slices, je Verantwortung einer (Entwurf, nicht umgesetzt)
+title Vorschlag: Store aus Slices, je Verantwortung einer (Entwurf aus der Übung; umgesetzt siehe arc42 5.3)
 
 package "store/state.ts" {
   interface DemoState <<Typ>>

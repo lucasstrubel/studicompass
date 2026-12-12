@@ -4,7 +4,7 @@ title Laufzeitsicht: Kanäle laden, Ausfall eines Kanals und Wiederholung (arc42
 
 autonumber "<b>0."
 participant "Providers\n(providers.tsx)" as prov
-participant "Store\n(demo-store.ts)" as store
+participant "Store\n(slices/resources.ts)" as store
 participant "Services\n(Schnittstelle je Kanal)" as svc
 participant "Mock\n(services/mock)" as mock
 participant "ResourceBoundary\nje Kanal" as rb

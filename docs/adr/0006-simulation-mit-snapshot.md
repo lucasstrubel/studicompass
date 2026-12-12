@@ -49,6 +49,6 @@ Wir speichern simulierte Entscheidungen als Listen von Prüfungs-IDs (`withdrawn
 
 ## Bezug
 
-- Code: [`src/store/demo-store.ts`](../../src/store/demo-store.ts) (`withdrawExam`, `confirmAttend`, `undo`, `snapshot`), [`src/store/selectors.ts`](../../src/store/selectors.ts) (`selectAcademicState`, `selectUndoableExamId`), [`src/components/common/WithdrawalNotice.tsx`](../../src/components/common/WithdrawalNotice.tsx)
+- Code: [`src/store/slices/simulation.ts`](../../src/store/slices/simulation.ts) (`withdrawExam`, `confirmAttend`, `undo`, `snapshot`; bis zum Umbau vom 12.12.2026 in `demo-store.ts`), [`src/store/state.ts`](../../src/store/state.ts) (Verhalten bei ungültiger Prüfung, Befund T-6), [`src/store/selectors.ts`](../../src/store/selectors.ts) (`selectAcademicState`, `selectUndoableExamId`), [`src/components/common/WithdrawalNotice.tsx`](../../src/components/common/WithdrawalNotice.tsx)
 - Tests: [`demo-store.test.ts`](../../src/store/demo-store.test.ts), [`DecisionPage.test.tsx`](../../src/features/decision/DecisionPage.test.tsx), `e2e/hero-flow.e2e.ts` (Ablauf mit Maus und Tastatur)
 - Dokumentation: [arc42, Abschnitte 6.1 und 8.5](../architektur/arc42.md)

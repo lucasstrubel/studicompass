@@ -38,14 +38,14 @@ Genau diese zwei Lehren tragen auch bei StudiCompass: Die wichtigsten Grenzen li
 
 ### 1.2 Auswahl der Funktionen
 
-StudiCompass hat mehrere Funktionen, die Eingaben prüfen. Bearbeitet sind vier, weil sie zusammen alle Arten zeigen, wie eine Funktion mit ungültiger Eingabe umgehen kann:
+StudiCompass hat mehrere Funktionen, die Eingaben prüfen. Bearbeitet sind vier, weil sie zusammen alle Arten zeigen, wie eine Funktion mit ungültiger Eingabe umgehen kann. Die Tabelle zeigt den Stand bei der Bearbeitung (v1.0.0) und, wo sich etwas geändert hat, den Stand nach den Entscheidungen vom 12.12.2026 (Abschnitt 3):
 
-| Funktion               | Ort                                | Verhalten bei ungültiger Eingabe                       | Wo steht das?                                                               | Tests                                   |
-| ---------------------- | ---------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------- | --------------------------------------- |
-| `compareDecision`      | `src/domain/decision.ts`           | `RangeError` mit deutscher Meldung                     | nur im Code und im Kommentar der Funktion                                   | `decision.boundaries.test.ts`           |
-| `trafficLight`         | `src/domain/rules.ts`              | keine Prüfung, liefert irgendeinen Status              | **nirgends**                                                                | `rules.boundaries.test.ts`              |
-| `withdrawExam` (Store) | `src/store/demo-store.ts`          | gibt `false` zurück, ändert nichts                     | nur im Code; das Interface hat keinen Kommentar                             | `withdraw.boundaries.test.ts`           |
-| `matchAssistant`       | `src/domain/assistant-matching.ts` | gibt `null` zurück, die Oberfläche zeigt einen Hinweis | im Kommentar und in [ADR 0002](../adr/0002-assistent-als-antwortkatalog.md) | `assistant-matching.boundaries.test.ts` |
+| Funktion               | Ort                                | Verhalten bei ungültiger Eingabe                                                        | Wo steht das?                                                                                                                                | Tests                                   |
+| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `compareDecision`      | `src/domain/decision.ts`           | `RangeError` mit deutscher Meldung; seit T-5 eine eigene Meldung für das fehlende Modul | v1.0.0: nur im Code und im Kommentar der Funktion; jetzt im Kommentar und in [ADR 0008](../adr/0008-ungueltige-eingaben-in-der-fachlogik.md) | `decision.boundaries.test.ts`           |
+| `trafficLight`         | `src/domain/rules.ts`              | v1.0.0: keine Prüfung, liefert irgendeinen Status; jetzt `RangeError` (T-3)             | v1.0.0: **nirgends**; jetzt im Kommentar der Funktion und in ADR 0008                                                                        | `rules.boundaries.test.ts`              |
+| `withdrawExam` (Store) | `src/store/slices/simulation.ts`   | gibt `false` zurück, ändert nichts                                                      | v1.0.0: nur im Code; jetzt im Kommentar am Interface `DemoState` in `src/store/state.ts` (T-6)                                               | `withdraw.boundaries.test.ts`           |
+| `matchAssistant`       | `src/domain/assistant-matching.ts` | gibt `null` zurück, die Oberfläche zeigt einen Hinweis                                  | im Kommentar und in [ADR 0002](../adr/0002-assistent-als-antwortkatalog.md)                                                                  | `assistant-matching.boundaries.test.ts` |
 
 ### 1.3 `compareDecision`: Folgen einer Entscheidung
 
@@ -62,14 +62,16 @@ StudiCompass hat mehrere Funktionen, die Eingaben prüfen. Bearbeitet sind vier,
 | u2     | Prüfung nicht angemeldet (bestanden, abgemeldet, nicht bestanden)           | `e-ei-ws25`, `e-pr2-ss26`, `e-bwl2-ss26` | `RangeError`                                                                     | Code                  |
 | u3     | angemeldet, aber in einem anderen Semester                                  | `e-dm-ws26` mit Semester SS 2027         | `RangeError`                                                                     | Code                  |
 | u4     | drei Versuche bereits genutzt (**Grenzwert**: einer mehr als g3)            | BWL 2 mit zusätzlichem Fehlversuch 3     | `RangeError` „Es sind bereits drei Prüfungsversuche genutzt.“                    | DR-8, Code            |
-| u5     | Modul der Prüfung fehlt im Studienstand                                     | `e-pr2-ws26` ohne Modul `m-pr2`          | `RangeError`                                                                     | Code                  |
+| u5     | Modul der Prüfung fehlt im Studienstand                                     | `e-pr2-ws26` ohne Modul `m-pr2`          | `RangeError` „Zu dieser Prüfung fehlt das Modul im Studienstand.“ (seit T-5)     | ADR 0008              |
 
 Gültige Klassen hängen hier nicht von mehreren Parametern ab, die man kombinieren müsste; jede gültige Klasse ist ein eigener Testfall. Ungültige Klassen werden einzeln getestet, damit eine Prüfung nicht eine andere verdeckt.
 
-**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** Nur im Code und im Kommentar über der Funktion („Requires a registered current-term exam; rejects unknown or already settled exams“). Die StuPO sagt nichts dazu, weil die Frage dort nicht entsteht. Die Tests für u1 bis u5 halten deshalb das heutige Verhalten fest; ihr Orakel ist der Code. Zwei Beobachtungen:
+**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** In v1.0.0 nur im Code und im Kommentar über der Funktion („Requires a registered current-term exam; rejects unknown or already settled exams“). Die StuPO sagt nichts dazu, weil die Frage dort nicht entsteht. Die Tests für u1 bis u5 hielten deshalb das damalige Verhalten fest; ihr Orakel war der Code. Zwei Beobachtungen:
 
-- u1, u2, u3 und u5 haben dieselbe Meldung. Für u5 ist sie irreführend: Die Prüfung ist angemeldet, nur ihr Modul fehlt (Befund T-5). In der App kann u5 nicht auftreten, weil die Beispieldaten konsistent sind (`data.test.ts`).
-- Die Zahl 3 in `attemptsBefore >= 3` steht auch als Parameter `maxAttempts` bei DR-8. Ein Parametertest verbindet beide Stellen jetzt (Befund A-1 aus der [Architektur-Übung](architektur.md)).
+- u1, u2, u3 und u5 hatten dieselbe Meldung. Für u5 war sie irreführend: Die Prüfung ist angemeldet, nur ihr Modul fehlt (Befund T-5). In der App kann u5 nicht auftreten, weil die Beispieldaten konsistent sind (`data.test.ts`).
+- Die Zahl 3 in `attemptsBefore >= 3` stand auch als Parameter `maxAttempts` bei DR-8. Ein Parametertest verband zuerst beide Stellen (Befund A-1 aus der [Architektur-Übung](architektur.md)).
+
+**Seit dem 12.12.2026** legt [ADR 0008](../adr/0008-ungueltige-eingaben-in-der-fachlogik.md) das Verhalten fest: Die Fachlogik weist Eingaben, die kein gültiger Studienstand erzeugt, mit `RangeError` und einer deutschen Meldung ab; die Meldung nennt den Grund. u5 hat eine eigene Meldung (T-5), der Test erwartet sie wörtlich. Die Grenze `maxAttempts` kommt aus der Konstanten `ATTEMPT_RULE` in `src/domain/rules.ts`, aus der auch der angezeigte Parameter von DR-8 gebildet wird ([ADR 0007](../adr/0007-regelparameter-in-der-fachlogik.md), A-1). Die Meldung von u4 schreibt die Zahl als Wort („drei“); ein Test prüft, dass das Wort zur Konstanten passt.
 
 ### 1.4 `trafficLight`: Ampel des Studienstands
 
@@ -77,17 +79,17 @@ Gültige Klassen hängen hier nicht von mehreren Parametern ab, die man kombinie
 
 **Eingabe.** `trafficLight(earned, target, milestoneShift = 0, openFoundation = 0)`. Die Regel spricht über den **Rückstand** `target − earned`, eine abgeleitete Größe. Wie bei Karteo liegt die wichtigste Grenze also nicht in einem Parameter.
 
-| Größe            | Klasse      | Werte und Grenzwerte                                | Erwartet               |
-| ---------------- | ----------- | --------------------------------------------------- | ---------------------- |
-| Rückstand        | g1 gültig   | < 0 (vor dem Plan): −1, auch −30                    | Im Plan                |
-|                  | g2 gültig   | 0 bis 6: 0, 6                                       | Im Plan                |
-|                  | g3 gültig   | 7 bis 23: 7, 23                                     | Knapp                  |
-|                  | g4 gültig   | ab 24: 24, 210                                      | Kritisch               |
-| `milestoneShift` | g5 gültig   | ≥ 1 (verschoben): 1, 2                              | Kritisch               |
-|                  | g5' gültig  | 0 (nicht verschoben); auch −1 darf nicht zählen     | wie Rückstand          |
-| `openFoundation` | g6 gültig   | 0 bis 3: 0, 3                                       | wie Rückstand          |
-|                  | g6' gültig  | ≥ 4: 4                                              | Kritisch               |
-| alle             | u1 ungültig | NaN, negative ECTS, negative Zahl offener Prüfungen | **nicht spezifiziert** |
+| Größe            | Klasse     | Werte und Grenzwerte                                | Erwartet                                                                |
+| ---------------- | ---------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
+| Rückstand        | g1 gültig  | < 0 (vor dem Plan): −1, auch −30                    | Im Plan                                                                 |
+|                  | g2 gültig  | 0 bis 6: 0, 6                                       | Im Plan                                                                 |
+|                  | g3 gültig  | 7 bis 23: 7, 23                                     | Knapp                                                                   |
+|                  | g4 gültig  | ab 24: 24, 210                                      | Kritisch                                                                |
+| `milestoneShift` | g5 gültig  | ≥ 1 (verschoben): 1, 2                              | Kritisch                                                                |
+|                  | g5' gültig | 0 (nicht verschoben); auch −1 darf nicht zählen     | wie Rückstand                                                           |
+| `openFoundation` | g6 gültig  | 0 bis 3: 0, 3                                       | wie Rückstand                                                           |
+|                  | g6' gültig | ≥ 4: 4                                              | Kritisch                                                                |
+| alle             | u ungültig | NaN, negative ECTS, negative Zahl offener Prüfungen | v1.0.0: **nicht spezifiziert**; jetzt `RangeError`, Klassen u1–u4 unten |
 
 Die Klasse g1 steht nicht ausdrücklich in DR-3. „Bis 6 ECTS“ schließt aber jeden kleineren Rückstand ein, auch einen negativen; wer vor dem Plan liegt, ist im Plan. Das ist eine Auslegung, die als Testfall sichtbar wird, statt stillschweigend im Code zu stehen.
 
@@ -105,9 +107,20 @@ Die Klasse g1 steht nicht ausdrücklich in DR-3. „Bis 6 ECTS“ schließt aber
 | T8   |         0 |     0 |     4 | Kritisch | g6' unten                    |
 | T9   |         0 |    −1 |     0 | Im Plan  | Wert neben der Grenze von g5 |
 
-Die Tests in `rules.boundaries.test.ts` decken diese Fälle ab, teils mit weiteren Repräsentanten (−30, 210). Zusätzlich prüfen zwei **Eigenschaften** jeden ganzzahligen Rückstand von 60 vor bis 210 hinter dem Plan: Mehr Rückstand ergibt nie einen besseren Status, und eine Verschiebung oder vier offene Prüfungen sind immer kritisch (Qualität II, eigenschaftsbasiertes Testen; der Bereich ist klein genug, um ihn vollständig statt zufällig zu prüfen).
+Die Tests in `rules.boundaries.test.ts` decken diese Fälle ab, teils mit weiteren Repräsentanten (−30, 210). Zusätzlich prüfen zwei **Eigenschaften** jeden ganzzahligen Rückstand von 60 vor bis 210 hinter dem Plan: Mehr Rückstand ergibt nie einen besseren Status, und eine Verschiebung oder vier offene Prüfungen sind immer kritisch (Qualität II, eigenschaftsbasiertes Testen; der Bereich ist klein genug, um ihn vollständig statt zufällig zu prüfen). Das Soll in diesen Tests ist 210 ECTS, damit auch 210 ECTS Rückstand noch zu gültigen, nicht negativen ECTS führen; ein Grenztest prüft den kleinsten gültigen Fall 0 von 0 ECTS.
 
-**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** Nein. `trafficLight` prüft nichts. NaN ergibt heute „Knapp“, weil jeder Vergleich mit NaN falsch ist; negative ECTS wirken wie ein großer Rückstand; eine negative Zahl offener Prüfungen wie null. Die Funktion bekommt ihre Werte nur aus `progress.ts` und `projection.ts`, die aus geprüften Daten rechnen, deshalb ist das kein Fehler im Betrieb. Es ist aber eine Lücke der Spezifikation: Ein Test für u1 hätte kein Orakel. Er steht deshalb als `it.todo` im Code, bis entschieden ist (Befund T-3).
+**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** In v1.0.0 nicht. `trafficLight` prüfte nichts. NaN ergab „Knapp“, weil jeder Vergleich mit NaN falsch ist; negative ECTS wirkten wie ein großer Rückstand; eine negative Zahl offener Prüfungen wie null. Die Funktion bekommt ihre Werte nur aus `progress.ts` und `projection.ts`, die aus geprüften Daten rechnen, deshalb war das kein Fehler im Betrieb. Es war aber eine Lücke der Spezifikation: Ein Test für die ungültige Klasse hatte kein Orakel. Er stand deshalb als `it.todo` im Code (Befund T-3).
+
+**Entscheidung (12.12.2026, [ADR 0008](../adr/0008-ungueltige-eingaben-in-der-fachlogik.md)):** `trafficLight` weist ungültige Eingaben mit `RangeError` ab. Damit hat die ungültige Klasse ein Orakel und zerfällt in vier Klassen, je eine pro Bedingung, jede einzeln getestet:
+
+| Klasse | Bedingung                                      | Repräsentanten (Grenzwert fett) | Erwartet     |
+| ------ | ---------------------------------------------- | ------------------------------- | ------------ |
+| u1     | ECTS keine endliche Zahl                       | erreicht NaN, Soll ∞            | `RangeError` |
+| u2     | ECTS negativ                                   | erreicht **−1**, Soll **−0,5**  | `RangeError` |
+| u3     | Verschiebung keine ganze Zahl                  | 0,5; NaN                        | `RangeError` |
+| u4     | offene Prüfungen keine ganze Zahl oder negativ | 1,5; **−1**                     | `RangeError` |
+
+Gültig bleiben ein negativer Rückstand (vor dem Plan, g1) und eine negative Verschiebung (g5'): Beides kann eine Rechnung ergeben und hat in DR-3 eine Bedeutung. Die Gegenstücke auf der gültigen Seite der Grenzen sind 0 ECTS (Grenztest 0 von 0) und 0 offene Prüfungen (T1, T2).
 
 ### 1.5 `withdrawExam`: Abmeldung simulieren
 
@@ -125,7 +138,7 @@ Die Tests in `rules.boundaries.test.ts` decken diese Fälle ab, teils mit weiter
 
 Der Grenzwert liegt auf der Minute: „bis zum“ heißt einschließlich, deshalb ist eine Frist genau zum aktuellen Zeitpunkt noch offen (`deadline < DEMO_NOW` lehnt ab, nicht `<=`). Die Testfälle verändern nicht die Beispieldaten, sondern ersetzen den POS-Service im Test durch einen Stub, der die Frist je Fall setzt. Das ist nur möglich, weil der Store seine Services als Parameter bekommt ([ADR 0001](../adr/0001-service-interface-je-kanal.md)).
 
-**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** Im Code: Rückgabe `false`, kein Snapshot. Die Oberfläche bietet die Abmeldung nur an, wenn sie möglich ist; der Rückgabewert schützt gegen Aufrufe aus veralteten Ansichten (etwa ein zweites Fenster). Ein Kommentar am Interface `withdrawExam: (id: string) => boolean` fehlt, anders als bei `saveCourseLink` und `saveCoursework` (Befund T-6).
+**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** Im Code: Rückgabe `false`, kein Snapshot. Die Oberfläche bietet die Abmeldung nur an, wenn sie möglich ist; der Rückgabewert schützt gegen Aufrufe aus veralteten Ansichten (etwa ein zweites Fenster). In v1.0.0 fehlte ein Kommentar am Interface `withdrawExam: (id: string) => boolean`, anders als bei `saveCourseLink` und `saveCoursework` (Befund T-6). Seit dem 12.12.2026 beschreibt ein Kommentar am Interface `DemoState` (`src/store/state.ts`) alle Fälle aus der Tabelle, auch die Grenze „eine Frist genau zu `DEMO_NOW` ist noch offen“; ebenso bei `confirmAttend` und `undo`.
 
 ### 1.6 `matchAssistant`: Frage einer Antwort zuordnen
 
@@ -170,7 +183,7 @@ Die bisherigen direkten Tests der Ampel (`rules.spec.ts`) sind gut gewählt: Sie
 | g1 (vor dem Plan)                  | ein Fehler, der Studierende vor dem Plan als „Knapp“ zeigt, bleibt unbemerkt    |
 | Rückstand 0 (untere Grenze von g2) | keine Aussage über den Übergang von „vor“ zu „im“ Plan                          |
 | Verschiebung 0 und −1              | ein Fehler, der jeden Wert ungleich 0 als Verschiebung wertet, bleibt unbemerkt |
-| u1 (ungültige Eingabe)             | nicht testbar ohne Spezifikation (T-3)                                          |
+| ungültige Eingabe                  | nicht testbar ohne Spezifikation (T-3); seit ADR 0008 getestet als u1–u4        |
 
 Die Überdeckung von `rules.ts` war trotzdem vollständig. Wie bei Karteo führen die Tests jede Zeile aus, prüfen aber nicht jede Klasse.
 
@@ -229,12 +242,12 @@ Käme im echten Betrieb ein Sprachmodell hinzu, gälte das Vorgehen aus Qualitä
 
 ## 3 Befunde und Folgen
 
-| Nr. | Befund                                                                                | Umsetzung                                              |
-| --- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| T-3 | Verhalten von `trafficLight` bei ungültiger Eingabe ist nicht spezifiziert            | offen, Entscheidung bei Lucas; `it.todo` im Test       |
-| T-5 | `compareDecision` meldet bei fehlendem Modul „nicht angemeldet“                       | offen; eigene Meldung oder als unmöglich dokumentieren |
-| T-6 | Rückgabewert von `withdrawExam` ist am Interface nicht beschrieben                    | offen; ein Kommentar wie bei `saveCourseLink`          |
-| –   | Klassen g1 und Verschiebung 0/−1 der Ampel waren ungetestet, zwei Mutanten überlebten | umgesetzt: `rules.boundaries.test.ts`                  |
-| A-1 | Regelparameter doppelt (aus der Architektur-Übung)                                    | Parametertests für DR-3, DR-7, DR-8                    |
+| Nr. | Befund                                                                                | Umsetzung (Stand 12.12.2026)                                                                                                                                                                        |
+| --- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T-3 | Verhalten von `trafficLight` bei ungültiger Eingabe ist nicht spezifiziert            | behoben: `RangeError` nach [ADR 0008](../adr/0008-ungueltige-eingaben-in-der-fachlogik.md); `it.todo` ersetzt durch acht Tests (u1–u4)                                                              |
+| T-5 | `compareDecision` meldet bei fehlendem Modul „nicht angemeldet“                       | behoben: eigene Meldung „Zu dieser Prüfung fehlt das Modul im Studienstand.“, Test u5 erwartet sie                                                                                                  |
+| T-6 | Rückgabewert von `withdrawExam` ist am Interface nicht beschrieben                    | behoben: Kommentar an `withdrawExam`, `confirmAttend` und `undo` in `src/store/state.ts`                                                                                                            |
+| –   | Klassen g1 und Verschiebung 0/−1 der Ampel waren ungetestet, zwei Mutanten überlebten | umgesetzt: `rules.boundaries.test.ts`; seither prüft Stryker die ganze Fachlogik ([Testkonzept 11](../testkonzept.md#11-wirksamkeit-der-tests-mutationstest))                                       |
+| A-1 | Regelparameter doppelt (aus der Architektur-Übung)                                    | behoben: eine Quelle in `src/domain/rules.ts`, aus der `src/data/rules.ts` die Parameter bildet ([ADR 0007](../adr/0007-regelparameter-in-der-fachlogik.md)); Tests prüfen Parameter und Zahlwörter |
 
 Alle Befunde stehen gesammelt im [Testkonzept, Abschnitt 13](../testkonzept.md#13-befunde-und-offene-entscheidungen).

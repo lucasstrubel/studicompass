@@ -45,6 +45,9 @@ Wir legen die gesamte Fachlogik als reine TypeScript-Funktionen in `src/domain` 
 
 - In Teil 1 blieb die Fachlogik bei allen drei Gestaltungsrunden unverändert; die Umstellung auf echte Regeln betraf Fachlogik und Daten, nicht die Oberfläche.
 - Seit Teil 2 prüft ein Architekturtest (`src/architecture.test.ts`) die Abhängigkeitsrichtung automatisch: `src/domain` importiert weder React noch Store, Services, Daten oder Oberfläche; die Oberfläche importiert weder `src/data` noch `src/services/mock`. Die Überdeckung der Fachlogik wird gemessen (`npm run coverage`, [Testkonzept](../testkonzept.md)).
+- Am 12.12.2026 kamen zwei Regeln hinzu: Die Oberfläche nimmt aus `src/services` nur Typen, und kein Modul in `src` ist Teil eines Importzyklus, Typ-Importe eingeschlossen. Der Zyklustest ist grün, nachdem der bekannte Zyklus zwischen Store und Selektoren (Befund A-4) mit `src/store/state.ts` aufgelöst wurde. Die Liste der bekannten Verstöße ist leer, seit die Kanalbeschriftungen in `src/domain/channels.ts` liegen (Befund T-1).
+- Ebenfalls seit dem 12.12.2026 liegen Regelparameter als Konstanten in der Fachlogik ([ADR 0007](0007-regelparameter-in-der-fachlogik.md)); `src/data/rules.ts` importiert sie. Das ist die erlaubte Richtung Daten → Fachlogik.
+- Ein Mutationstest mit Stryker (`npm run mutation`) misst, wie viele eingebaute Fehler die Tests der Fachlogik finden ([Testkonzept, Abschnitt 11](../testkonzept.md#11-wirksamkeit-der-tests-mutationstest)). Das geht nur, weil die Fachlogik ohne Oberfläche und Store testbar ist: Ein Lauf über alle Mutanten dauert wenige Minuten.
 
 ## Überprüfen, wenn
 

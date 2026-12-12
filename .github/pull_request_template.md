@@ -13,7 +13,7 @@ Siehe [docs/definition-of-done.md](https://github.com/lucasstrubel/studicompass/
 - [ ] D1 Akzeptanzkriterien erfüllt
 - [ ] D2 `npm run check` grün
 - [ ] D3 `npm run e2e` grün (Desktop und 390 px)
-- [ ] D4 Neues Verhalten hat aussagekräftige Tests, Überdeckung der Fachlogik eingehalten (`npm run coverage`)
+- [ ] D4 Neues Verhalten hat aussagekräftige Tests, Überdeckung der Fachlogik eingehalten (`npm run coverage`); bei Änderungen an `src/domain` Mutationsbericht geprüft (`npm run mutation`)
 - [ ] D5 Architekturregeln eingehalten
 - [ ] D6 Regeln und Fristen mit Quelle (Paragraph oder „Beispiel“)
 - [ ] D7 Barrierearm (Kontrast, Fokus, Tastatur, `aria-label`, reduzierte Bewegung)

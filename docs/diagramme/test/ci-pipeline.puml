@@ -1,6 +1,6 @@
 @startuml ci-pipeline
 !include ../_stil.puml
-title Prüfungen je Pull Request (.github/workflows/check.yml)
+title Prüfungen je Pull Request (.github/workflows/check.yml und mutation.yml)
 
 start
 :Pull Request geöffnet oder Push auf main;
@@ -24,11 +24,21 @@ fork again
     endif
   }
 fork again
+  partition "Workflow mutation (keine Pflichtprüfung)" {
+    if (Änderung an src/domain, src/data\noder src/test?) then (ja)
+      :npm ci;
+      :npm run mutation\n(Stryker, nur src/domain,\nvitest.domain.config.ts);
+      :reports/mutation/ als Artefakt\n(14 Tage);
+    else (nein)
+      :läuft nicht;
+    endif
+  }
+fork again
   partition "Vercel" {
     :Preview-Build je Branch;
   }
 end fork
-if (alles grün?) then (ja)
+if (check und e2e grün?) then (ja)
   :Review nach Definition of Done\n(Checkliste im PR);
   :Merge per Squash nach OK;
   stop
