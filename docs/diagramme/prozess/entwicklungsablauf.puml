@@ -1,0 +1,54 @@
+@startuml entwicklungsablauf
+!pragma layout smetana
+!include ../_stil.puml
+title Ablauf einer Änderung an StudiCompass (gelebter Prozess, Stand v1.0.0)
+
+|Entwickler|
+start
+:Aufgabe aus dem Plan oder Befund wählen;
+note right
+  Quelle: Phasenplan P1–P5,
+  Befundliste aus Teamtest
+  und Design-Review
+end note
+:Branch anlegen
+(feat/…, fix/…, chore/…);
+|KI-Assistent|
+:Umsetzung nach Beschreibung
+und CLAUDE.md-Konventionen;
+:Tests ergänzen oder anpassen;
+|Entwickler|
+repeat
+  :npm run check
+  (Typprüfung, Lint, Unit-Tests, Build);
+  backward :Befund beheben;
+repeat while (grün?) is (nein) not (ja)
+:Pull Request mit gh öffnen;
+fork
+  |CI (GitHub Actions)|
+  :check und e2e
+  (Chrome, Desktop und 390 px);
+fork again
+  |Vercel|
+  :Preview-Deployment
+  des Branches;
+fork again
+  |KI-Assistent|
+  :Gegenprüfung
+  (zweites Modell / Review);
+end fork
+|Entwickler|
+if (Alles grün und Review ohne Einwand?) then (ja)
+  :Abnahme durch den Verantwortlichen
+  (ausdrückliches OK);
+  :Merge per Squash nach main,
+  Branch löschen;
+  |Vercel|
+  :Produktions-Deployment von main;
+  stop
+else (nein)
+  |Entwickler|
+  :Befunde im selben Branch beheben;
+  detach
+endif
+@enduml

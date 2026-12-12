@@ -37,3 +37,6 @@ playwright-report/
 # OS
 Thumbs.db
 .DS_Store
+
+# PlantUML-Jar für npm run docs:diagrams (lokal, nicht versioniert)
+tools/

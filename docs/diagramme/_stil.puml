@@ -1,0 +1,77 @@
+' Gemeinsamer Stil aller Diagramme der Studienleistung.
+' Einbinden mit: !include ../_stil.puml (Pfad relativ zur Diagrammdatei)
+' Farben angelehnt an die Identität „Kurs“: Graphit für Linien und Text, Mandarine nur als Akzent.
+
+!$graphit = "#2B2F36"
+!$haarlinie = "#C9CED6"
+!$flaeche = "#FFFFFF"
+!$arbeitsflaeche = "#F6F7F9"
+!$mandarine = "#F28C28"
+!$mandarine_weich = "#FDEBD8"
+!$simuliert = "#EEF1F5"
+
+skinparam defaultFontName "Hanken Grotesk, Arial"
+skinparam defaultFontSize 13
+skinparam defaultFontColor $graphit
+skinparam backgroundColor $flaeche
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam ArrowColor $graphit
+skinparam ArrowFontSize 11
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor $mandarine_weich
+skinparam NoteBorderColor $mandarine
+skinparam NoteFontSize 11
+
+skinparam rectangle {
+  BackgroundColor $flaeche
+  BorderColor $graphit
+}
+skinparam component {
+  BackgroundColor $flaeche
+  BorderColor $graphit
+}
+skinparam package {
+  BackgroundColor $arbeitsflaeche
+  BorderColor $haarlinie
+}
+skinparam node {
+  BackgroundColor $arbeitsflaeche
+  BorderColor $graphit
+}
+skinparam database {
+  BackgroundColor $flaeche
+  BorderColor $graphit
+}
+skinparam actor {
+  BackgroundColor $mandarine_weich
+  BorderColor $graphit
+}
+skinparam participant {
+  BackgroundColor $flaeche
+  BorderColor $graphit
+}
+skinparam sequence {
+  LifeLineBorderColor $haarlinie
+  GroupBorderColor $haarlinie
+  GroupBackgroundColor $arbeitsflaeche
+}
+skinparam activity {
+  BackgroundColor $flaeche
+  BorderColor $graphit
+  DiamondBackgroundColor $arbeitsflaeche
+  DiamondBorderColor $graphit
+}
+skinparam partition {
+  BorderColor $haarlinie
+}
+skinparam class {
+  BackgroundColor $flaeche
+  BorderColor $graphit
+  HeaderBackgroundColor $arbeitsflaeche
+}
+skinparam legend {
+  BackgroundColor $arbeitsflaeche
+  BorderColor $haarlinie
+  FontSize 11
+}
