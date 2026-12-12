@@ -58,21 +58,25 @@ Die App läuft dann unter http://localhost:5173. Beim ersten Aufruf öffnet sich
 
 ### Befehle
 
-| Befehl                 | Zweck                                                                    |
-| ---------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`          | Entwicklungsserver                                                       |
-| `npm run build`        | Produktions-Build nach `dist/` (mit Typprüfung)                          |
-| `npm run preview`      | Build lokal ansehen                                                      |
-| `npm run lint`         | ESLint                                                                   |
-| `npm run typecheck`    | TypeScript-Prüfung (`tsc -b`, ohne Ausgabedateien)                       |
-| `npm run test`         | Vitest, einmaliger Lauf                                                  |
-| `npm run test:watch`   | Vitest im Watch-Modus                                                    |
-| `npm run format`       | Prettier formatiert alle Dateien                                         |
-| `npm run format:check` | Prettier prüft die Formatierung                                          |
-| `npm run check`        | Prüf-Gate: typecheck, lint, test und build – muss vor jedem PR grün sein |
-| `npm run e2e`          | Playwright: Hero-Flow (Desktop und 390 px) gegen den Produktions-Build   |
+| Befehl                  | Zweck                                                                    |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`           | Entwicklungsserver                                                       |
+| `npm run build`         | Produktions-Build nach `dist/` (mit Typprüfung)                          |
+| `npm run preview`       | Build lokal ansehen                                                      |
+| `npm run lint`          | ESLint                                                                   |
+| `npm run typecheck`     | TypeScript-Prüfung (`tsc -b`, ohne Ausgabedateien)                       |
+| `npm run test`          | Vitest, einmaliger Lauf                                                  |
+| `npm run test:watch`    | Vitest im Watch-Modus                                                    |
+| `npm run format`        | Prettier formatiert alle Dateien                                         |
+| `npm run format:check`  | Prettier prüft die Formatierung                                          |
+| `npm run check`         | Prüf-Gate: typecheck, lint, test und build – muss vor jedem PR grün sein |
+| `npm run e2e`           | Playwright: Hero-Flow (Desktop und 390 px) gegen den Produktions-Build   |
+| `npm run coverage`      | Vitest mit Überdeckung und Schwellen (`vite.config.ts`)                  |
+| `npm run mutation`      | Mutationstest der Fachlogik mit Stryker, Bericht unter `reports/`        |
+| `npm run docs:diagrams` | PlantUML-Quellen unter `docs/` zu SVG rendern (Java und PlantUML-Jar)    |
+| `npm run docs:pdf`      | jedes Markdown-Dokument unter `docs/` als PDF daneben ablegen            |
 
-`npm run e2e` braucht ein lokal installiertes Google Chrome. GitHub Actions führt `check` und `e2e` bei jedem Pull Request aus.
+`npm run e2e` braucht ein lokal installiertes Google Chrome. GitHub Actions führt `check`, `coverage`, `npm audit` und `e2e` bei jedem Pull Request aus, bei Änderungen an Fachlogik, Daten oder Testdaten zusätzlich den Mutationstest.
 
 ## Dokumentation
 
@@ -81,6 +85,8 @@ Die App läuft dann unter http://localhost:5173. Beim ersten Aufruf öffnet sich
 - [Technische Dokumentation](docs/TECHNIK.md): Daten und Berechnungen, Design-Tokens, App-Shell, Tests, Deployment
 - [CLAUDE.md](CLAUDE.md): Architektur- und Gestaltungskonventionen, an die sich auch die KI-gestützte Entwicklung hält
 - [Präsentationskonzept](docs/praesentation/konzept.md) zu den [Folien](https://studicompass-six.vercel.app/praesentation/)
+
+Neben jedem Dokument unter `docs/` liegt dasselbe Dokument als PDF, zum Beispiel [Testkonzept als PDF](docs/testkonzept.pdf).
 
 ## Stand
 

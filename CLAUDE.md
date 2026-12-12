@@ -28,6 +28,7 @@ npm run check      # typecheck + lint + test + build  ← vor jedem PR grün
 npm run e2e        # Playwright gegen den Produktions-Build (installiertes Chrome, nicht Teil von check)
 npm run mutation   # Stryker-Mutationstest für src/domain (vitest.domain.config.ts, Bericht unter reports/), nicht Teil von check
 npm run docs:diagrams  # PlantUML-Quellen unter docs/ zu SVG rendern (Java + tools/plantuml.jar)
+npm run docs:pdf       # jedes Markdown-Dokument unter docs/ als PDF daneben ablegen (installiertes Chrome)
 ```
 
 ## Ordnerstruktur
@@ -54,7 +55,8 @@ src/
 public/praesentation/   reveal.js-Folien für SE2 (statisch, nicht von Vite gebaut); Quelle: docs/praesentation/konzept.md
 docs/                   PROZESS.md (Entstehung, für Besucher des Repos), TECHNIK.md (technische Details), img/ (Screenshots fürs README)
                         studienleistung/ (Einstieg SE2 Teil 2), architektur/arc42.md, adr/, testkonzept.md, uebungen/,
-                        definition-of-done.md, usability-test.md, diagramme/ (PlantUML + SVG)
+                        definition-of-done.md, usability-test.md, diagramme/ (PlantUML + SVG);
+                        neben jedem Dokument seine PDF (aus `npm run docs:pdf`, nie von Hand bearbeiten)
 .github/workflows/      check.yml: `npm run check`, `npm run coverage`, `npm audit` und `npm run e2e` bei jedem PR und auf main;
                         mutation.yml: `npm run mutation` bei Änderungen an Fachlogik, Daten oder Testdaten (keine Pflichtprüfung)
 ```
@@ -85,6 +87,7 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 - Schriftgrößen über die Typo-Klassen (`text-page-title` … `text-figure`); Zahlen (ECTS, Countdown, Noten) mit `tabular-nums`. Bricolage Grotesque nur auf `text-page-title`, `text-section-title` und `text-figure`, nie auf Labels, Buttons oder Tabellendaten. Kein Kicker über Überschriften, keine farbige Seitenkante.
 - Status „Im Plan / Knapp / Kritisch“ immer als Icon + Text + Farbe.
 - Diagramme der Dokumentation nur als PlantUML (`.puml` neben dem gerenderten SVG), nie Mermaid.
+- Neben jedem Markdown-Dokument unter `docs/` liegt seine PDF. Nach einer Änderung am Dokument oder an einem eingebundenen Diagramm `npm run docs:pdf` ausführen und die PDF mit einchecken; Links auf andere Dateien führen in der PDF zu GitHub (`main`).
 - Realistische deutsche Texte; kein Lorem Ipsum, keine Bildplatzhalter, keine sichtbaren TODOs.
 - Jede Aussage zu Regeln oder Fristen zeigt ihre Quelle (`CitationList`); Regeln aus der StuPO nennen ihren Paragraphen (`section`, `verified: true`); eigene Rechenregeln der App tragen das Label „Beispiel“. Quellen stehen als Fußzeile am Ende ihrer Karte oder Zeile, unter den Aktionen, immer sichtbar.
 - Jeder Datenbereich hat Lade-, Leer- und Fehlerzustand.

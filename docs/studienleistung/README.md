@@ -41,9 +41,12 @@ docs/
 .github/pull_request_template.md   Definition of Done als Checkliste in jedem PR
 ```
 
+Neben jedem Dokument liegt eine PDF mit demselben Namen, etwa [`testkonzept.pdf`](../testkonzept.pdf) oder [`arc42.pdf`](../architektur/arc42.pdf), für die Abgabe und zum Drucken. Links auf andere Dokumente und auf Code führen in den PDFs zu GitHub.
+
 ## Konventionen der Dokumentation
 
 - **Nah am Code.** Alle Dokumente sind Markdown im Repository und ändern sich über dieselben Pull Requests wie der Code (Architektur III, „Was Dokumentation brauchbar macht“).
+- **Auch als PDF.** Bearbeitet wird nur das Markdown; `npm run docs:pdf` erzeugt die PDFs daraus ([technische Dokumentation](../TECHNIK.md#dokumentation-als-pdf)).
 - **Diagramme als Code.** Alle Diagramme sind PlantUML ([Anleitung](../diagramme/README.md)). Die Quelle liegt neben dem gerenderten SVG und ist unter jedem Diagramm verlinkt.
 - **Belegt.** Aussagen über das System verweisen auf Dateien im Repository; Aussagen über Regeln nennen den Paragraphen der StuPO.
 - **Ehrlich zum Prototyp.** StudiCompass ist ein Prototyp auf Dummy-Daten. Wo die Dokumentation den echten Betrieb beschreibt, ist das als Ausblick gekennzeichnet.

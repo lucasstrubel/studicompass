@@ -109,7 +109,7 @@ Fünf Qualitätsziele mit Vorrang, formuliert als prüfbare Szenarien nach Bass/
 
 - Code, Bezeichner und Commits englisch; Oberfläche deutsch mit Du-Ansprache; Dokumentation deutsch.
 - Architektur- und Gestaltungsregeln in [CLAUDE.md](../../CLAUDE.md), unter anderem: Farben nur über Tokens, Status immer als Icon, Text und Farbe, jede Regel mit Quelle, keine Nachbildung echter POS- oder Moodle-Oberflächen.
-- Diagramme als PlantUML ([Anleitung](../diagramme/README.md)), Entscheidungen als ADR nach Nygard ([Verzeichnis](../adr/README.md)).
+- Diagramme als PlantUML ([Anleitung](../diagramme/README.md)), Entscheidungen als ADR nach Nygard ([Verzeichnis](../adr/README.md)). Jedes Dokument liegt zusätzlich als PDF daneben ([technische Dokumentation](../TECHNIK.md#dokumentation-als-pdf)).
 
 ---
 
