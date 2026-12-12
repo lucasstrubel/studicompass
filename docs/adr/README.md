@@ -1,0 +1,39 @@
+# Architecture Decision Records
+
+Architekturentscheidungen von StudiCompass, festgehalten nach Michael Nygard („Documenting Architecture Decisions“, 2011), wie in Architektur III der Vorlesung Software Engineering 2 eingeführt. Studienleistung Teil 2 („ein ADR zu einer echten Entscheidung“) ist **[ADR 0001](0001-service-interface-je-kanal.md)**; die übrigen ADRs halten weitere Entscheidungen fest, auf die sich die [Architekturdokumentation](../architektur/arc42.md#9-architekturentscheidungen) stützt.
+
+## Verzeichnis
+
+| Nr.                                          | Titel                                                          | Status     | entschieden                      | Qualitätsziele                        |
+| -------------------------------------------- | -------------------------------------------------------------- | ---------- | -------------------------------- | ------------------------------------- |
+| [0001](0001-service-interface-je-kanal.md)   | Ein Service-Interface je Kanal, Mocks mit Latenz und Fehler    | angenommen | 25.10.2026                       | QZ-4 Änderbarkeit, QZ-5 Testbarkeit   |
+| [0002](0002-assistent-als-antwortkatalog.md) | Assistent als Antwortkatalog statt Sprachmodell                | angenommen | 25.10.2026                       | QZ-1 Richtigkeit, QZ-5 Testbarkeit    |
+| [0003](0003-jetzt-nur-ueber-demo-now.md)     | „Jetzt“ nur über `DEMO_NOW`                                    | angenommen | 25.10.2026                       | QZ-5 Testbarkeit                      |
+| [0004](0004-kein-eigenes-backend.md)         | Kein eigenes Backend, statische Website                        | angenommen | 25.10.2026                       | Randbedingungen, QS-5 Vertraulichkeit |
+| [0005](0005-reine-fachlogik-in-domain.md)    | Reine Fachlogik in `src/domain`, Schichten mit fester Richtung | angenommen | 25.10.2026                       | QZ-1, QZ-4, QZ-5                      |
+| [0006](0006-simulation-mit-snapshot.md)      | Simulierte Aktionen im Store mit Snapshot                      | angenommen | 25.10.2026, umgesetzt 27.10.2026 | QZ-2 Verständlichkeit                 |
+
+**Nachträglich dokumentiert.** Alle sechs Entscheidungen fielen in Teil 1 und stehen seit dem Konzeptstand (Tag [`m0`](https://github.com/lucasstrubel/studicompass/tree/m0), 25.10.2026) als Regeln in CLAUDE.md, aber ohne Begründung. Die ADRs wurden am 12.12.2026 geschrieben, um die Begründung nachzuholen. Wo sich seither etwas gezeigt hat, das für oder gegen die Entscheidung spricht, steht es unter „Erfahrungen“, getrennt vom ursprünglichen Kontext.
+
+## Aufbau
+
+Jeder ADR hat die fünf Teile nach Nygard:
+
+| Teil         | Inhalt                                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Titel        | kurz und nummeriert                                                                                                     |
+| Status       | vorgeschlagen, angenommen, veraltet oder abgelöst (mit Verweis)                                                         |
+| Kontext      | die wirkenden Kräfte, auch die gegenläufigen, wertungsfrei; mit Bezug auf die Qualitätsziele; die betrachteten Optionen |
+| Entscheidung | die Antwort in ganzen Sätzen: „Wir …“                                                                                   |
+| Konsequenzen | alle Folgen, positive wie negative                                                                                      |
+
+Ergänzend, wo hilfreich: **Erfahrungen** (was seit der Entscheidung beobachtet wurde), **Überprüfen, wenn** (Bedingungen, unter denen die Entscheidung neu zu treffen ist) und **Bezug** (Code, Tests, Dokumentation).
+
+Vorlage: [0000-vorlage.md](0000-vorlage.md).
+
+## Regeln
+
+- Nummern werden fortlaufend vergeben und nie neu vergeben.
+- Eine überholte Entscheidung wird nicht gelöscht, sondern als „abgelöst durch ADR n“ markiert; der neue ADR verweist mit „löst ab“ zurück.
+- ADRs ändern sich über dieselben Pull Requests wie der Code. Eine Architekturentscheidung ohne ADR erfüllt die [Definition of Done](../definition-of-done.md) nicht (D9).
+- Entscheidungen, die Struktur, Qualitätseigenschaften, Abhängigkeiten, Schnittstellen oder Bauweise betreffen, bekommen einen ADR (Nygard 2011).

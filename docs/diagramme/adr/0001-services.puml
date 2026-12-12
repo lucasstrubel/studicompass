@@ -1,0 +1,78 @@
+@startuml 0001-services
+!pragma layout smetana
+!include ../_stil.puml
+title ADR 0001: Ein Service-Interface je Kanal (Dependency Inversion)
+
+hide empty members
+
+package "src/services/types.ts" {
+  interface Services {
+    pos: PosService
+    moodle: MoodleService
+    mail: MailService
+    website: WebsiteService
+    rules: RulesService
+    assistant: AssistantService
+  }
+  interface PosService {
+    load(): Promise<PosData>
+  }
+  interface MoodleService {
+    load(): Promise<MoodleData>
+  }
+  interface MailService {
+    load(): Promise<MailData>
+  }
+  interface WebsiteService {
+    load(): Promise<WebsiteData>
+  }
+  interface RulesService {
+    load(): Promise<RulesData>
+  }
+  interface AssistantService {
+    load(): Promise<AssistantData>
+  }
+}
+
+package "src/store" {
+  class "createDemoStore(services, storage)" as Store <<Fabrik>> {
+    resources[key]: LoadState
+    hydrate()
+    retry(key)
+  }
+}
+
+package "src/services/mock" {
+  class "createMockServices(options)" as Mock <<Fabrik>> {
+    latencyMs = LATENCY_MS
+    shouldFail(key) / FLAGS.simulateErrors
+    structuredClone(Beispieldaten)
+  }
+}
+
+package "Ausblick (nicht in v1.0.0)" #EEF1F5 {
+  class "Moodle-Adapter" as MoodleAdapter <<im echten Betrieb>> {
+    Webservice aufrufen
+    Antwort prüfen
+    auf MoodleData abbilden
+  }
+}
+
+Services *-- PosService
+Services *-- MoodleService
+Services *-- MailService
+Services *-- WebsiteService
+Services *-- RulesService
+Services *-- AssistantService
+
+Store --> Services : hängt ab von\n(Abstraktion)
+Mock ..|> Services : implementiert alle
+MoodleAdapter ..|> MoodleService : implementiert
+Store ..> Mock : Standardwert,\nwenn nichts übergeben
+
+note right of Store
+  Tests übergeben
+  createMockServices({ latencyMs: 0,
+  shouldFail: key => key === "moodle" })
+end note
+@enduml
