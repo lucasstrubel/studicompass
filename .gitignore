@@ -43,3 +43,7 @@ tools/
 
 # Überdeckungsbericht (npm run coverage)
 coverage/
+
+# Mutationstest (npm run mutation)
+reports/
+.stryker-tmp/

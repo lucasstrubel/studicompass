@@ -3,7 +3,7 @@
 !include ../_stil.puml
 set separator none
 hide empty members
-title createDemoStore heute: eine Fabrik, sechs Verantwortungen (781 Zeilen)
+title createDemoStore in v1.0.0: eine Fabrik, sechs Verantwortungen (781 Zeilen)
 
 class "createDemoStore(services, storage)" as Store <<Fabrik>> {
   .. Laden der Kanäle ..

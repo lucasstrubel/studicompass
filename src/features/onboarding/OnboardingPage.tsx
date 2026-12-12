@@ -10,7 +10,7 @@ import { CitationList } from "@/components/common/CitationList";
 import { APP_NAME, DEMO_CURRENT_TERM } from "@/config/demo";
 import { semesterNumber } from "@/domain/terms";
 import { useDemoStore } from "@/store/use-demo-store";
-import { CHANNELS } from "@/services/types";
+import { CHANNELS } from "@/domain/channels";
 import type { ProfileName } from "@/domain/types";
 import { selectProfileName } from "@/store/selectors";
 import { ProfileFields } from "@/features/profile/ProfileFields";

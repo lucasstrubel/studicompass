@@ -1,19 +1,14 @@
-import type { Channel, TrafficLight } from "@/domain/types";
+import { CHANNEL_LABELS } from "@/domain/channels";
+import type { TrafficLight } from "@/domain/types";
 import type { ServiceKey } from "@/services/types";
+
+export { CHANNEL_LABELS };
 
 /** UI names of the traffic-light status. */
 export const STATUS_LABELS: Record<TrafficLight, string> = {
   onTrack: "Im Plan",
   tight: "Knapp",
   critical: "Kritisch",
-};
-
-/** UI names of the channels (Kanal). */
-export const CHANNEL_LABELS: Record<Channel, string> = {
-  pos: "POS",
-  moodle: "Moodle",
-  mail: "Mail",
-  website: "Website",
 };
 
 /** UI names of the services behind the store (four channels plus rules and assistant). */

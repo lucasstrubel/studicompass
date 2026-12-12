@@ -5,8 +5,8 @@ title Teststufen von StudiCompass (Testkonzept Abschnitt 3)
 
 rectangle "Systemtest\nPlaywright in Chrome gegen den Produktions-Build\n9 Dateien, 38 Tests (e2e/*.e2e.ts)\nKernflow, Tastatur, Breiten 320–1920 px, eigene Herkunft" as sys
 rectangle "Integrationstest\nVitest + Testing Library in jsdom\nStore mit Mock-Services (demo-store, selectors, withdraw)\nSeiten mit Store (features/*/…Page.test.tsx)" as integ
-rectangle "Komponententest\nVitest in Node\nFachlogik src/domain (14 Dateien), lib (9), Daten (1)\nÄquivalenzklassen, Grenzwerte, unabhängige Spezifikationstests" as comp
-rectangle "Statische Prüfung\ntsc strict, ESLint type-aware, Architekturtest\n(architecture.test.ts), Kontraste (tokens.test.ts), npm audit" as stat
+rectangle "Komponententest\nVitest (jsdom; Mutationstest in Node)\nFachlogik src/domain (17 Dateien), lib (10), Daten (1)\nÄquivalenzklassen, Grenzwerte, unabhängige Spezifikationstests" as comp
+rectangle "Statische Prüfung\ntsc strict, ESLint type-aware, Architekturtest\n(Schichten, nur Typen aus services, keine Importzyklen),\nKontraste (tokens.test.ts), npm audit" as stat
 
 sys -[hidden]down- integ
 integ -[hidden]down- comp
@@ -19,7 +19,8 @@ end note
 note right of comp
   viele, schnelle Tests
   Endekriterium: Überdeckung
-  domain ≥ 97 % Anweisungen, ≥ 90 % Zweige
+  domain ≥ 99 % Anweisungen, ≥ 96 % Zweige
+  Wirksamkeit: Mutationstest (Stryker) ≥ 94 %
 end note
 note right of stat
   läuft ohne Ausführung des Codes

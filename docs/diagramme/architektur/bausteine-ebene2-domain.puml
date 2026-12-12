@@ -7,7 +7,8 @@ package "src/domain" {
   component "types\nFachmodell: Module, Prüfungen,\nRegeln, Projektion, Folgen" as types
   component "terms\nSemester: next, compare,\nnextOffering, format" as terms
   component "progress\nbestanden, ECTS Ist/Soll,\nVersuche, offene Grundstudiums-\nprüfungen (DR-1, 2, 5–8)" as progress
-  component "rules\nAmpel (DR-3, DR-7),\nnächstes Angebot (DR-4)" as rules
+  component "rules\nAmpel (DR-3, DR-7), Regelkonstanten\n(ADR 0007), nächstes Angebot (DR-4)" as rules
+  component "channels\nKanalliste und Kanalnamen\n(einzige Stelle)" as channels
   component "projection\nSemesterplan bis zum Abschluss,\nMeilensteine, Folgen\n(DR-6, 11, 12)" as projection #FDEBD8
   component "decision\nFolgen-Check: drei Optionen\nim Vergleich (DR-5, 8, 15)" as decision #FDEBD8
   component "grades\nNotenschnitt (DR-9)" as grades
@@ -28,16 +29,17 @@ projection --> load
 rules --> terms
 progress --> terms
 grades --> progress
+types ..> channels : Typ Channel
 
 
 note bottom of matching
   milestones, coursework, load und matching
-  hängen nur von types ab.
+  hängen nur von types ab; channels von nichts.
   matching arbeitet nur auf dem Antwortkatalog.
 end note
 
 legend right
-  Alle Bausteine hängen zusätzlich von types ab
+  Alle Bausteine außer channels hängen zusätzlich von types ab
   (nicht eingezeichnet). Keine Zyklen.
 endlegend
 @enduml

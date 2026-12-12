@@ -47,6 +47,7 @@ Wir legen den Zeitpunkt „jetzt“ als Konstante `DEMO_NOW` fest (Montag, 25.01
 
 - Seit Teil 2 prüft ein Architekturtest (`src/architecture.test.ts`), dass `src` außer in Tests kein `new Date()` ohne Argument und kein `Date.now()` enthält. Damit ist der dritte negative Punkt entschärft.
 - Option 4 (Uhr als Abhängigkeit) wäre der Weg in einen echten Betrieb: `DEMO_NOW` würde dann der Standardwert einer übergebenen Uhr, wie im Entwurf für den Store vorgeschlagen ([Architektur-Übung 2.5](../uebungen/architektur.md#25-ein-besserer-entwurf)).
+- Beim Umbau des Stores am 12.12.2026 wurde Option 4 bewusst **nicht** umgesetzt. Die Selektoren rechnen ebenfalls mit `DEMO_NOW`; eine nur dem Store übergebene Uhr hätte zwei Zeitquellen geschaffen, die auseinanderlaufen können. Diese Entscheidung bleibt deshalb unverändert. Eine Uhr als Abhängigkeit müsste Store und Selektoren gemeinsam erreichen ([Architektur-Übung 2.7](../uebungen/architektur.md#27-umsetzung-am-12122026)).
 
 ## Überprüfen, wenn
 

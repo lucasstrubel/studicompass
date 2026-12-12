@@ -7,7 +7,8 @@ import {
   LATENCY_MS,
 } from "@/config/demo";
 import { createMockServices } from "@/services/mock";
-import { ASSISTANT_DELAY_MS, createDemoStore } from "./demo-store";
+import { createDemoStore } from "./demo-store";
+import { ASSISTANT_DELAY_MS } from "./slices/assistant";
 import {
   selectAcademicState,
   selectDeadlines,

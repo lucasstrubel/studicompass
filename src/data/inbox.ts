@@ -24,7 +24,7 @@ export const inbox: InboxItem[] = [
     receivedAt: "2027-01-22T14:05:00+01:00",
     relevance: "high",
     read: false,
-    body: "Liebe Studierende, die Klausur Programmierung 2 am Mittwoch, 27.01.2027, 10:30 Uhr findet in Raum A 210 statt (bisher B 104). Bitte seid 15 Minuten vorher da und bringt euren Studierendenausweis mit. Viele Grüße, Ihr Zentrale Prüfungsverwaltung",
+    body: "Liebe Studierende, die Klausur Programmierung 2 am Mittwoch, 27.01.2027, 10:30 Uhr findet in Raum A 210 statt (bisher B 104). Bitte seid 15 Minuten vorher da und bringt euren Studierendenausweis mit. Viele Grüße, Ihre Zentrale Prüfungsverwaltung",
     moduleId: "m-pr2",
   },
   {

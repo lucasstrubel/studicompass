@@ -3,7 +3,7 @@ import { ResourceBoundary } from "./ResourceBoundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDemoStore } from "@/store/use-demo-store";
 import { formatShortDateTime } from "@/lib/format";
-import { CHANNELS } from "@/services/types";
+import { CHANNELS } from "@/domain/channels";
 
 /**
  * One quiet line while everything is fine; errors and disconnects take the room they need. Individual boundaries

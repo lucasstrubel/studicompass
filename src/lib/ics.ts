@@ -1,6 +1,6 @@
 import { APP_NAME, DEMO_NOW } from "@/config/demo";
 import type { AgendaItem, Deadline } from "@/domain/types";
-import { CHANNEL_LABELS } from "@/components/common/labels";
+import { CHANNEL_LABELS } from "@/domain/channels";
 
 function escapeText(value: string) {
   return value

@@ -1,13 +1,15 @@
 import type { AcademicState, DecisionOption, DecisionOutcome } from "./types";
 import { compare } from "./terms";
 import { next } from "./terms";
-import { nextOfferingTerm } from "./rules";
+import { ATTEMPT_RULE, nextOfferingTerm } from "./rules";
 import { projectPlan } from "./projection";
 import { usedAttempts } from "./progress";
 
 /** AttendPass / attendFail / withdraw, with DR-5/DR-8 attempts. Withdrawing is only an option where it is
  * open to the student: a retake without a deadline can only be withdrawn on application (DR-15).
- * Requires a registered current-term exam; rejects unknown or already settled exams.
+ * Requires a registered current-term exam whose module is part of the state and whose attempts are not
+ * exhausted; anything else is rejected with a RangeError and a German message, which the decision page shows
+ * as the reason of a blocked decision (ADR 0008).
  */
 export function compareDecision(
   state: AcademicState,
@@ -17,15 +19,17 @@ export function compareDecision(
   const module = state.modules.find((entry) => entry.id === exam?.moduleId);
   if (
     !exam ||
-    !module ||
     exam.status !== "registered" ||
     compare(exam.term, state.currentTerm) !== 0
   )
     throw new RangeError(
       "Die Prüfung ist in diesem Semester nicht angemeldet.",
     );
+  if (!module)
+    throw new RangeError("Zu dieser Prüfung fehlt das Modul im Studienstand.");
+  const { maxAttempts } = ATTEMPT_RULE;
   const attemptsBefore = usedAttempts(state.exams, module.id);
-  if (attemptsBefore >= 3)
+  if (attemptsBefore >= maxAttempts)
     throw new RangeError("Es sind bereits drei Prüfungsversuche genutzt.");
   const options: DecisionOption[] = exam.withdrawalDeadline
     ? ["attendPass", "attendFail", "withdraw"]
@@ -57,9 +61,9 @@ export function compareDecision(
     if (option === "attendFail")
       consequences.push({
         id: "attempt-used",
-        severity: attemptsUsed === 3 ? "critical" : "info",
+        severity: attemptsUsed === maxAttempts ? "critical" : "info",
         title: "Prüfungsversuch zählt",
-        detail: `${attemptsUsed} von 3 Versuchen genutzt.`,
+        detail: `${attemptsUsed} von ${maxAttempts} Versuchen genutzt.`,
         ruleId: "DR-8",
       });
     if (option === "withdraw")
@@ -67,7 +71,7 @@ export function compareDecision(
         id: "attempt-unchanged",
         severity: "info",
         title: "Kein Prüfungsversuch verbraucht",
-        detail: `${attemptsUsed} von 3 Versuchen genutzt. Eine Abmeldung zählt nicht als Versuch.`,
+        detail: `${attemptsUsed} von ${maxAttempts} Versuchen genutzt. Eine Abmeldung zählt nicht als Versuch.`,
         ruleId: "DR-5",
       });
     const priority = { critical: 0, tight: 1, info: 2 };
@@ -78,7 +82,7 @@ export function compareDecision(
       option,
       status: projection.status,
       blockedModuleIds: projection.blockedModuleIds,
-      ...(option !== "attendPass" && attemptsUsed < 3
+      ...(option !== "attendPass" && attemptsUsed < maxAttempts
         ? {
             nextAttemptTerm:
               option === "attendFail"

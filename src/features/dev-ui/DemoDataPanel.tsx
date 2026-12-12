@@ -2,24 +2,12 @@ import { useState } from "react";
 import { DEMO_TIME_ZONE, FLAGS } from "@/config/demo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SERVICE_LABELS as labels } from "@/components/common/labels";
+import type { ServiceKey } from "@/services/types";
 import { useDemoStore } from "@/store/use-demo-store";
 
-const labels = {
-  pos: "POS",
-  moodle: "Moodle",
-  mail: "Mail",
-  website: "Website",
-  rules: "Regelwerk",
-  assistant: "Assistent",
-} as const;
-const keys = [
-  "pos",
-  "moodle",
-  "mail",
-  "website",
-  "rules",
-  "assistant",
-] as const;
+// SERVICE_LABELS is a Record<ServiceKey, …>, so its keys list every service in loading order.
+const keys = Object.keys(labels) as ServiceKey[];
 const statusLabels = {
   idle: "Noch nicht geladen",
   loading: "Wird geladen …",

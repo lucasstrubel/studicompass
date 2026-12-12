@@ -15,6 +15,7 @@ import type {
   Term,
 } from "@/domain/types";
 import { DEMO_CURRENT_TERM, DEMO_NOW } from "@/config/demo";
+import { CHANNELS } from "@/domain/channels";
 import { examAdmission } from "@/domain/coursework";
 import { compareDecision, hasSpecialRuleImpact } from "@/domain/decision";
 import {
@@ -27,7 +28,7 @@ import { allowedMoveTerms, projectPlan } from "@/domain/projection";
 import { trafficLight } from "@/domain/rules";
 import { compare, next, semesterNumber } from "@/domain/terms";
 import { deadlineInstant } from "@/lib/zoned-time";
-import type { DemoState } from "./demo-store";
+import type { DemoState } from "./state";
 
 function academicState(state: DemoState): AcademicState | null {
   const pos = state.resources.pos.data;
@@ -49,9 +50,9 @@ function academicState(state: DemoState): AcademicState | null {
 }
 
 function inbox(state: DemoState): InboxItem[] {
-  const { pos, moodle, mail, website } = state.resources;
-  return [pos, moodle, mail, website]
-    .flatMap((resource) => resource.data?.inbox ?? [])
+  return CHANNELS.flatMap(
+    (channel) => state.resources[channel].data?.inbox ?? [],
+  )
     .map((item) => ({
       ...item,
       read: item.read || state.readInboxIds.includes(item.id),
@@ -60,10 +61,9 @@ function inbox(state: DemoState): InboxItem[] {
 }
 
 function deadlines(state: DemoState): Deadline[] {
-  const { pos, moodle, mail, website } = state.resources;
-  return [pos, moodle, mail, website]
-    .flatMap((resource) => resource.data?.deadlines ?? [])
-    .sort((left, right) => left.dueAt.localeCompare(right.dueAt));
+  return CHANNELS.flatMap(
+    (channel) => state.resources[channel].data?.deadlines ?? [],
+  ).sort((left, right) => left.dueAt.localeCompare(right.dueAt));
 }
 
 function sameTerm(left: Term | null, right: Term | null) {

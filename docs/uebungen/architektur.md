@@ -85,7 +85,9 @@ Die Parameter in den Daten werden im Code nirgends gelesen. Ändert jemand nur e
 
 ### 2.1 Auswahl
 
-StudiCompass ist funktional geschrieben (TypeScript, React), Klassen gibt es kaum. Die Entsprechung einer Klasse mit vielen Abhängigkeiten ist die Fabrik **`createDemoStore`** in [`src/store/demo-store.ts`](../../src/store/demo-store.ts): 781 Zeilen, rund 30 Aktionen, Abhängigkeiten zu Services, Speicher, Selektoren, Fachlogik, Konfiguration und Hilfsfunktionen.
+StudiCompass ist funktional geschrieben (TypeScript, React), Klassen gibt es kaum. Die Entsprechung einer Klasse mit vielen Abhängigkeiten ist die Fabrik **`createDemoStore`** in [`src/store/demo-store.ts`](https://github.com/lucasstrubel/studicompass/blob/v1.0.0/src/store/demo-store.ts) (Stand `v1.0.0`): 781 Zeilen, rund 30 Aktionen, Abhängigkeiten zu Services, Speicher, Selektoren, Fachlogik, Konfiguration und Hilfsfunktionen.
+
+Die Abschnitte 2.1 bis 2.5 prüfen diesen Stand. Der Umbau nach dem Entwurf aus 2.5 folgte am 12.12.2026; was davon umgesetzt ist und wo er abweicht, steht in [2.7](#27-umsetzung-am-12122026).
 
 ![createDemoStore heute](../diagramme/architektur/demo-store-ist.svg)
 
@@ -150,11 +152,40 @@ Quelle: [`demo-store-soll.puml`](../diagramme/architektur/demo-store-soll.puml)
 | Zyklus auf Typebene                   | ADP (keine Zyklen) | `DemoState` in eine eigene Datei `state.ts`, von der Fabrik und Selektoren abhängen                                                    |
 | Migration vermischt mit Aktionen      | SRP                | `persistence.ts` mit `partialize`, `migrate` und den Lesefunktionen                                                                    |
 
-Der Entwurf ist ein Vorschlag und nicht umgesetzt. Er ändert kein Verhalten; die bestehenden Tests (`demo-store.test.ts`, `selectors.test.ts`, End-to-End) sichern einen Umbau ab.
+Der Entwurf ändert kein Verhalten; die bestehenden Tests (`demo-store.test.ts`, `selectors.test.ts`, End-to-End) sichern einen Umbau ab. Er ist am 12.12.2026 umgesetzt, mit einer bewussten Abweichung bei der Zeit ([2.7](#27-umsetzung-am-12122026)).
 
 ### 2.6 Karteo-Übung zum Vergleich
 
-`KartenService` vereint Prompt, Anbieterwahl, Parsen, Speichern und Benachrichtigen (SRP), unterscheidet Anbieter per Fallunterscheidung (OCP) und erzeugt Verbindung und Mailer selbst (DIP, DI). Abhilfe: Schnittstelle Sprachmodell mit Adapter je Anbieter, Schnittstellen für Ablage und Benachrichtigung, Übergabe im Konstruktor, Nachbedingung des Parsers festlegen. Der Vergleich zeigt: StudiCompass hat das DIP-Problem an der Datenherkunft bereits gelöst (ADR 0001), das SRP-Problem im Store aber nicht.
+`KartenService` vereint Prompt, Anbieterwahl, Parsen, Speichern und Benachrichtigen (SRP), unterscheidet Anbieter per Fallunterscheidung (OCP) und erzeugt Verbindung und Mailer selbst (DIP, DI). Abhilfe: Schnittstelle Sprachmodell mit Adapter je Anbieter, Schnittstellen für Ablage und Benachrichtigung, Übergabe im Konstruktor, Nachbedingung des Parsers festlegen. Der Vergleich zeigt: StudiCompass hatte das DIP-Problem an der Datenherkunft bereits gelöst (ADR 0001), das SRP-Problem im Store in `v1.0.0` aber nicht.
+
+### 2.7 Umsetzung am 12.12.2026
+
+Der Entwurf aus 2.5 ist umgesetzt, ohne Änderung des Verhaltens: Alle Store-, Selektor- und Seitentests liefen nach dem Umbau unverändert grün. Die Bausteinsicht des umgebauten Stores steht in [arc42, Abschnitt 5.3](../architektur/arc42.md#53-ebene-2-whitebox-store).
+
+![Store aus Slices, umgesetzt](../diagramme/architektur/store-slices.svg)
+
+Quelle: [`store-slices.puml`](../diagramme/architektur/store-slices.puml)
+
+| Befund                                                 | Umgesetzt als                                                                                                                                                                | Beleg                                                              |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| sechs Verantwortungen (A-2, SRP)                       | fünf Slices unter `src/store/slices/` (Ressourcen, Simulation, Assistent, Einstellungen, eigene Einträge); `demo-store.ts` setzt sie nur noch zusammen (77 statt 781 Zeilen) | unveränderte Tests in `demo-store.test.ts` und `selectors.test.ts` |
+| Migration vermischt mit Aktionen (SRP)                 | `persistence.ts` (Lesen, Prüfen, Standardwerte), `validation.ts` (Grenzen und Prüfungen eigener Einträge)                                                                    | `demo-store.test.ts` (Migration, ungültige Werte)                  |
+| Kanalliste an zehn Stellen (A-3, OCP)                  | eine Liste `CHANNELS` in `src/domain/channels.ts`; `SERVICE_KEYS`, Zähler, leere Ressourcen, `connectedChannels`, Postfach und Fristen werden daraus abgeleitet              | `service-keys.test.ts`, `channels.test.ts`                         |
+| Zyklus auf Typebene (A-4, ADP)                         | `DemoState` in `src/store/state.ts`; Fabrik, Slices und Selektoren hängen davon ab                                                                                           | Architekturtest „keine Importzyklen“ (auch Typ-Importe)            |
+| Oberfläche importiert Werte aus `services/types` (A-5) | `CHANNELS` kommt aus der Fachlogik; die Oberfläche nimmt aus `services/types` nur noch Typen                                                                                 | Architekturtest „nur Typen aus den Services“                       |
+| Zeit und Verzögerung fest importiert (DIP, DI)         | **nicht umgesetzt**, siehe unten                                                                                                                                             | [ADR 0003](../adr/0003-jetzt-nur-ueber-demo-now.md)                |
+
+**Abweichung: „jetzt“ und die Verzögerung werden nicht übergeben.** Der Entwurf sah `createDemoStore({ services, storage, now, delayMs })` vor. Beim Umbau zeigte sich: Die Selektoren rechnen ebenfalls mit `DEMO_NOW` (Countdown, Fristen, aktuelles Semester). Ein übergebenes `now` nur im Store hätte zwei Zeitquellen geschaffen, die auseinanderlaufen können, etwa wenn ein Test die Abmeldefrist im Store verschiebt, die Anzeige der Frist aber weiter mit `DEMO_NOW` rechnet. Das widerspricht ADR 0003 („jetzt“ nur aus `DEMO_NOW`). Die Tests der Frist ersetzen deshalb weiter die Daten (eigener POS-Stub), nicht die Zeit. Die Verzögerung des Assistenten ist als `ASSISTANT_DELAY_MS` exportiert; Tests nutzen Fake-Timer. Würde „jetzt“ später echt, müsste es an einer Stelle für Store **und** Selektoren übergeben werden; das ist eine eigene Entscheidung.
+
+**Ein fünfter Kanal nach dem Umbau.** Statt zehn Stellen in acht Dateien (2.3) sind es noch fünf, und jede meldet der Compiler oder ein Test:
+
+| Datei                                    | Stelle                                                     | Wer meldet sie                                                         |
+| ---------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `src/domain/channels.ts`                 | Eintrag in `CHANNELS` und Beschriftung in `CHANNEL_LABELS` | Compiler (`Record<Channel, string>`)                                   |
+| `src/services/types.ts`                  | Daten-Typ, Service-Interface, `ServiceData`, `Services`    | Compiler                                                               |
+| `src/services/mock/index.ts`             | neuer Mock                                                 | Compiler (`Services`); `service-keys.test.ts` vergleicht die Schlüssel |
+| `src/store/slices/resources.ts`          | Ladefunktion in `loaders`                                  | Compiler (abgebildeter Typ über alle `ServiceKey`)                     |
+| `src/components/common/ChannelBadge.tsx` | Symbol                                                     | Compiler (`Record<Channel, …>`)                                        |
 
 ---
 
@@ -188,11 +219,13 @@ Der Unterschied zu StudiCompass: Bei Karteo _ist_ das Sprachmodell der Kern des 
 
 ## 4 Befunde und Folgen
 
-| Nr. | Befund                                                                              | Folge                                                                                                                     |
-| --- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| A-1 | Regelparameter (DR-3, DR-7, DR-8) stehen doppelt in Daten und Code, ohne Verbindung | Tests, die Parameter und Konstanten verbinden ([Testkonzept](../testkonzept.md)); gemeinsame Quelle als technische Schuld |
-| A-2 | `createDemoStore` hat sechs Verantwortungen (SRP)                                   | Entwurf „Slices“ (2.5); technische Schuld in arc42                                                                        |
-| A-3 | Kanalliste an zehn Stellen (OCP)                                                    | eine Liste, daraus abgeleitet; technische Schuld                                                                          |
-| A-4 | Zyklus auf Typebene zwischen Store und Selektoren                                   | `DemoState` in eigene Datei; technische Schuld                                                                            |
-| A-5 | Oberfläche importiert `CHANNELS` aus `services/types`                               | in die Fachlogik verschieben; Architekturtest erlaubt bis dahin nur `services/types`                                      |
-| A-6 | Datenherkunft gut verborgen (Änderung A)                                            | als ADR 0001 festgehalten; Architekturtest sichert die Richtung                                                           |
+Die Spalte „Folge“ ist der Vorschlag aus der Übung, die Spalte „Umsetzung“ der Stand nach den Entscheidungen vom 12.12.2026.
+
+| Nr. | Befund                                                                              | Folge (Vorschlag)                                                                                                         | Umsetzung (12.12.2026)                                                                                                                                          |
+| --- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-1 | Regelparameter (DR-3, DR-7, DR-8) stehen doppelt in Daten und Code, ohne Verbindung | Tests, die Parameter und Konstanten verbinden ([Testkonzept](../testkonzept.md)); gemeinsame Quelle als technische Schuld | behoben: Konstanten in `src/domain/rules.ts`, `src/data/rules.ts` bildet Parameter und Text daraus ([ADR 0007](../adr/0007-regelparameter-in-der-fachlogik.md)) |
+| A-2 | `createDemoStore` hat sechs Verantwortungen (SRP)                                   | Entwurf „Slices“ (2.5); technische Schuld in arc42                                                                        | behoben: fünf Slices, `persistence.ts`, `validation.ts` (2.7); Abweichung bei der Zeit begründet                                                                |
+| A-3 | Kanalliste an zehn Stellen (OCP)                                                    | eine Liste, daraus abgeleitet; technische Schuld                                                                          | behoben: `CHANNELS` in `src/domain/channels.ts`, `SERVICE_KEYS` daraus; fünf Stellen statt zehn, alle vom Compiler oder Test gemeldet                           |
+| A-4 | Zyklus auf Typebene zwischen Store und Selektoren                                   | `DemoState` in eigene Datei; technische Schuld                                                                            | behoben: `src/store/state.ts`; der Architekturtest prüft jetzt den ganzen Code auf Importzyklen                                                                 |
+| A-5 | Oberfläche importiert `CHANNELS` aus `services/types`                               | in die Fachlogik verschieben; Architekturtest erlaubt bis dahin nur `services/types`                                      | behoben: Die Oberfläche importiert aus `services/types` nur Typen; der Architekturtest prüft das                                                                |
+| A-6 | Datenherkunft gut verborgen (Änderung A)                                            | als ADR 0001 festgehalten; Architekturtest sichert die Richtung                                                           | keine Änderung nötig                                                                                                                                            |

@@ -26,6 +26,7 @@ npm run test       # Vitest
 npm run coverage   # Vitest mit Überdeckung und Schwellen (vite.config.ts), in CI nach check
 npm run check      # typecheck + lint + test + build  ← vor jedem PR grün
 npm run e2e        # Playwright gegen den Produktions-Build (installiertes Chrome, nicht Teil von check)
+npm run mutation   # Stryker-Mutationstest für src/domain (vitest.domain.config.ts, Bericht unter reports/), nicht Teil von check
 npm run docs:diagrams  # PlantUML-Quellen unter docs/ zu SVG rendern (Java + tools/plantuml.jar)
 ```
 
@@ -41,26 +42,30 @@ src/
     layout/     AppShell, NavigationMenu, Topbar, RightRail
     common/     StatusBadge, ChannelBadge, Countdown, EctsProgress, ConsequenceItem,
                 CitationList, DemoBadge, EmptyState, ErrorState, PageHeader, BrandMark, CourseDot, Segmented
-  domain/       reines TypeScript: types, terms, progress, rules, projection, decision, grades,
+  domain/       reines TypeScript: types, channels, terms, progress, rules, load, projection, decision, grades,
                 assistant-matching (+ Tests daneben)
   services/     Interfaces je Kanal und Regelwerk; mock/ mit Latenz und optionalem Fehler
   data/         Dummy-Daten
-  store/        Zustand-Store, Selektoren
+  store/        demo-store.ts (setzt die Slices zusammen), slices/, state.ts (DemoState), persistence.ts,
+                validation.ts, Selektoren
   config/       demo.ts (APP_NAME, DEMO_NOW, LATENCY_MS, FLAGS)
   lib/          cn, Formatierung (Datum, Countdown, ECTS, Noten), ics
   styles/       globals.css (Tailwind, Design-Tokens)
 public/praesentation/   reveal.js-Folien für SE2 (statisch, nicht von Vite gebaut); Quelle: docs/praesentation/konzept.md
 docs/                   PROZESS.md (Entstehung, für Besucher des Repos), TECHNIK.md (technische Details), img/ (Screenshots fürs README)
                         studienleistung/ (Einstieg SE2 Teil 2), architektur/arc42.md, adr/, testkonzept.md, uebungen/,
-                        definition-of-done.md, diagramme/ (PlantUML + SVG)
-.github/workflows/      check.yml: `npm run check`, `npm run coverage`, `npm audit` und `npm run e2e` bei jedem PR und auf main
+                        definition-of-done.md, usability-test.md, diagramme/ (PlantUML + SVG)
+.github/workflows/      check.yml: `npm run check`, `npm run coverage`, `npm audit` und `npm run e2e` bei jedem PR und auf main;
+                        mutation.yml: `npm run mutation` bei Änderungen an Fachlogik, Daten oder Testdaten (keine Pflichtprüfung)
 ```
 
 ## Architektur
 Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store → Services → Data.
 - `src/domain` ist pure TypeScript: keine React-Imports, keine Seiteneffekte, vollständig unit-getestet.
-- `src/architecture.test.ts` prüft diese Richtungen und die `DEMO_NOW`-Regel; bekannte Ausnahmen nur über `KNOWN_VIOLATIONS`, die Liste darf nur schrumpfen. Neue Regeln oder Rechnungen bekommen Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus StuPO oder Regeltext (`docs/testkonzept.md`).
+- `src/architecture.test.ts` prüft diese Richtungen, die `DEMO_NOW`-Regel, dass die UI aus `src/services` nur Typen importiert, und dass es keine Importzyklen gibt (auch nicht über Typ-Importe); bekannte Ausnahmen nur über `KNOWN_VIOLATIONS`, die Liste darf nur schrumpfen (derzeit leer). Neue Regeln oder Rechnungen bekommen Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus StuPO oder Regeltext (`docs/testkonzept.md`).
 - UI importiert **nie** direkt aus `src/data`; Daten kommen über Services in den Store.
+- Zahlen einer Regel (Schwellen, Höchstwerte) stehen einmal als Konstante in `src/domain` (`TRAFFIC_LIGHT_RULE`, `FOUNDATION_RULE`, `ATTEMPT_RULE`, `LOAD_RULE`); `src/data/rules.ts` bildet Parameter und Text daraus (ADR 0007). Ungültige Eingaben weist die Fachlogik mit `RangeError` und deutscher Meldung ab (ADR 0008).
+- Die Kanalliste ist `CHANNELS` in `src/domain/channels.ts`; Service-Schlüssel, leere Ressourcen und Kanalaufzählungen leiten sich daraus ab.
 - Jeder Kanal (POS, Moodle, Mail, Website) und das Regelwerk haben ein eigenes Service-Interface. Mocks simulieren Latenz und optional Fehler (`FLAGS.simulateErrors`).
 - „Jetzt“ ist ausschließlich `DEMO_NOW` – nie `new Date()` oder `Date.now()` in Komponenten oder Domäne.
 - Simulierte Aktionen (z. B. Abmeldung) ändern nur den Store, speichern vorher einen Snapshot (Rückgängig) und sind im UI als Simulation erkennbar.

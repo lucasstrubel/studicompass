@@ -8,7 +8,7 @@ participant "Übersicht\n(DashboardPage,\nImportantCard)" as dash
 participant "Folgen-Check\n(DecisionPage,\nComparisonTable)" as page
 participant "Selektoren\n(selectors.ts)" as sel
 participant "Fachlogik\n(decision.ts,\nprojection.ts)" as domain
-participant "Store\n(demo-store.ts)" as store
+participant "Store\n(slices/simulation.ts)" as store
 database "localStorage" as ls
 
 == Einstieg: „Jetzt wichtig“ ==
@@ -48,7 +48,7 @@ page --> user : Hinweis „Simuliert“ mit „Rückgängig“ (8 s)
 page -> dash : zurück zur Übersicht
 dash -> sel : selectProgress / selectPlan (neuer Zustand)
 sel -> domain : projectPlan(state mit Abmeldung)
-dash --> user : Status „Kritisch“, Projekt SS 2028 → SS 2029,\nKurslinie zeichnet sich neu
+dash --> user : Status „Kritisch“, Projekt SS 2028,\nAbschluss SS 2029; Kurslinie zeichnet sich neu
 
 == Rückgängig ==
 user -> dash : „Rückgängig“

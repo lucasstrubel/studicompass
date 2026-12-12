@@ -7,7 +7,7 @@ import { examAdmission } from "@/domain/coursework";
 import type { Coursework, CourseworkStatus } from "@/domain/types";
 import { DEMO_DAY } from "@/lib/demo-day";
 import { formatDate } from "@/lib/format";
-import { ENTRY_TITLE_MAX_LENGTH } from "@/store/demo-store";
+import { ENTRY_TITLE_MAX_LENGTH } from "@/store/validation";
 import { selectRulesById } from "@/store/selectors";
 import { useDemoStore } from "@/store/use-demo-store";
 

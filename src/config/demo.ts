@@ -22,5 +22,6 @@ export const FLAGS = { simulateErrors: false };
 /** Increment whenever the dummy data changes to discard older persisted demo states. */
 // P5-15 adds approved office responsibilities and A-09; preferences from versions 2/3 migrate additively.
 // Version 6: DR-10 depends on the job hours (30 ECTS from 15 hours a week).
-export const DATA_VERSION = 6;
+// Version 7: corrected sign-off of the room-change mail (Ihre Zentrale Prüfungsverwaltung).
+export const DATA_VERSION = 7;
 export const DEMO_STORAGE_KEY = `${APP_NAME.toLowerCase()}:demo`;

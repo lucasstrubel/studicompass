@@ -2,16 +2,23 @@ import { describe, expect, it } from "vitest";
 import { rules } from "@/data/rules";
 import { academicFixture } from "@/test/academic-fixture";
 import { compareDecision } from "./decision";
-import { trafficLight } from "./rules";
+import { projectPlan } from "./projection";
+import {
+  ATTEMPT_RULE,
+  FOUNDATION_RULE,
+  TRAFFIC_LIGHT_RULE,
+  trafficLight,
+} from "./rules";
 import type { ExamRecord } from "./types";
 
 /**
  * Equivalence classes and boundary values of the traffic light (DR-3, DR-7), derived from the rule texts,
  * not from the code (docs/testkonzept.md, section „Testentwurf“; exercise Qualität I). The class names
- * (g1, u1 …) refer to the table in docs/uebungen/qualitaet.md.
+ * (g1, u1 …) refer to the table in docs/uebungen/qualitaet.md. The target is the 210 ECTS of the degree, so
+ * every deficit from 60 ahead to 210 behind stays within valid, non-negative ECTS.
  */
 describe("trafficLight: equivalence classes and boundaries (DR-3, DR-7)", () => {
-  const target = 90;
+  const target = 210;
   const withDeficit = (deficit: number) =>
     trafficLight(target - deficit, target);
 
@@ -78,17 +85,83 @@ describe("trafficLight: equivalence classes and boundaries (DR-3, DR-7)", () => 
     }
   });
 
-  it.todo(
-    "u1: invalid input (NaN, negative ECTS) – behaviour not specified; decision open (docs/uebungen/qualitaet.md, T-3)",
-  );
+  it("boundary of the valid range: 0 earned of 0 target is on track", () => {
+    expect(trafficLight(0, 0)).toBe("onTrack");
+  });
 });
 
-describe("rule parameters match the calculation (finding A-1)", () => {
-  const params = (id: string) => {
-    const rule = rules.find((entry) => entry.id === id);
-    if (!rule) throw new Error(`Rule ${id} missing`);
-    return rule.params;
-  };
+const ruleById = (id: string) => {
+  const rule = rules.find((entry) => entry.id === id);
+  if (!rule) throw new Error(`Rule ${id} missing`);
+  return rule;
+};
+const params = (id: string) => ruleById(id).params;
+const summary = (id: string) => ruleById(id).citation.summary;
+
+/** Invalid classes, specified by ADR 0008 (finding T-3): rejected with a RangeError, one class per test. */
+describe("trafficLight: invalid input is rejected (ADR 0008)", () => {
+  it.each([
+    ["u1 earned not a number", NaN, 90, 0, 0],
+    ["u1 target infinite", 90, Infinity, 0, 0],
+    ["u2 earned negative (boundary −1)", -1, 90, 0, 0],
+    ["u2 target negative (boundary −0.5)", 90, -0.5, 0, 0],
+    ["u3 shift not a whole number", 90, 90, 0.5, 0],
+    ["u3 shift not a number", 90, 90, NaN, 0],
+    ["u4 open exams not a whole number", 90, 90, 0, 1.5],
+    ["u4 open exams negative (boundary −1)", 90, 90, 0, -1],
+  ])("%s", (_label, earned, target, shift, open) => {
+    expect(() => trafficLight(earned, target, shift, open)).toThrow(RangeError);
+  });
+
+  it("names what a valid input needs in German (ADR 0008)", () => {
+    expect(() => trafficLight(-1, 90)).toThrow(/ECTS ab 0/);
+  });
+});
+
+describe("rule parameters come from the domain (finding A-1, ADR 0007)", () => {
+  // Number words as the StuPO paraphrases spell them out.
+  const word: Record<number, string> = { 2: "zwei", 3: "drei", 4: "vier" };
+
+  it("DR-3, DR-7 and DR-8 display exactly the constants of the domain", () => {
+    expect(params("DR-3")).toEqual(TRAFFIC_LIGHT_RULE);
+    expect(params("DR-7")).toEqual(FOUNDATION_RULE);
+    expect(params("DR-8")).toEqual(ATTEMPT_RULE);
+  });
+
+  it("the DR-3 text names the thresholds of the calculation", () => {
+    const { onTrackMaxDeficit, criticalMinDeficit } = TRAFFIC_LIGHT_RULE;
+    expect(summary("DR-3")).toContain(
+      `Bis ${onTrackMaxDeficit} ECTS im Plan, ${onTrackMaxDeficit + 1}–${criticalMinDeficit - 1} knapp, ab ${criticalMinDeficit} kritisch`,
+    );
+  });
+
+  it("texts that spell out a number use the number of the constant", () => {
+    expect(summary("DR-7")).toContain(
+      `höchstens ${word[FOUNDATION_RULE.maxOpenFoundation]} Prüfungsleistungen`,
+    );
+    expect(summary("DR-8")).toContain(
+      `höchstens ${word[ATTEMPT_RULE.maxAttempts]}mal`,
+    );
+    const exhausted = structuredClone(academicFixture());
+    for (let attempt = 1; attempt <= ATTEMPT_RULE.maxAttempts; attempt += 1)
+      exhausted.exams.push({
+        id: `e-bwl2-word-${attempt}`,
+        moduleId: "m-bwl2",
+        term: { season: "WS", year: 2025 },
+        status: "failed",
+        grade: 5,
+        attempt,
+      });
+    expect(() => compareDecision(exhausted, "e-bwl2-ws26")).toThrow(
+      `bereits ${word[ATTEMPT_RULE.maxAttempts]} Prüfungsversuche`,
+    );
+    const capitalised = word[ATTEMPT_RULE.maxAttempts].replace(/^./, (first) =>
+      first.toUpperCase(),
+    );
+    expect(projectPlan(exhausted).consequences[0]?.detail).toContain(
+      `${capitalised} Prüfungsversuche sind genutzt`,
+    );
+  });
 
   it("DR-3: the displayed thresholds are the ones trafficLight uses", () => {
     const { onTrackMaxDeficit, criticalMinDeficit } = params("DR-3");

@@ -1,0 +1,82 @@
+@startuml store-slices
+!pragma layout smetana
+!include ../_stil.puml
+set separator none
+hide empty members
+title Bausteinsicht Ebene 2: Whitebox store (arc42 Abschnitt 5.3)
+
+package "src/store" {
+  class "createDemoStore(services, storage)\n(demo-store.ts)" as Factory <<Fabrik>> {
+    setzt die Slices zusammen
+    resetDemo()
+  }
+  interface "DemoState\n(state.ts)" as DemoState <<Typ>>
+
+  package "slices/" {
+    class ResourceSlice {
+      resources, hydrate(), retry()
+      setChannelConnected()
+      --
+      cancelAll()
+    }
+    class SimulationSlice {
+      snapshot, whatIf
+      withdrawExam(), confirmAttend(), undo()
+      setWhatIf(), clearWhatIf()
+    }
+    class AssistantSlice {
+      assistantThread, assistantPending
+      askAssistant(), markAssistantHintSeen()
+      --
+      cancel()
+    }
+    class PreferencesSlice {
+      Lesestatus, Hinweise, Profil
+      saveProfile(), completeOnboarding()
+    }
+    class OwnEntriesSlice {
+      Notizen, Kurs-Links, Moodle-Adressen
+      Prüfungsvorleistungen, eigene Termine
+    }
+  }
+
+  class "persistence.ts" as Persistence {
+    defaultPreferences(), readPersisted()
+    safeStorage
+  }
+  class "validation.ts" as Validation {
+    Grenzen, validTitle(), validDueAt()
+    validJobHours()
+  }
+  class "selectors.ts, assistant-selectors.ts,\ninbox-selectors.ts, module-selectors.ts" as Selectors
+}
+
+interface "Services\n(services/types.ts)" as Services
+class "SERVICE_KEYS\n(services/types.ts)" as Keys
+class "CHANNELS\n(domain/channels.ts)" as Channels
+
+Factory *-- ResourceSlice
+Factory *-- SimulationSlice
+Factory *-- AssistantSlice
+Factory *-- PreferencesSlice
+Factory *-- OwnEntriesSlice
+Factory --> Persistence : persist(partialize, migrate, merge)
+ResourceSlice --> Services : load()
+ResourceSlice --> Keys
+Persistence --> Channels
+Persistence --> Validation
+OwnEntriesSlice --> Validation
+PreferencesSlice --> Validation
+SimulationSlice --> Selectors : selectAcademicState
+AssistantSlice --> Selectors : selectAssistantMatch
+Selectors ..> DemoState : nur Typ
+ResourceSlice ..> DemoState
+SimulationSlice ..> DemoState
+
+note bottom of Factory
+  Umgesetzt am 12.12.2026 (Befunde A-2, A-3, A-4).
+  Abweichung vom Entwurf: „jetzt“ wird nicht übergeben,
+  sondern bleibt DEMO_NOW für Store und Selektoren (ADR 0003).
+  Kein Importzyklus: Selektoren kennen nur den Typ.
+end note
+@enduml
