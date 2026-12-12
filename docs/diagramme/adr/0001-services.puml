@@ -1,6 +1,7 @@
 @startuml 0001-services
 !pragma layout smetana
 !include ../_stil.puml
+set separator none
 title ADR 0001: Ein Service-Interface je Kanal (Dependency Inversion)
 
 hide empty members
