@@ -1,6 +1,8 @@
 @startuml demo-store-soll
 !pragma layout smetana
 !include ../_stil.puml
+set separator none
+hide empty members
 title Vorschlag: Store aus Slices, je Verantwortung einer (Entwurf, nicht umgesetzt)
 
 package "store/state.ts" {

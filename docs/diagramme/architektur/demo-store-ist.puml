@@ -1,6 +1,8 @@
 @startuml demo-store-ist
 !pragma layout smetana
 !include ../_stil.puml
+set separator none
+hide empty members
 title createDemoStore heute: eine Fabrik, sechs Verantwortungen (781 Zeilen)
 
 class "createDemoStore(services, storage)" as Store <<Fabrik>> {
