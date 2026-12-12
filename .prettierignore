@@ -9,3 +9,7 @@ public/praesentation/vendor
 
 # Bericht von npm run coverage
 coverage
+
+# Bericht und Arbeitsordner von npm run mutation
+reports
+.stryker-tmp

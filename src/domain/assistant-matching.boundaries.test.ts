@@ -48,6 +48,19 @@ describe("matchAssistant: boundaries of the score", () => {
     expect(matchAssistant("abmeldenfrist", catalog)).toBeNull();
   });
 
+  it("punctuation separates words like a space", () => {
+    expect(matchAssistant("Abmelden?Frist!", catalog)).toBe("X-1");
+  });
+
+  it("an empty catalog never answers", () => {
+    expect(matchAssistant("abmelden frist", [])).toBeNull();
+  });
+
+  it("a catalog with a single entry answers from score 2, without a runner-up to compare", () => {
+    expect(matchAssistant("abmelden frist", [catalog[0]])).toBe("X-1");
+    expect(matchAssistant("abmelden", [catalog[0]])).toBeNull();
+  });
+
   it.each(["", "   ", "?!"])(
     "an empty question after normalisation (%j) never answers",
     (question) => {

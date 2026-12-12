@@ -63,14 +63,14 @@ export default defineConfig({
       // Exit criteria of the component level (docs/testkonzept.md): stricter for the domain logic.
       thresholds: {
         statements: 90,
-        branches: 80,
-        functions: 85,
-        lines: 90,
+        branches: 82,
+        functions: 88,
+        lines: 91,
         "src/domain/**/*.ts": {
-          statements: 97,
-          branches: 90,
+          statements: 99,
+          branches: 96,
           functions: 100,
-          lines: 97,
+          lines: 99,
         },
       },
     },

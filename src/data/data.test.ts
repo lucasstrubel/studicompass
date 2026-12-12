@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { DEMO_CURRENT_TERM } from "@/config/demo";
+import { usedAttempts } from "@/domain/progress";
+import { compare } from "@/domain/terms";
 import { modules } from "./modules";
 import { exams } from "./exams";
 import { rules } from "./rules";
@@ -30,6 +33,25 @@ describe("consistent example data", () => {
         .filter((module) => passed.has(module.id))
         .reduce((sum, module) => sum + module.ects, 0),
     ).toBe(45);
+  });
+
+  // The domain relies on these facts; its guard code for the opposite is listed as unreachable in
+  // docs/testkonzept.md, section 11.3.
+  it("records exams as POS would: registrations only for the current term, none after three attempts, one pass per module", () => {
+    const registered = exams.filter((exam) => exam.status === "registered");
+    expect(registered.length).toBeGreaterThan(0);
+    for (const exam of registered) {
+      expect(compare(exam.term, DEMO_CURRENT_TERM)).toBe(0);
+      expect(usedAttempts(exams, exam.moduleId)).toBeLessThan(3);
+    }
+    const passedModules = exams
+      .filter((exam) => exam.status === "passed")
+      .map((exam) => exam.moduleId);
+    expect(new Set(passedModules).size).toBe(passedModules.length);
+    const internship = modules.find(
+      (module) => module.isMilestone === "internship",
+    );
+    expect(passedModules).not.toContain(internship?.id);
   });
 
   it("resolves all module, exam, office, rule and follow-up references", () => {
