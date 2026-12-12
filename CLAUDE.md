@@ -25,6 +25,7 @@ npm run typecheck  # tsc -b
 npm run test       # Vitest
 npm run check      # typecheck + lint + test + build  ← vor jedem PR grün
 npm run e2e        # Playwright gegen den Produktions-Build (installiertes Chrome, nicht Teil von check)
+npm run docs:diagrams  # PlantUML-Quellen unter docs/ zu SVG rendern (Java + tools/plantuml.jar)
 ```
 
 ## Ordnerstruktur
@@ -49,6 +50,7 @@ src/
   styles/       globals.css (Tailwind, Design-Tokens)
 public/praesentation/   reveal.js-Folien für SE2 (statisch, nicht von Vite gebaut); Quelle: docs/praesentation/konzept.md
 docs/                   PROZESS.md (Entstehung, für Besucher des Repos), TECHNIK.md (technische Details), img/ (Screenshots fürs README)
+                        studienleistung/ (Einstieg SE2 Teil 2), uebungen/, definition-of-done.md, diagramme/ (PlantUML + SVG)
 .github/workflows/      check.yml: `npm run check` und `npm run e2e` bei jedem PR und auf main
 ```
 
@@ -74,6 +76,7 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 - Signatur ist die Kurslinie (△ Start, nummerierte Kreise, ◎ Abschluss): Karte der Übersicht, Kopf der Semesterspalten, Schrittanzeige im Onboarding. Keine weitere Dekoration. Icons aus Lucide; eigene SVGs nur für die Nadel (`BrandMark`) und die Modul-Zeichnungen (`ModuleIllustration`).
 - Schriftgrößen über die Typo-Klassen (`text-page-title` … `text-figure`); Zahlen (ECTS, Countdown, Noten) mit `tabular-nums`. Bricolage Grotesque nur auf `text-page-title`, `text-section-title` und `text-figure`, nie auf Labels, Buttons oder Tabellendaten. Kein Kicker über Überschriften, keine farbige Seitenkante.
 - Status „Im Plan / Knapp / Kritisch“ immer als Icon + Text + Farbe.
+- Diagramme der Dokumentation nur als PlantUML (`.puml` neben dem gerenderten SVG), nie Mermaid.
 - Realistische deutsche Texte; kein Lorem Ipsum, keine Bildplatzhalter, keine sichtbaren TODOs.
 - Jede Aussage zu Regeln oder Fristen zeigt ihre Quelle (`CitationList`); Regeln aus der StuPO nennen ihren Paragraphen (`section`, `verified: true`); eigene Rechenregeln der App tragen das Label „Beispiel“. Quellen stehen als Fußzeile am Ende ihrer Karte oder Zeile, unter den Aktionen, immer sichtbar.
 - Jeder Datenbereich hat Lade-, Leer- und Fehlerzustand.
@@ -89,4 +92,5 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 - Gepusht wird nur zum GitHub-Remote `origin`. Merges, Tags, Releases, Secrets und Repository-Einstellungen nur mit ausdrücklichem OK von Lucas.
 - `main` ist immer deploybar (Vercel deployt `main` als Produktion; jeder andere Branch bekommt eine Preview-URL).
 - Nie einchecken: Datenbanken, Logs, Secrets (`.env`), echte Nutzerdaten, fremde Designs.
+- Jeder PR folgt der Definition of Done (`docs/definition-of-done.md`, Checkliste in `.github/pull_request_template.md`).
 - Dateien als UTF-8 mit den Zeilenenden aus `.gitattributes` (LF, Windows-Skripte CRLF).

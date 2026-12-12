@@ -1,0 +1,25 @@
+@startgantt zeitleiste
+!include ../_stil.puml
+title Zeitleiste StudiCompass: Teil 1 (Prototyp) und Teil 2 (Weiterentwicklung)
+language de
+printscale daily zoom 2
+Project starts 2026-10-23
+saturday are closed
+sunday are closed
+
+-- Teil 1: Das richtige System entwickeln --
+[Konzept und Plan (m0)] starts 2026-10-23 and ends 2026-10-25
+[Fundament (m1)] starts 2026-10-26 and ends 2026-10-26
+[Fachlogik, Daten, Services, Store (m2)] starts 2026-10-27 and ends 2026-10-27
+[Kernablauf durchgängig (m3)] starts 2026-10-27 and ends 2026-10-27
+[Ergänzende Bereiche (m4)] starts 2026-10-27 and ends 2026-10-27
+[Überarbeitung 1: Teamtest] starts 2026-10-28 and ends 2026-10-31
+[Überarbeitung 2 und 3: Identität, echte Regeln] starts 2026-11-02 and ends 2026-11-07
+[Folien und Design-Review] starts 2026-11-08 and ends 2026-11-11
+[Präsentation SE2] happens 2026-11-13
+[v1.0.0 Stand der Prüfungsleistung] happens 2026-11-13
+
+-- Teil 2: Das System richtig entwickeln --
+[Rücksetzen auf v1.0.0] happens 2026-12-12
+[Beginn Studienleistung Teil 1–3 und Übungen] happens 2026-12-12
+@endgantt
