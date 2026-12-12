@@ -6,3 +6,6 @@ package-lock.json
 
 # Eingechecktes reveal.js
 public/praesentation/vendor
+
+# Bericht von npm run coverage
+coverage

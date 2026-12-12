@@ -1,0 +1,33 @@
+@startuml testdoubles
+!pragma layout smetana
+!include ../_stil.puml
+title Testdoubles: wo das Testsystem die echte Umgebung ersetzt (Testkonzept Abschnitt 4)
+
+package "Testobjekt" {
+  component "Store\ncreateDemoStore(services, storage)" as store
+  component "Fachlogik\nsrc/domain (rein)" as domain
+}
+
+package "Doubles" {
+  component "createMockServices({ latencyMs, shouldFail })\nFake: liefert Beispieldaten mit Latenz" as mock
+  component "eigener pos.load im Test\nStub: setzt eine Abmeldefrist je Fall\n(withdraw.boundaries.test.ts)" as stub
+  component "FLAGS.simulateErrors / shouldFail(key)\nFehler je Kanal" as fail
+  component "Speicher im Test\n(localStorage von jsdom)" as storage
+  component "academicFixture()\nfester Studienstand als Testdaten" as fixture
+  component "DEMO_NOW, DEMO_CURRENT_TERM\nfeste Zeit statt Uhr (config/demo.ts)" as now
+}
+
+store --> mock : services[key].load()
+store --> stub : pos.load() (ersetzt)
+mock ..> fail : fragt ab
+store --> storage : persist
+domain --> fixture : Eingabe in Tests
+store --> now : „jetzt“
+domain ..> now : currentTerm im Zustand\n(DEMO_CURRENT_TERM, vom Selektor gesetzt)
+
+note bottom of mock
+  Austauschbar, weil der Store nur die
+  Schnittstellen aus services/types.ts kennt
+  (ADR 0001, Dependency Inversion).
+end note
+@enduml
