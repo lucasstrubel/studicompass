@@ -1,0 +1,39 @@
+@startuml ci-pipeline
+!include ../_stil.puml
+title Prüfungen je Pull Request (.github/workflows/check.yml)
+
+start
+:Pull Request geöffnet oder Push auf main;
+fork
+  partition "Job check" {
+    :npm ci;
+    :npm run typecheck\n(tsc -b, strict);
+    :npm run lint\n(ESLint type-aware);
+    :npm run test\n(Vitest: Komponente, Integration,\nArchitekturtest);
+    :npm run build\n(Vite);
+    :npm run coverage\n(Schwellen aus vite.config.ts);
+    :npm audit --audit-level=high;
+  }
+fork again
+  partition "Job e2e" {
+    :npm ci;
+    :Produktions-Build und vite preview;
+    :Playwright in Google Chrome\n(Zeitzone Europe/Berlin);
+    if (fehlgeschlagen?) then (ja)
+      :test-results/ als Artefakt\n(7 Tage);
+    endif
+  }
+fork again
+  partition "Vercel" {
+    :Preview-Build je Branch;
+  }
+end fork
+if (alles grün?) then (ja)
+  :Review nach Definition of Done\n(Checkliste im PR);
+  :Merge per Squash nach OK;
+  stop
+else (nein)
+  :Fehler beheben, neuer Push;
+  stop
+endif
+@enduml

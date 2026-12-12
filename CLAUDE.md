@@ -23,6 +23,7 @@ npm run preview    # Build lokal ansehen
 npm run lint       # ESLint
 npm run typecheck  # tsc -b
 npm run test       # Vitest
+npm run coverage   # Vitest mit Überdeckung und Schwellen (vite.config.ts), in CI nach check
 npm run check      # typecheck + lint + test + build  ← vor jedem PR grün
 npm run e2e        # Playwright gegen den Produktions-Build (installiertes Chrome, nicht Teil von check)
 npm run docs:diagrams  # PlantUML-Quellen unter docs/ zu SVG rendern (Java + tools/plantuml.jar)
@@ -50,13 +51,15 @@ src/
   styles/       globals.css (Tailwind, Design-Tokens)
 public/praesentation/   reveal.js-Folien für SE2 (statisch, nicht von Vite gebaut); Quelle: docs/praesentation/konzept.md
 docs/                   PROZESS.md (Entstehung, für Besucher des Repos), TECHNIK.md (technische Details), img/ (Screenshots fürs README)
-                        studienleistung/ (Einstieg SE2 Teil 2), uebungen/, definition-of-done.md, diagramme/ (PlantUML + SVG)
-.github/workflows/      check.yml: `npm run check` und `npm run e2e` bei jedem PR und auf main
+                        studienleistung/ (Einstieg SE2 Teil 2), architektur/arc42.md, adr/, testkonzept.md, uebungen/,
+                        definition-of-done.md, diagramme/ (PlantUML + SVG)
+.github/workflows/      check.yml: `npm run check`, `npm run coverage`, `npm audit` und `npm run e2e` bei jedem PR und auf main
 ```
 
 ## Architektur
 Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store → Services → Data.
 - `src/domain` ist pure TypeScript: keine React-Imports, keine Seiteneffekte, vollständig unit-getestet.
+- `src/architecture.test.ts` prüft diese Richtungen und die `DEMO_NOW`-Regel; bekannte Ausnahmen nur über `KNOWN_VIOLATIONS`, die Liste darf nur schrumpfen. Neue Regeln oder Rechnungen bekommen Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus StuPO oder Regeltext (`docs/testkonzept.md`).
 - UI importiert **nie** direkt aus `src/data`; Daten kommen über Services in den Store.
 - Jeder Kanal (POS, Moodle, Mail, Website) und das Regelwerk haben ein eigenes Service-Interface. Mocks simulieren Latenz und optional Fehler (`FLAGS.simulateErrors`).
 - „Jetzt“ ist ausschließlich `DEMO_NOW` – nie `new Date()` oder `Date.now()` in Komponenten oder Domäne.

@@ -2,6 +2,13 @@
 
 Details zu Daten, Architektur, Gestaltung und Tests. Den Einstieg gibt das [README](../README.md), die Konventionen stehen in [CLAUDE.md](../CLAUDE.md).
 
+## Unit-Tests, Überdeckung und Architekturtest
+
+- Vorgehen, Stufen und Endekriterien beschreibt das [Testkonzept](testkonzept.md).
+- `npm run coverage` misst Anweisungs-, Zweig-, Funktions- und Zeilenüberdeckung mit V8 (`@vitest/coverage-v8`). Die Schwellen stehen in `vite.config.ts` (gesamt 90/80/85/90 %, `src/domain` 97/90/100/97 %); darunter schlägt der Befehl fehl. Der HTML-Bericht liegt danach unter `coverage/index.html` und wird nicht eingecheckt. CI führt den Befehl nach `npm run check` aus, danach `npm audit --audit-level=high`.
+- `src/architecture.test.ts` prüft die Schichtenregeln und „jetzt nur aus `DEMO_NOW`“ als normalen Vitest-Test. Bekannte Verstöße stehen in `KNOWN_VIOLATIONS`; ein Eintrag, der nicht mehr vorkommt, lässt den Test fehlschlagen.
+- Dateien `*.boundaries.test.ts` enthalten Testfälle aus Äquivalenzklassen und Grenzwerten; die Klassennamen (g1, u1 …) verweisen auf die [Qualitäts-Übung](uebungen/qualitaet.md). `*.spec.ts` sind Abnahmetests aus der Fachspezifikation.
+
 ## End-to-End-Tests
 
 - Playwright nutzt das lokal installierte **Google Chrome** (`channel: "chrome"`); ein Browser-Download ist nicht nötig. Ohne Chrome schlägt `e2e` fehl.
