@@ -1,0 +1,43 @@
+@startmindmap qualitaetsbaum
+!include ../_stil.puml
+title Qualitätsbaum StudiCompass (ISO/IEC 25010, Ziele mit Vorrang hervorgehoben)
+
+<style>
+mindmapDiagram {
+  node {
+    BackgroundColor #FFFFFF
+    LineColor #2B2F36
+  }
+  .ziel {
+    BackgroundColor #FDEBD8
+    LineColor #F28C28
+  }
+}
+</style>
+
+* Qualität von StudiCompass
+** Funktionale Eignung
+*** Richtigkeit der Regeln <<ziel>>
+**** QZ-1: jede Folge nennt Regel und StuPO-Paragraph
+**** QS-1: ECTS, Status und Prognose stimmen mit der StuPO überein
+** Benutzbarkeit
+*** Verständlichkeit <<ziel>>
+**** QZ-2: Folge einer Abmeldung ohne Hilfe richtig benannt (4 von 5 Testpersonen)
+*** Barrierefreiheit <<ziel>>
+**** QZ-3: Kernablauf vollständig per Tastatur, Kontrast AA
+*** Bedienung im schmalen Handy-Browser
+**** QS-2: keine horizontale Scrollleiste von 320 bis 1920 px
+left side
+** Wartbarkeit
+*** Änderbarkeit <<ziel>>
+**** QZ-4: Kanal von Mock auf echte Anbindung, UI unverändert
+*** Testbarkeit <<ziel>>
+**** QZ-5: Fachlogik ohne Netz, Zeit und Zufall testbar
+**** QS-3: Testlauf reproduzierbar, unabhängig vom Datum
+** Zuverlässigkeit
+*** Fehlertoleranz
+**** QS-4: fällt ein Kanal aus, bleiben die anderen nutzbar
+** Sicherheit
+*** Vertraulichkeit
+**** QS-5: keine Daten verlassen den Browser
+@endmindmap

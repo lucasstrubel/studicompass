@@ -1,0 +1,43 @@
+@startuml bausteine-ebene2-domain
+!pragma layout smetana
+!include ../_stil.puml
+title Bausteinsicht Ebene 2: Whitebox domain (arc42 Abschnitt 5.2)
+
+package "src/domain" {
+  component "types\nFachmodell: Module, Prüfungen,\nRegeln, Projektion, Folgen" as types
+  component "terms\nSemester: next, compare,\nnextOffering, format" as terms
+  component "progress\nbestanden, ECTS Ist/Soll,\nVersuche, offene Grundstudiums-\nprüfungen (DR-1, 2, 5–8)" as progress
+  component "rules\nAmpel (DR-3, DR-7),\nnächstes Angebot (DR-4)" as rules
+  component "projection\nSemesterplan bis zum Abschluss,\nMeilensteine, Folgen\n(DR-6, 11, 12)" as projection #FDEBD8
+  component "decision\nFolgen-Check: drei Optionen\nim Vergleich (DR-5, 8, 15)" as decision #FDEBD8
+  component "grades\nNotenschnitt (DR-9)" as grades
+  component "load\nBelastungsgrenze (DR-10)" as load
+  component "milestones\nwelche Module zu welchem\nMeilenstein gehören" as milestones
+  component "coursework\nZulassung aus Prüfungs-\nvorleistungen (DR-13)" as coursework
+  component "assistant-matching\nFrage → Katalogeintrag,\nSonderfälle, Vorschläge" as matching
+}
+
+decision --> projection
+decision --> progress
+decision --> rules
+decision --> terms
+projection --> progress
+projection --> rules
+projection --> terms
+projection --> load
+rules --> terms
+progress --> terms
+grades --> progress
+
+
+note bottom of matching
+  milestones, coursework, load und matching
+  hängen nur von types ab.
+  matching arbeitet nur auf dem Antwortkatalog.
+end note
+
+legend right
+  Alle Bausteine hängen zusätzlich von types ab
+  (nicht eingezeichnet). Keine Zyklen.
+endlegend
+@enduml

@@ -1,0 +1,76 @@
+@startuml demo-store-soll
+!pragma layout smetana
+!include ../_stil.puml
+set separator none
+hide empty members
+title Vorschlag: Store aus Slices, je Verantwortung einer (Entwurf, nicht umgesetzt)
+
+package "store/state.ts" {
+  interface DemoState <<Typ>>
+}
+
+package "store/slices" {
+  class ResourceSlice {
+    resources, hydrate(), retry()
+    setChannelConnected()
+    --
+    braucht: Services
+  }
+  class SimulationSlice {
+    snapshot, withdrawExam()
+    confirmAttend(), undo(), whatIf
+    --
+    braucht: Uhr (now)
+  }
+  class AssistantSlice {
+    assistantThread, askAssistant()
+    --
+    braucht: Matcher, Timer
+  }
+  class PreferencesSlice {
+    hintTone, profile, onboarding
+  }
+  class OwnEntriesSlice {
+    notes, links, coursework,
+    personalDeadlines
+    --
+    braucht: Validierung (lib)
+  }
+}
+
+package "store/persistence.ts" {
+  class Persistence {
+    partialize(), migrate(), read…()
+    --
+    braucht: StateStorage, DATA_VERSION
+  }
+}
+
+class "createDemoStore(deps)" as Factory {
+  deps = { services, storage, now, delayMs }
+}
+
+interface Services
+class "selectors/*" as Sel
+
+Factory *-- ResourceSlice
+Factory *-- SimulationSlice
+Factory *-- AssistantSlice
+Factory *-- PreferencesSlice
+Factory *-- OwnEntriesSlice
+Factory --> Persistence
+ResourceSlice --> Services
+Sel --> DemoState
+ResourceSlice ..|> DemoState
+SimulationSlice ..|> DemoState
+
+note right of Factory
+  Wirkung:
+  - SRP: jede Slice hat einen Grund zur Änderung
+  - Zeit und Verzögerung werden übergeben (DI),
+    Tests brauchen keine Fake-Timer für DEMO_NOW
+  - Selektoren hängen vom Typ in state.ts ab,
+    nicht von der Fabrik: kein Zyklus
+  - die Liste der Services steht an einer Stelle
+end note
+@enduml

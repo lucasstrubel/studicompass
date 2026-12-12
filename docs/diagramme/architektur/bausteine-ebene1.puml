@@ -1,0 +1,51 @@
+@startuml bausteine-ebene1
+!pragma layout smetana
+!include ../_stil.puml
+title Bausteinsicht Ebene 1: Whitebox StudiCompass (arc42 Abschnitt 5.1)
+
+package "Oberfläche" {
+  component "app\nRouter, Shell, Provider" as app
+  component "features\nje Bereich eine Seite:\ndashboard, decision, planner,\nmodules, inbox, deadlines,\nassistant, offices, settings,\nonboarding, profile" as features
+  component "components\ncommon (Status, Quellen,\nResourceBoundary …),\nlayout, ui (shadcn)" as components
+}
+
+component "store\nZustand-Store, Selektoren,\nSimulation mit Snapshot" as store
+component "domain\nreine Fachlogik:\nStudienstand, Regeln,\nProjektion, Folgen-Check,\nAssistent-Abgleich" as domain #FDEBD8
+component "services\nSchnittstelle je Kanal\nund Regelwerk" as services
+component "services/mock\nMocks mit Latenz\nund optionalem Fehler" as mock #EEF1F5
+component "data\nBeispieldaten:\nModule, Prüfungen, Regeln,\nPostfach, Fristen, Katalog" as data #EEF1F5
+component "config\nDEMO_NOW, LATENCY_MS,\nFLAGS, DATA_VERSION" as config
+component "lib\nFormatierung, ICS,\nZeitzone, URL" as lib
+
+app --> features : rendert
+features --> components : nutzt
+features --> store : liest über Selektoren,\nruft Aktionen auf
+components --> store : ResourceBoundary\nliest Ladezustand
+store --> domain : berechnet mit
+store --> services : lädt über Schnittstelle
+mock ..|> services : implementiert
+store ..> mock : Standard-Implementierung\n(createDemoStore)
+mock --> data : kopiert
+features --> domain : Typen, Formatierung\nvon Semestern
+features --> lib
+store --> config
+mock --> config
+
+note right of domain
+  Keine React-Imports, keine Seiteneffekte,
+  keine Systemzeit: „jetzt“ kommt als Parameter
+  aus DEMO_NOW. Vollständig unit-getestet.
+end note
+
+note bottom of data
+  Die Oberfläche importiert nie aus data.
+  Daten kommen über Services in den Store.
+end note
+
+legend right
+  Pfeil: „hängt ab von“ (Import)
+  gestrichelt mit Dreieck: implementiert
+  grau: simuliert (Prototyp)
+  Mandarine: Kern der Fachlogik
+endlegend
+@enduml
