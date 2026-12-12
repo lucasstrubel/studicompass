@@ -10,7 +10,11 @@
 !$mandarine_weich = "#FDEBD8"
 !$simuliert = "#EEF1F5"
 
-skinparam defaultFontName "Hanken Grotesk, Arial"
+' Schrift: Arial. PlantUML schreibt den Namen unverändert als eine Schriftfamilie ins SVG; eine Liste wie
+' "Hanken Grotesk, Arial" wäre dort ein einziger, unbekannter Name, und Browser zeigten eine Serifenschrift.
+' Arial gibt es fast überall (unter Linux metrisch gleich als Liberation Sans), und PlantUML misst die
+' Kästen mit derselben Schrift, in der sie angezeigt werden.
+skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam defaultFontColor $graphit
 skinparam backgroundColor $flaeche
