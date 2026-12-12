@@ -1,10 +1,11 @@
 import { matchAssistant } from "@/domain/assistant-matching";
 import { passedModuleRecords } from "@/domain/progress";
+import { ATTEMPT_RULE } from "@/domain/rules";
 import { compare, format, next, semesterNumber } from "@/domain/terms";
 import { DEMO_NOW } from "@/config/demo";
 import { formatGrade, formatShortDateTime } from "@/lib/format";
 import type { AssistantEntry } from "@/domain/types";
-import type { DemoState } from "./demo-store";
+import type { DemoState } from "./state";
 import {
   selectAcademicState,
   selectBasePlan,
@@ -85,12 +86,12 @@ export function selectAssistantPersonal(
             const module = academic.modules.find(
               (item) => item.id === exam.moduleId,
             );
-            if ((exam.attempt ?? 1) >= 3)
+            if ((exam.attempt ?? 1) >= ATTEMPT_RULE.maxAttempts)
               return `${module?.title ?? "Prüfung"}: drei Versuche nicht bestanden. Ein weiterer regulärer Versuch ist nicht möglich. Bitte wende dich an die Prüfungsverwaltung.`;
             if (!module) return "";
             return retakeNow(module.id)
-              ? `${module.title}: Versuch ${exam.attempt ?? 1} nicht bestanden; die Wiederholung (Versuch ${(exam.attempt ?? 1) + 1} von 3) ist in diesem Prüfungszeitraum angemeldet.`
-              : `${module.title}: Versuch ${exam.attempt ?? 1} nicht bestanden; Wiederholung im nächsten Prüfungszeitraum (${format(next(academic.currentTerm))}), Versuch ${(exam.attempt ?? 1) + 1} von 3.`;
+              ? `${module.title}: Versuch ${exam.attempt ?? 1} nicht bestanden; die Wiederholung (Versuch ${(exam.attempt ?? 1) + 1} von ${ATTEMPT_RULE.maxAttempts}) ist in diesem Prüfungszeitraum angemeldet.`
+              : `${module.title}: Versuch ${exam.attempt ?? 1} nicht bestanden; Wiederholung im nächsten Prüfungszeitraum (${format(next(academic.currentTerm))}), Versuch ${(exam.attempt ?? 1) + 1} von ${ATTEMPT_RULE.maxAttempts}.`;
           })
           .join(" ") || "Aktuell gibt es keine nicht bestandene offene Prüfung."
       );

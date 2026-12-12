@@ -17,7 +17,7 @@ import {
 } from "@/store/selectors";
 import { useDemoStore } from "@/store/use-demo-store";
 import { cn } from "@/lib/utils";
-import { CHANNELS } from "@/services/types";
+import { CHANNELS } from "@/domain/channels";
 
 /** Next deadline with countdown (US-05). Rendered in the rail on desktop and in the main column below. */
 export function NextDeadline({ className }: { className?: string }) {

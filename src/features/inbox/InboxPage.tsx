@@ -19,7 +19,7 @@ import { useDemoStore } from "@/store/use-demo-store";
 import { selectInbox } from "@/store/selectors";
 import { selectInboxReason } from "@/store/inbox-selectors";
 import type { Channel, InboxItem } from "@/domain/types";
-import { CHANNELS } from "@/services/types";
+import { CHANNELS } from "@/domain/channels";
 import { formatDateTime } from "@/lib/format";
 import { DEMO_NOW } from "@/config/demo";
 import { cn } from "@/lib/utils";

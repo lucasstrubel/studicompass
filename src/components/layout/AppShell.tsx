@@ -8,7 +8,7 @@ import { useDemoStore } from "@/store/use-demo-store";
 import { CHANNEL_LABELS } from "@/components/common/labels";
 import { AssistantLauncher } from "@/features/assistant/AssistantLauncher";
 import { ProductTour } from "@/features/onboarding/ProductTour";
-import { CHANNELS } from "@/services/types";
+import { CHANNELS } from "@/domain/channels";
 import { cn } from "@/lib/utils";
 
 /** Layout of every app page; the route's handle supplies title and right column. */

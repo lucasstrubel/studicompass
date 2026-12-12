@@ -1,4 +1,7 @@
 /** Domain objects; WS years denote the starting year. */
+import type { Channel } from "./channels";
+
+export type { Channel };
 export type Season = "WS" | "SS";
 export interface Term {
   season: Season;
@@ -6,7 +9,6 @@ export interface Term {
 }
 export type Offering = "WS" | "SS" | "BOTH";
 export type Phase = "foundation" | "main";
-export type Channel = "pos" | "moodle" | "mail" | "website";
 
 export interface Citation {
   document: string;

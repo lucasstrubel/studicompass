@@ -1,7 +1,6 @@
 import type {
   AssistantEntry,
   AssistantFallback,
-  Channel,
   DecisionHint,
   Deadline,
   ExamRecord,
@@ -14,6 +13,7 @@ import type {
   Rule,
   Student,
 } from "@/domain/types";
+import { CHANNELS } from "@/domain/channels";
 
 export interface ChannelContent {
   inbox: InboxItem[];
@@ -70,16 +70,12 @@ export interface ServiceData {
   assistant: AssistantData;
 }
 export type ServiceKey = keyof ServiceData;
-/** The four channels among the services (Kanal). */
-export const CHANNELS = [
-  "pos",
-  "moodle",
-  "mail",
-  "website",
-] as const satisfies readonly Channel[];
-export function isChannel(key: string): key is Channel {
-  return (CHANNELS as readonly string[]).includes(key);
-}
+/** Every service behind the store, in loading order: the four channels plus rules and assistant. */
+export const SERVICE_KEYS = [
+  ...CHANNELS,
+  "rules",
+  "assistant",
+] as const satisfies readonly ServiceKey[];
 export interface Services {
   pos: PosService;
   moodle: MoodleService;

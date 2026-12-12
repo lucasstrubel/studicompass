@@ -12,7 +12,7 @@ import { selectAcademicState, selectAgenda } from "@/store/selectors";
 import { DEMO_NOW } from "@/config/demo";
 import type { PersonalDeadline } from "@/domain/types";
 import { downloadDeadlines } from "@/lib/ics";
-import { CHANNELS } from "@/services/types";
+import { CHANNELS } from "@/domain/channels";
 import { DeadlineDialog } from "./DeadlineDialog";
 import { groupDeadlines } from "./deadline-groups";
 import { DeadlineCalendar } from "./DeadlineCalendar";

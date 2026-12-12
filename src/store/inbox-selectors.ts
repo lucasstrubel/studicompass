@@ -1,7 +1,7 @@
 import { DEMO_NOW } from "@/config/demo";
 import type { InboxItem } from "@/domain/types";
 import { formatShortDateTime } from "@/lib/format";
-import type { DemoState } from "./demo-store";
+import type { DemoState } from "./state";
 import { selectAcademicState, selectDeadlines } from "./selectors";
 
 export function selectInboxReason(state: DemoState, item: InboxItem): string {

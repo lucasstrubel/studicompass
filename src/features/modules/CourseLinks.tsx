@@ -3,7 +3,7 @@ import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CourseLink } from "@/domain/types";
 import { parseWebUrl } from "@/lib/url";
-import { LINK_LABEL_MAX_LENGTH } from "@/store/demo-store";
+import { LINK_LABEL_MAX_LENGTH } from "@/store/validation";
 import { useDemoStore } from "@/store/use-demo-store";
 
 const FIELD =

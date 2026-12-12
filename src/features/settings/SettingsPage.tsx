@@ -18,7 +18,7 @@ import { useDemoStore } from "@/store/use-demo-store";
 import { APP_NAME } from "@/config/demo";
 import { CitationList } from "@/components/common/CitationList";
 import type { Notification } from "@/domain/types";
-import { CHANNELS } from "@/services/types";
+import { CHANNELS } from "@/domain/channels";
 import { ProfileSection } from "@/features/profile/ProfileSection";
 
 const TYPES: { type: Notification["type"]; label: string }[] = [

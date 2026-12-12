@@ -1,4 +1,4 @@
-import type { DemoState } from "./demo-store";
+import type { DemoState } from "./state";
 import { selectAcademicState } from "./selectors";
 import type { ExamRecord, Module } from "@/domain/types";
 import { passedModuleRecords } from "@/domain/progress";
