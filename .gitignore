@@ -40,3 +40,6 @@ Thumbs.db
 
 # PlantUML-Jar für npm run docs:diagrams (lokal, nicht versioniert)
 tools/
+
+# Überdeckungsbericht (npm run coverage)
+coverage/

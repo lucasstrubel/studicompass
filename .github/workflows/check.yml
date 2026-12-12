@@ -25,6 +25,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # Exit criteria of the component level: coverage thresholds in vite.config.ts (docs/testkonzept.md).
+      - run: npm run coverage
+      # Definition of Done D10: no known vulnerabilities of severity high or critical in dependencies.
+      - run: npm audit --audit-level=high
 
   e2e:
     name: e2e
