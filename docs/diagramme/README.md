@@ -31,4 +31,5 @@ Das Skript [`scripts/render-diagrams.mjs`](../../scripts/render-diagrams.mjs) re
 - Jede Sicht beantwortet eine Frage; ein Diagramm mischt keine Sichten (Architektur III).
 - C4: An jedem Element stehen Art, Technik und Verantwortung, jede Linie ist beschriftet.
 - Farben aus `_stil.puml`: Graphit für Linien und Text, Mandarine nur als Akzent, gestrichelte oder graue Elemente für Simuliertes.
-- Nach jeder Änderung an einer Quelle `npm run docs:diagrams` ausführen und das SVG mit einchecken.
+- Schrift ist Arial. PlantUML schreibt den Wert von `defaultFontName` als einen einzigen Familiennamen in das SVG. Eine Liste wie „Hanken Grotesk, Arial“ fände kein Browser, und die Diagramme fielen auf eine Serifenschrift zurück.
+- Nach jeder Änderung an einer Quelle `npm run docs:diagrams` ausführen und das SVG mit einchecken, danach `npm run docs:pdf`, weil die PDFs die SVGs einbetten.

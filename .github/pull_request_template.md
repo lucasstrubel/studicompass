@@ -18,7 +18,7 @@ Siehe [docs/definition-of-done.md](https://github.com/lucasstrubel/studicompass/
 - [ ] D6 Regeln und Fristen mit Quelle (Paragraph oder „Beispiel“)
 - [ ] D7 Barrierearm (Kontrast, Fokus, Tastatur, `aria-label`, reduzierte Bewegung)
 - [ ] D8 Lade-, Leer- und Fehlerzustand je Datenbereich
-- [ ] D9 Dokumentation angepasst (CLAUDE.md, TECHNIK.md, arc42, ADR)
+- [ ] D9 Dokumentation angepasst (CLAUDE.md, TECHNIK.md, arc42, ADR), PDFs neu erzeugt (`npm run docs:pdf`)
 - [ ] D10 `npm audit` ohne neue Meldungen
 - [ ] D11 Vercel-Preview läuft
 - [ ] D12 Prüffragen zu KI-erzeugtem Code beantwortet

@@ -48,6 +48,18 @@ Vercel baut die App bei jedem Push und veröffentlicht sie statisch (Preset Vite
 
 Lokal ist das nicht nötig: `npm run dev` und `npm run preview` liefern für unbekannte Pfade ohnehin `index.html`.
 
+## Dokumentation als PDF
+
+Neben jedem Markdown-Dokument unter `docs/` liegt dasselbe Dokument als PDF, für die Abgabe, zum Drucken und für Leser ohne Repository. `npm run docs:pdf` erzeugt alle neu, `npm run docs:pdf -- docs/testkonzept.md` einzelne. Das Skript [`scripts/render-pdf.mjs`](../scripts/render-pdf.mjs) arbeitet ohne Netzwerk:
+
+- `marked` wandelt das Markdown wie GitHub um: Tabellen, Aufgabenlisten und die Anker der Überschriften, damit Links wie `testkonzept.md#9-endekriterien` ihr Ziel behalten. Zwischen Zahl und „%“ oder „ECTS“ und nach „§“ setzt es ein geschütztes Leerzeichen.
+- Das lokal installierte Google Chrome druckt die Seite über Playwright als A4, wie bei `npm run e2e` ohne Browser-Download. Die Schriften der App (Hanken Grotesk, Bricolage Grotesque) kommen aus `node_modules/@fontsource-variable`, die Diagramme als SVG aus `docs/diagramme/`. Ein Bild, das nicht lädt, bricht den Lauf ab.
+- Die PDF ist getaggt (Struktur für Screenreader) und hat Lesezeichen aus den Überschriften. Die Fußzeile zeigt Titel und Seitenzahl.
+- Links innerhalb eines Dokuments bleiben in der PDF. Links auf andere Dokumente und auf Code führen zu GitHub (Branch `main`), weil eine PDF nur absolute Adressen speichert. Vor dem Merge zeigen sie deshalb auf den alten Stand von `main` oder auf Dateien, die es dort noch nicht gibt.
+- Reproduzierbar: Chrome schreibt die Uhrzeit des Drucks in die PDF und benennt Tabellenzellen in ihrer Struktur nach internen Nummern, die sich bei jedem Lauf ändern. Das Skript entfernt die Uhrzeit und nummeriert die Zellen der Reihe nach, jeweils ohne die Länge zu ändern, damit die Querverweistabelle der PDF gültig bleibt. Ein zweiter Lauf ohne Änderung an den Dokumenten ändert keine PDF; `git status` zeigt danach, ob die eingecheckten PDFs aktuell sind. Das gilt bei gleicher Chrome-Version und gleichen Systemschriften (Code in Cascadia Mono, Diagramme in Arial, Fußzeile in Segoe UI unter Windows). Ein anderer Rechner erzeugt gleich aufgebaute, aber nicht bytegleiche Dateien.
+- CI erzeugt die PDFs nicht, weil die Runner andere Schriften haben. Dass sie aktuell sind, gehört zur [Definition of Done](definition-of-done.md) (D9).
+- Nach einer Änderung an einem Diagramm erst `npm run docs:diagrams`, dann `npm run docs:pdf`: Die PDFs betten die SVGs ein.
+
 ## Komponenten-Übersicht (nur Entwicklung)
 
 Unter http://localhost:5173/_ui zeigt `npm run dev` die Farb-Tokens, die Typografie und alle shadcn/ui-Komponenten. Dazu gehört die Farbfamilie (`--tone-*`). Die Route gibt es nur im Entwicklungsserver: Im Produktions-Build und damit auch auf Vercel fehlt sie.
