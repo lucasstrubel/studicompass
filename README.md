@@ -83,7 +83,7 @@ Die App läuft dann unter http://localhost:5173. Beim ersten Aufruf öffnet sich
 
 ## Stand
 
-Der Prototyp ist in dem Stand eingefroren, in dem er im November 2026 als Prüfungsleistung vorgestellt wurde. Getestet hat ihn bisher nur das Projektteam. Die nächsten Schritte:
+Der Prototyp steht auf dem Stand, in dem er im November 2026 als Prüfungsleistung vorgestellt wurde. Im zweiten Teil der Vorlesung wird er von hier aus weiterentwickelt. Getestet hat ihn bisher nur das Projektteam. Die nächsten Schritte:
 
 - Usability-Test mit Studierenden, die den Prototyp nicht kennen
 - Import der ICS-Dateien in echte Kalender-Apps prüfen
