@@ -1,0 +1,30 @@
+@startuml kontext-fachlich
+!pragma layout smetana
+!include <C4/C4_Context>
+!include ../_stil.puml
+title Fachlicher Kontext (arc42 Abschnitt 3.1, C4 Ebene 1: Systemkontext)
+
+LAYOUT_LEFT_RIGHT()
+
+Person(student, "Studierende", "z. B. Niklas, UIB, 3. Semester, Nebenjob; organisiert das Studium am Laptop")
+
+System(sc, "StudiCompass", "Bündelt die Hochschulkanäle, zeigt den Studienstand, prüft Folgen von Entscheidungen, beantwortet Fragen zur Prüfungsordnung mit Quelle")
+
+System_Ext(pos, "POS", "Prüfungsverwaltung (im Prototyp simuliert)")
+System_Ext(moodle, "Moodle", "Lernplattform (im Prototyp simuliert)")
+System_Ext(mail, "Hochschul-Mail", "Postfach (im Prototyp simuliert)")
+System_Ext(web, "Hochschul-Website", "Mitteilungen, Fristen (im Prototyp simuliert)")
+System_Ext(stupo, "StuPO und Modulhandbuch", "Regelwerk; im Prototyp als Daten mit Paragraphen eingepflegt")
+Person_Ext(office, "Zuständige Stellen", "Prüfungsamt, Studiendekanat, Praktikantenamt")
+
+Rel(student, sc, "fragt Studienstand ab, prüft Abmeldung, stellt Fragen", "Browser")
+Rel(sc, student, "Studienstand, Folgen, Antworten mit Quelle")
+Rel(sc, pos, "liest Studiengang, Module, Prüfungen, Anmeldungen")
+Rel(sc, moodle, "liest Kursfortschritt, Abgaben, Mitteilungen")
+Rel(sc, mail, "liest Mails")
+Rel(sc, web, "liest Mitteilungen und Fristen")
+Rel(sc, stupo, "liest Regeln mit Paragraph")
+Rel(student, office, "schickt vorbereitete Anfrage (außerhalb des Systems)", "E-Mail")
+
+SHOW_LEGEND()
+@enduml

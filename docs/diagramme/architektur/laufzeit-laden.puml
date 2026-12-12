@@ -1,0 +1,45 @@
+@startuml laufzeit-laden
+!include ../_stil.puml
+title Laufzeitsicht: Kanäle laden, Ausfall eines Kanals und Wiederholung (arc42 Abschnitt 6.2)
+
+autonumber "<b>0."
+participant "Providers\n(providers.tsx)" as prov
+participant "Store\n(demo-store.ts)" as store
+participant "Services\n(Schnittstelle je Kanal)" as svc
+participant "Mock\n(services/mock)" as mock
+participant "ResourceBoundary\nje Kanal" as rb
+actor "Studierende" as user
+
+prov -> store : hydrate() beim App-Start
+par für pos, moodle, mail, website, rules, assistant
+  store -> store : load(key): verbunden? laufende Anfrage?\nstatus = "loading", requests[key]++
+  store -> svc : services[key].load()
+  svc -> mock : load()
+  mock -> mock : warten LATENCY_MS (500 ms)
+  alt FLAGS.simulateErrors oder shouldFail(key)
+    mock --> store : Error
+    store -> store : status = "error", deutscher Fehlertext
+  else Normalfall
+    mock --> store : structuredClone(Beispieldaten)
+    store -> store : status = "ready", updatedAt = DEMO_NOW
+  end
+end
+rb -> store : Ladezustand der benötigten Services
+alt ein benötigter Service lädt noch (keine Daten, kein Fehler)
+  rb --> user : Skelett
+else Service ohne Daten mit Fehler
+  rb --> user : Fehlerzustand mit „[Kanal] erneut laden“;\nandere Seitenbereiche und Kanäle bleiben nutzbar
+  user -> rb : „erneut laden“
+  rb -> store : retry(key) = load(key, force = true)
+  store -> svc : services[key].load()
+  note right
+    Eine ältere Anfrage desselben Kanals wird
+    über den Zähler requests[key] verworfen,
+    wenn eine neuere läuft (Wettlauf-Schutz).
+  end note
+else Kanal in den Einstellungen getrennt
+  rb --> user : Leerzustand „[Kanal] ist getrennt“
+else alle Daten vorhanden
+  rb --> user : Inhalt der Seite (eigene Leerzustände je Liste);\nFehler eines erneuten Ladens erscheinen darüber
+end
+@enduml

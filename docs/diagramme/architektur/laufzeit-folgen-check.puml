@@ -1,0 +1,67 @@
+@startuml laufzeit-folgen-check
+!include ../_stil.puml
+title Laufzeitsicht: Folgen-Check und simulierte Abmeldung mit Rückgängig (arc42 Abschnitt 6.1)
+
+autonumber "<b>0."
+actor "Studierende" as user
+participant "Übersicht\n(DashboardPage,\nImportantCard)" as dash
+participant "Folgen-Check\n(DecisionPage,\nComparisonTable)" as page
+participant "Selektoren\n(selectors.ts)" as sel
+participant "Fachlogik\n(decision.ts,\nprojection.ts)" as domain
+participant "Store\n(demo-store.ts)" as store
+database "localStorage" as ls
+
+== Einstieg: „Jetzt wichtig“ ==
+user -> dash : öffnet Übersicht
+dash -> sel : selectImportantDecisions(state)
+sel -> domain : compareDecision(state, examId)\nhasSpecialRuleImpact(outcomes)
+domain --> sel : Sonderregel greift (z. B. Bachelorvorprüfung)
+sel --> dash : Hinweis mit Modul, Frist und betroffener Regel
+user -> dash : „Folgen prüfen“
+dash -> page : navigiert zu /entscheidung/:examId
+
+== Vergleich der Optionen ==
+page -> sel : selectDecision(state, examId)
+sel -> domain : compareDecision(academicState, examId)
+activate domain
+domain -> domain : projectPlan(state) als Ausgangslage
+loop für bestehen, nicht bestehen, abmelden
+  domain -> domain : projectPlan(state, overrides)
+  domain -> domain : nur Unterschiede zur Ausgangslage behalten,\nVersuche nach DR-5/DR-8 ergänzen,\nnach Schwere sortieren
+end
+domain --> sel : DecisionOutcome[] (Status, Meilensteine,\nAbschlusssemester, Folgen mit Regel-ID)
+deactivate domain
+sel --> page : DecisionView inkl. Regeln mit Quelle
+page --> user : drei Optionen nebeneinander,\nQuellen als Fußzeile, Aktionen gleich gewichtet
+
+== Simulierte Abmeldung ==
+user -> page : „Abmeldung vornehmen“ (Simulation)
+page -> store : withdrawExam(examId)
+activate store
+store -> store : prüft: angemeldet, Frist >= DEMO_NOW,\nnoch nicht abgemeldet
+store -> store : snapshot = {withdrawnExamIds, confirmedExamIds}
+store -> store : withdrawnExamIds += examId, whatIf = []
+store -> ls : persist (Version DATA_VERSION)
+store --> page : true
+deactivate store
+page --> user : Hinweis „Simuliert“ mit „Rückgängig“ (8 s)
+page -> dash : zurück zur Übersicht
+dash -> sel : selectProgress / selectPlan (neuer Zustand)
+sel -> domain : projectPlan(state mit Abmeldung)
+dash --> user : Status „Kritisch“, Projekt SS 2028 → SS 2029,\nKurslinie zeichnet sich neu
+
+== Rückgängig ==
+user -> dash : „Rückgängig“
+dash -> sel : selectUndoableExamId(state)
+sel --> dash : examId (genau eine Änderung seit Snapshot)
+dash -> store : undo()
+store -> store : Zustand aus Snapshot, snapshot = null
+store -> ls : persist
+dash --> user : Ausgangslage wiederhergestellt
+
+note over store, ls
+  Es wird nichts an ein Hochschulsystem gesendet.
+  Die Abmeldung existiert nur im Store und im localStorage
+  und ist in der Oberfläche als Simulation gekennzeichnet.
+end note
+@enduml

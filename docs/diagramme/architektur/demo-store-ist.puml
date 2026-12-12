@@ -1,0 +1,54 @@
+@startuml demo-store-ist
+!pragma layout smetana
+!include ../_stil.puml
+title createDemoStore heute: eine Fabrik, sechs Verantwortungen (781 Zeilen)
+
+class "createDemoStore(services, storage)" as Store <<Fabrik>> {
+  .. Laden der Kanäle ..
+  resources, hydrate(), retry(key)
+  setChannelConnected(channel, connected)
+  .. Simulation ..
+  snapshot, withdrawnExamIds, confirmedExamIds
+  withdrawExam(id), confirmAttend(id), undo()
+  whatIf, setWhatIf(), clearWhatIf()
+  .. Assistent ..
+  assistantThread, assistantPending
+  askAssistant(question, id?)
+  .. Einstellungen und Profil ..
+  hintTone, notificationTypes, profile
+  setHintTone(), saveProfile(), completeOnboarding()
+  .. eigene Einträge ..
+  moduleNotes, courseLinks, coursework, personalDeadlines
+  saveCoursework(), savePersonalDeadline(), setModuleNote() …
+  .. Persistenz und Migration ..
+  readPreferences(), readOwnEntries(), readSnapshot()
+  migrate(version 2/3 → 6), resetDemo()
+}
+
+interface Services
+interface StateStorage
+class "selectors.ts" as Sel
+class "assistant-selectors.ts" as ASel
+class "domain/projection" as Proj
+class "config/demo" as Cfg
+class "services/mock" as Mock
+class "lib/url, lib/profile" as Lib
+
+Store --> Services : bekommt (DI)
+Store --> StateStorage : bekommt (DI)
+Store ..> Mock : Standardwert
+Store --> Sel : selectAcademicState
+Store --> ASel : selectAssistantMatch
+Store --> Proj : projectPlan
+Store --> Cfg : DEMO_NOW, DATA_VERSION
+Store --> Lib : Eingaben prüfen
+Sel ..> Store : import type DemoState
+ASel ..> Store : import type DemoState
+
+note bottom of Sel
+  Zyklus auf Typebene: demo-store importiert
+  Selektoren, die Selektoren importieren den
+  Typ DemoState aus demo-store. Zur Laufzeit
+  entfällt der Typ-Import, die Kopplung bleibt.
+end note
+@enduml

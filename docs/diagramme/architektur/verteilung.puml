@@ -1,0 +1,43 @@
+@startuml verteilung
+!pragma layout smetana
+!include ../_stil.puml
+title Verteilungssicht (arc42 Abschnitt 7)
+
+node "Endgerät" as device {
+  node "Browser (Chrome, Firefox, Safari, Edge)" as browser {
+    artifact "index.html + JS-Chunks\n(React, Router, Store, Fachlogik)" as bundle
+    database "localStorage\nSchlüssel studicompass:demo" as ls
+  }
+}
+
+cloud "Vercel" as vercel {
+  node "Edge-Netzwerk (CDN)" as cdn {
+    artifact "dist/ (statischer Build)" as dist
+    artifact "vercel.json\nSPA-Rewrite auf index.html" as rewrite
+    artifact "public/praesentation/\nreveal.js-Folien" as slides
+  }
+  node "Build" as build {
+    artifact "npm run build\n(tsc -b, vite build)" as viteb
+  }
+}
+
+cloud "GitHub" as gh {
+  artifact "Repository\nmain, Branches" as repo
+  node "Actions (ubuntu-latest)" as actions {
+    artifact "check: npm run check" as check
+    artifact "e2e: Playwright in Chrome" as e2e
+  }
+}
+
+browser --> cdn : HTTPS GET\n(Produktion: main,\nPreview: je Branch)
+bundle --> ls : liest/schreibt
+repo --> build : Push löst Build aus
+build --> cdn : veröffentlicht
+repo --> actions : Pull Request, Push auf main
+
+note bottom of browser
+  Kein Server-Code zur Laufzeit, keine Datenbank,
+  keine Requests an fremde Server: Alle Daten
+  stammen aus dem Bundle (Beispieldaten).
+end note
+@enduml

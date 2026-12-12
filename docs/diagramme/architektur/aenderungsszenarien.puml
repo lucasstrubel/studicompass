@@ -1,0 +1,45 @@
+@startuml aenderungsszenarien
+!pragma layout smetana
+!include ../_stil.puml
+title Schnitt prüfen an zwei Änderungen: welche Bausteine sind betroffen?
+
+skinparam component {
+  BackgroundColor<<A>> #FDEBD8
+  BorderColor<<A>> #F28C28
+  BackgroundColor<<B>> #E3ECFA
+  BorderColor<<B>> #3B6FC4
+  BackgroundColor<<AB>> #F3E3F7
+  BorderColor<<AB>> #8A3FA6
+}
+
+component "features/settings\n(Verbindungsdialog)" as settings <<A>>
+component "übrige features" as features
+component "components" as components
+component "store\n(nur Erzeugung:\ncreateDemoStore(services))" as store <<A>>
+component "domain/rules.ts\n(trafficLight: 6 und 24\nfest im Code)" as rules <<B>>
+component "übrige domain" as domain
+component "services/types" as services
+component "services/moodle\n(neuer Adapter)" as adapter <<A>>
+component "services/mock" as mock
+component "data/rules.ts\n(DR-3: Text und params)" as data <<B>>
+
+features --> store
+settings --> store
+components --> store
+store --> domain
+domain --> rules
+store --> services
+adapter ..|> services
+mock ..|> services
+mock --> data
+
+legend right
+  <back:#FDEBD8>  A  </back> Änderung A: Moodle wird echt angebunden
+  <back:#E3ECFA>  B  </back> Änderung B: Schwellen der Ampel (DR-3) ändern sich
+  ----
+  A betrifft drei Bausteine, alle am Rand: neuer Adapter,
+  Auswahl in der Store-Erzeugung, Eingabe des Zugangs.
+  B betrifft zwei Stellen, die dieselbe Entscheidung
+  doppelt enthalten: die Zahlen im Code und im Regeltext.
+endlegend
+@enduml

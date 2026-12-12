@@ -1,0 +1,27 @@
+@startuml container
+!pragma layout smetana
+!include <C4/C4_Container>
+!include ../_stil.puml
+title Technischer Kontext und Container (arc42 Abschnitt 3.2 und 5, C4 Ebene 2)
+
+Person(student, "Studierende", "Browser am Laptop oder im schmalen Handy-Browser")
+
+System_Boundary(sc, "StudiCompass") {
+  Container(spa, "Single-Page-App", "React, TypeScript, Vite; läuft vollständig im Browser", "Oberfläche, Store, Fachlogik, simulierte Kanäle")
+  ContainerDb(ls, "Lokaler Speicher", "localStorage des Browsers", "Einstellungen, Simulationen, eigene Einträge (versioniert)")
+  Container(slides, "Präsentation", "reveal.js, statische Dateien", "Folien aus Teil 1 mit eingebetteter Demo")
+}
+
+System_Ext(vercel, "Vercel", "Statisches Hosting und CDN; Produktion aus main, Preview je Branch")
+System_Ext(github, "GitHub", "Repository, Pull Requests, Actions (check, e2e)")
+System_Ext(hs, "Hochschulsysteme", "POS, Moodle, Mail, Website: im Prototyp nicht angebunden")
+
+Rel(student, spa, "nutzt", "HTTPS")
+Rel(spa, ls, "liest und schreibt", "Zustand persist, JSON")
+Rel(vercel, spa, "liefert HTML, JS, CSS, Schriften aus", "HTTPS, SPA-Rewrite")
+Rel(vercel, slides, "liefert aus", "HTTPS, /praesentation/")
+Rel(github, vercel, "löst Build und Deployment aus", "Webhook")
+Rel_D(spa, hs, "keine Requests; Mock-Services liefern Beispieldaten", "")
+
+SHOW_LEGEND()
+@enduml
