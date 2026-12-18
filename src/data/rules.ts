@@ -55,7 +55,7 @@ export const rules: Rule[] = [
   rule(
     "DR-3",
     ownRule(
-      `Bis ${TRAFFIC_LIGHT_RULE.onTrackMaxDeficit} ECTS im Plan, ${TRAFFIC_LIGHT_RULE.onTrackMaxDeficit + 1}–${TRAFFIC_LIGHT_RULE.criticalMinDeficit - 1} knapp, ab ${TRAFFIC_LIGHT_RULE.criticalMinDeficit} kritisch; verschobene Meilensteine sind kritisch.`,
+      `Bis ${TRAFFIC_LIGHT_RULE.onTrackMaxDeficit} ECTS Rückstand im Plan, mehr als ${TRAFFIC_LIGHT_RULE.onTrackMaxDeficit} und weniger als ${TRAFFIC_LIGHT_RULE.criticalMinDeficit} knapp, ab ${TRAFFIC_LIGHT_RULE.criticalMinDeficit} kritisch; verschobene Meilensteine sind kritisch.`,
     ),
     undefined,
     { ...TRAFFIC_LIGHT_RULE },

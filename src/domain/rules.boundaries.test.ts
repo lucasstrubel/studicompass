@@ -29,13 +29,16 @@ describe("trafficLight: equivalence classes and boundaries (DR-3, DR-7)", () => 
     // g2 0 to 6 ECTS behind: on track; boundaries 0 and 6
     [0, "onTrack"],
     [6, "onTrack"],
-    // g3 7 to 23 behind: tight; boundaries 7 and 23
+    // g3 more than 6 and less than 24 behind: tight; boundaries 7 and 23 in whole ECTS
     [7, "tight"],
     [23, "tight"],
+    // g3 between the whole numbers: half ECTS are valid input (ADR 0008), so no deficit may fall between two classes
+    [6.5, "tight"],
+    [23.5, "tight"],
     // g4 from 24 behind: critical; boundary 24 and a large value
     [24, "critical"],
     [210, "critical"],
-  ] as const)("deficit %i ECTS → %s", (deficit, expected) => {
+  ] as const)("deficit %s ECTS → %s", (deficit, expected) => {
     expect(withDeficit(deficit)).toBe(expected);
   });
 
@@ -131,7 +134,7 @@ describe("rule parameters come from the domain (finding A-1, ADR 0007)", () => {
   it("the DR-3 text names the thresholds of the calculation", () => {
     const { onTrackMaxDeficit, criticalMinDeficit } = TRAFFIC_LIGHT_RULE;
     expect(summary("DR-3")).toContain(
-      `Bis ${onTrackMaxDeficit} ECTS im Plan, ${onTrackMaxDeficit + 1}–${criticalMinDeficit - 1} knapp, ab ${criticalMinDeficit} kritisch`,
+      `Bis ${onTrackMaxDeficit} ECTS Rückstand im Plan, mehr als ${onTrackMaxDeficit} und weniger als ${criticalMinDeficit} knapp, ab ${criticalMinDeficit} kritisch`,
     );
   });
 

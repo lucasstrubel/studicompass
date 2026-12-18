@@ -75,23 +75,25 @@ Gültige Klassen hängen hier nicht von mehreren Parametern ab, die man kombinie
 
 ### 1.4 `trafficLight`: Ampel des Studienstands
 
-**Spezifikation.** DR-3 (eigene Rechenregel, „Beispiel“): „Bis 6 ECTS im Plan, 7–23 knapp, ab 24 kritisch; verschobene Meilensteine sind kritisch.“ DR-7 (§ 24 Abs. 1): Prüfungen des Hauptstudiums nur, wenn höchstens drei Prüfungsleistungen der Vorprüfung fehlen; mehr als drei offene Grundlagenprüfungen machen den Status kritisch.
+**Spezifikation.** DR-3 (eigene Rechenregel, „Beispiel“): „Bis 6 ECTS Rückstand im Plan, mehr als 6 und weniger als 24 knapp, ab 24 kritisch; verschobene Meilensteine sind kritisch.“ DR-7 (§ 24 Abs. 1): Prüfungen des Hauptstudiums nur, wenn höchstens drei Prüfungsleistungen der Vorprüfung fehlen; mehr als drei offene Grundlagenprüfungen machen den Status kritisch.
 
 **Eingabe.** `trafficLight(earned, target, milestoneShift = 0, openFoundation = 0)`. Die Regel spricht über den **Rückstand** `target − earned`, eine abgeleitete Größe. Wie bei Karteo liegt die wichtigste Grenze also nicht in einem Parameter.
 
-| Größe            | Klasse     | Werte und Grenzwerte                                | Erwartet                                                                |
-| ---------------- | ---------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
-| Rückstand        | g1 gültig  | < 0 (vor dem Plan): −1, auch −30                    | Im Plan                                                                 |
-|                  | g2 gültig  | 0 bis 6: 0, 6                                       | Im Plan                                                                 |
-|                  | g3 gültig  | 7 bis 23: 7, 23                                     | Knapp                                                                   |
-|                  | g4 gültig  | ab 24: 24, 210                                      | Kritisch                                                                |
-| `milestoneShift` | g5 gültig  | ≥ 1 (verschoben): 1, 2                              | Kritisch                                                                |
-|                  | g5' gültig | 0 (nicht verschoben); auch −1 darf nicht zählen     | wie Rückstand                                                           |
-| `openFoundation` | g6 gültig  | 0 bis 3: 0, 3                                       | wie Rückstand                                                           |
-|                  | g6' gültig | ≥ 4: 4                                              | Kritisch                                                                |
-| alle             | u ungültig | NaN, negative ECTS, negative Zahl offener Prüfungen | v1.0.0: **nicht spezifiziert**; jetzt `RangeError`, Klassen u1–u4 unten |
+| Größe            | Klasse     | Werte und Grenzwerte                                    | Erwartet                                                                |
+| ---------------- | ---------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Rückstand        | g1 gültig  | < 0 (vor dem Plan): −1, auch −30                        | Im Plan                                                                 |
+|                  | g2 gültig  | 0 bis 6: 0, 6                                           | Im Plan                                                                 |
+|                  | g3 gültig  | mehr als 6 und weniger als 24: 7, 23; auch 6,5 und 23,5 | Knapp                                                                   |
+|                  | g4 gültig  | ab 24: 24, 210                                          | Kritisch                                                                |
+| `milestoneShift` | g5 gültig  | ≥ 1 (verschoben): 1, 2                                  | Kritisch                                                                |
+|                  | g5' gültig | 0 (nicht verschoben); auch −1 darf nicht zählen         | wie Rückstand                                                           |
+| `openFoundation` | g6 gültig  | 0 bis 3: 0, 3                                           | wie Rückstand                                                           |
+|                  | g6' gültig | ≥ 4: 4                                                  | Kritisch                                                                |
+| alle             | u ungültig | NaN, negative ECTS, negative Zahl offener Prüfungen     | v1.0.0: **nicht spezifiziert**; jetzt `RangeError`, Klassen u1–u4 unten |
 
 Die Klasse g1 steht nicht ausdrücklich in DR-3. „Bis 6 ECTS“ schließt aber jeden kleineren Rückstand ein, auch einen negativen; wer vor dem Plan liegt, ist im Plan. Das ist eine Auslegung, die als Testfall sichtbar wird, statt stillschweigend im Code zu stehen.
+
+**Eine Lücke zwischen den Klassen.** Bis zum 18.12.2026 hieß es in DR-3 „7–23 knapp“. Ein Rückstand von 6,5 oder 23,5 ECTS gehörte damit zu keiner Klasse, obwohl die Funktion nicht nur ganze ECTS annimmt ([ADR 0008](../adr/0008-ungueltige-eingaben-in-der-fachlogik.md)). Gerechnet hat sie immer „Knapp“, nur der Regeltext ließ den Fall offen. Seither nennt er beide Grenzen ohne Lücke. Alle Module haben ganze ECTS, deshalb bleiben 7 und 23 die Grenzwerte von g3; 6,5 und 23,5 prüfen, dass zwischen den Klassen nichts liegt.
 
 **Minimale Testmenge.** Gültige Klassen kombinieren, Grenzwerte einzeln treffen:
 
@@ -106,6 +108,8 @@ Die Klasse g1 steht nicht ausdrücklich in DR-3. „Bis 6 ECTS“ schließt aber
 | T7   |         0 |     1 |     0 | Kritisch | g5 unten                     |
 | T8   |         0 |     0 |     4 | Kritisch | g6' unten                    |
 | T9   |         0 |    −1 |     0 | Im Plan  | Wert neben der Grenze von g5 |
+| T10  |       6,5 |     0 |     0 | Knapp    | g3 zwischen 6 und 7          |
+| T11  |      23,5 |     0 |     0 | Knapp    | g3 zwischen 23 und 24        |
 
 Die Tests in `rules.boundaries.test.ts` decken diese Fälle ab, teils mit weiteren Repräsentanten (−30, 210). Zusätzlich prüfen zwei **Eigenschaften** jeden ganzzahligen Rückstand von 60 vor bis 210 hinter dem Plan: Mehr Rückstand ergibt nie einen besseren Status, und eine Verschiebung oder vier offene Prüfungen sind immer kritisch (Qualität II, eigenschaftsbasiertes Testen; der Bereich ist klein genug, um ihn vollständig statt zufällig zu prüfen). Das Soll in diesen Tests ist 210 ECTS, damit auch 210 ECTS Rückstand noch zu gültigen, nicht negativen ECTS führen; ein Grenztest prüft den kleinsten gültigen Fall 0 von 0 ECTS.
 

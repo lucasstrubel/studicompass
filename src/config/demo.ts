@@ -23,5 +23,6 @@ export const FLAGS = { simulateErrors: false };
 // P5-15 adds approved office responsibilities and A-09; preferences from versions 2/3 migrate additively.
 // Version 6: DR-10 depends on the job hours (30 ECTS from 15 hours a week).
 // Version 7: corrected sign-off of the room-change mail (Ihre Zentrale Prüfungsverwaltung).
-export const DATA_VERSION = 7;
+// Version 8: the text of DR-3 leaves no gap between the levels (more than 6 and less than 24 ECTS is tight).
+export const DATA_VERSION = 8;
 export const DEMO_STORAGE_KEY = `${APP_NAME.toLowerCase()}:demo`;
