@@ -55,6 +55,7 @@ src/
 public/praesentation/   reveal.js-Folien für SE2 (statisch, nicht von Vite gebaut); Quelle: docs/praesentation/konzept.md
 docs/                   PROZESS.md (Entstehung, für Besucher des Repos), TECHNIK.md (technische Details), img/ (Screenshots fürs README)
                         studienleistung/ (Einstieg SE2 Teil 2), architektur/arc42.md, adr/, testkonzept.md, uebungen/,
+                        sicherheit/ (bedrohungsanalyse.md für die geplante Moodle-Anbindung, sicherheitskonzept.md),
                         definition-of-done.md, usability-test.md, diagramme/ (PlantUML + SVG);
                         neben jedem Dokument seine PDF (aus `npm run docs:pdf`, nie von Hand bearbeiten)
 .github/workflows/      check.yml: `npm run check`, `npm run coverage`, `npm audit` und `npm run e2e` bei jedem PR und auf main;
@@ -76,6 +77,7 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 - Persistenz über Zustand `persist` mit `version`. Ändern sich Dummy-Daten: Version erhöhen, damit alte Demo-Stände verworfen werden. „Demo zurücksetzen“ in den Einstellungen.
 - Nur helles Design: kein Theme-Code. `@custom-variant dark` in `globals.css` bleibt an die nie gesetzte Klasse `.dark` gebunden, damit die generierten `dark:`-Klassen von shadcn wirkungslos bleiben – nicht entfernen.
 - Sicherheits-Header und Content-Security-Policy stehen nur in `vercel.json`, eine Regel für alle Pfade (ADR 0009); `vite preview` sendet dieselben, der Entwicklungsserver nicht. Keine Inline-Skripte, keine fremden Adressen; eine neue Adresse in `connect-src` nur mit ADR.
+- Neue Eingabe, neuer Datenspeicher oder Verbindung nach außen: Liste der Eingaben in `docs/sicherheit/sicherheitskonzept.md` bzw. Bedrohungsanalyse anpassen, negativer Test dazu (D14). Grenzen für eigene Einträge stehen in `src/store/validation.ts` und gelten für Formular **und** gespeicherten Stand.
 - Build-Werkzeuge gehören in `devDependencies`, auch `shadcn` und Tailwind.
 - App-Starts und GUI-Tests öffnen Fenster auf Lucas' Desktop: vorher ankündigen.
 

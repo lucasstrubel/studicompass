@@ -50,7 +50,7 @@ Nach ISO 25010, in der Reihenfolge der [Qualitätsziele](architektur/arc42.md#12
 - **Wartbarkeit, Änderbarkeit:** Kanäle lassen sich tauschen (QZ-4); geprüft über die Schichtenregeln.
 - **Zuverlässigkeit:** Ausfall eines Kanals betrifft nur seinen Bereich (QS-4).
 - **Reproduzierbarkeit:** gleiche Ergebnisse an jedem Tag und in jeder Zeitzone (QZ-5).
-- **Vertraulichkeit:** keine Anfragen an fremde Server (QS-5); keine Schwachstellen hoher Schwere in Abhängigkeiten.
+- **Sicherheit:** keine Anfragen an fremde Server (QS-5); untergeschobene Einträge bleiben wirkungslos (QS-8); keine Schwachstellen hoher Schwere in Abhängigkeiten. Schutzbedarf und Maßnahmen: [Sicherheitskonzept](sicherheit/sicherheitskonzept.md).
 
 ### 1.3 Was nicht getestet wird
 
@@ -266,18 +266,21 @@ Wo ein erwarteter Wert zuerst aus einem Probelauf des Codes kam (etwa die Ampel 
 
 Normale Tests prüfen, ob etwas funktioniert. Ob etwas **nicht** möglich ist, prüft nur ein Test, der es versucht (Security I, „Vom Missbrauchsfall zum Akzeptanzkriterium“). Das Orakel ist hier ein Verbot: Der Angriff bleibt ohne Wirkung. Angegriffen werden die Stellen, an denen fremder oder gespeicherter Text in die App kommt.
 
-| Angriff                                                                                                                                | erwartet                                                             | Test                               | Gegenprobe am 18.12.2026: Schutz entfernt                      |
-| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------- |
-| Link mit `javascript:`, `data:`, `vbscript:`, `file:` oder `blob:`, auch mit Großbuchstaben, Leerzeichen, Tabulator oder Steuerzeichen | abgewiesen                                                           | `url.test.ts` (11 Fälle)           | Prüfung des Schemas entfernt: alle 11 rot                      |
-| Gespeicherter Stand im `localStorage` mit `javascript:`-Link                                                                           | der Link erscheint nicht, die gültigen bleiben                       | `security.e2e.ts`                  | rot                                                            |
-| HTML in Bezeichnung, Notiz, Prüfungsvorleistung und eigenem Termin                                                                     | erscheint als Text, es entsteht kein Element, nichts wird ausgeführt | `security.e2e.ts`                  | Bezeichnung als HTML eingesetzt: rot, auch der Architekturtest |
-| Zeilenumbruch mit `BEGIN:VEVENT` im Titel eines Termins                                                                                | der Kalenderexport enthält weiter genau einen Termin                 | `ics.test.ts` (3 Fälle)            | Maskierung entfernt: rot                                       |
-| Eingeschleustes `<script>`, Ereignis-Attribut, `eval`, Anfrage an einen fremden Server                                                 | der Browser verweigert alle vier                                     | `security.e2e.ts`                  | Policy gelockert: rot                                          |
-| Ungültige Werte in einzelnen Feldern des gespeicherten Standes                                                                         | das Feld fällt auf den Ausgangswert zurück, die App startet          | `demo-store.test.ts` (seit Teil 1) | nicht erneut ausgeführt                                        |
+| Angriff                                                                                                                                                                      | erwartet                                                             | Test                                        | Gegenprobe am 18.12.2026: Schutz entfernt                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------- |
+| Link mit `javascript:`, `data:`, `vbscript:`, `file:` oder `blob:`, auch mit Großbuchstaben, Leerzeichen, Tabulator oder Steuerzeichen                                       | abgewiesen                                                           | `url.test.ts` (11 Fälle)                    | Prüfung des Schemas entfernt: alle 11 rot                      |
+| Gespeicherter Stand im `localStorage` mit `javascript:`-Link                                                                                                                 | der Link erscheint nicht, die gültigen bleiben                       | `security.e2e.ts`                           | rot                                                            |
+| HTML in Bezeichnung, Notiz, Prüfungsvorleistung und eigenem Termin                                                                                                           | erscheint als Text, es entsteht kein Element, nichts wird ausgeführt | `security.e2e.ts`                           | Bezeichnung als HTML eingesetzt: rot, auch der Architekturtest |
+| Zeilenumbruch mit `BEGIN:VEVENT` im Titel eines Termins                                                                                                                      | der Kalenderexport enthält weiter genau einen Termin                 | `ics.test.ts` (3 Fälle)                     | Maskierung entfernt: rot                                       |
+| Eingeschleustes `<script>`, Ereignis-Attribut, `eval`, Anfrage an einen fremden Server                                                                                       | der Browser verweigert alle vier                                     | `security.e2e.ts`                           | Policy gelockert: rot                                          |
+| Eigene Einträge über der erlaubten Länge, mit unbekannter Art oder unbekanntem Stand, mit einem Datum, das es nicht gibt; über das Formular und über den gespeicherten Stand | abgewiesen oder gekürzt                                              | `own-entries.boundaries.test.ts` (25 Fälle) | Grenzen entfernt: 8 Fälle rot, kein älterer Test               |
+| Ungültige Werte in einzelnen Feldern des gespeicherten Standes                                                                                                               | das Feld fällt auf den Ausgangswert zurück, die App startet          | `demo-store.test.ts` (seit Teil 1)          | nicht erneut ausgeführt                                        |
 
 Die Gegenprobe ersetzt hier den Mutationstest, der nur `src/domain` abdeckt. Sie hat sich gelohnt: Der Test „Anfrage an einen fremden Server“ blieb zuerst auch ohne Policy grün, weil die Anfrage dann an der Herkunftsregel des Browsers (CORS) scheiterte. Er prüft seitdem den Grund, nicht nur den Fehlschlag.
 
 Auch der erste Lauf von CodeQL fand etwas, und zwar in diesem Test: Er verglich die blockierte Adresse mit `startsWith("https://example.org")`, was auch `https://example.org.angreifer.example` erfüllt. Im Test war das harmlos, in einer Prüfung von Adressen wäre es eine Lücke. Der Test vergleicht seitdem die ganze Adresse.
+
+Die Grenzwerttests der eigenen Einträge entstanden beim Abgleich der [Liste aller Eingaben](sicherheit/sicherheitskonzept.md#3-eingaben-an-der-vertrauensgrenze) mit den Tests. Sie fanden einen Fehler (S-9 der [Security-Übung](uebungen/security.md#3-befunde-und-folgen)): Ein veränderter Speicher konnte den 29.02.2027 einschleusen, und Chrome machte daraus den 1. März. `validDueAt` prüft seitdem, ob es das Datum gibt. Welche Angriffe überhaupt zu versuchen sind, sagt die [Bedrohungsanalyse](sicherheit/bedrohungsanalyse.md); ihre negativen Akzeptanzkriterien (SA-1 bis SA-10) werden zu Tests, sobald die Anbindung an Moodle gebaut wird.
 
 ---
 
@@ -396,7 +399,7 @@ Gemessen am 12.12.2026 mit `npm run coverage` (V8; Werte abgeschnitten wie in de
 | davon `progress.ts` (vorher 94,11 %)   |       100 % |       100 % |       100 % |       100 % |
 | davon `decision.ts`                    |       100 % |       100 % |       100 % |       100 % |
 
-Umfang am 18.12.2026: 59 Testdateien mit 505 Komponenten- und Integrationstests, davon 17 Dateien mit 193 Tests der Fachlogik; 10 Dateien mit 45 Systemtests. Am 12.12.2026 waren es 489 und 38; hinzu kamen die negativen Tests aus Abschnitt 5.4. Die Überdeckung ist dabei gleich geblieben (erneut gemessen). Das `it.todo` aus T-3 ist durch Tests ersetzt.
+Umfang am 18.12.2026: 60 Testdateien mit 530 Komponenten- und Integrationstests, davon 17 Dateien mit 193 Tests der Fachlogik; 10 Dateien mit 45 Systemtests. Am 12.12.2026 waren es 489 und 38; hinzu kamen die negativen Tests und Grenzwerttests aus Abschnitt 5.4. Die Überdeckung änderte das kaum (erneut gemessen: 91,16 % der Anweisungen, 84,27 % der Zweige, 90,59 % der Funktionen, 92,18 % der Zeilen). Das `it.todo` aus T-3 ist durch Tests ersetzt.
 
 Die Grenzwerttests hoben die Überdeckung kaum (Domain-Zweige +0,4 Punkte): Sie prüften bereits überdeckte Zeilen schärfer. Erst die Klassen, die der Mutationstest aufdeckte (Abschnitt 5.3), erreichten neue Zweige, vor allem in `projection.ts`. In `src/domain` sind danach nur noch drei Zweige und eine Anweisung nicht überdeckt, alle in `projection.ts` und alle Schutzcode für Zustände, die konsistente Daten nicht erzeugen: die Meldung „Modul fehlt im Studienverlaufsplan.“ und zweimal der Ersatzwert `?? 0` beim Nachschlagen eines Moduls (Abschnitt 11.3). `calculate` bleibt trotzdem ein Kandidat für die Zerlegung ([arc42 11.2](architektur/arc42.md#112-technische-schulden)), jetzt mit Tests, die eine Zerlegung absichern.
 
@@ -546,7 +549,7 @@ Alle Stufen bis hierhin verifizieren: Sie prüfen, ob das System die Spezifikati
 
 ## 13 Befunde und offene Entscheidungen
 
-Befunde, die beim Erstellen dieses Konzepts und bei den Mutationstests entstanden sind. Die Entscheidungen fielen am 12.12.2026; die Spalte „Status“ zeigt den Stand danach, die Spalte „Vorschlag“ den ursprünglichen Vorschlag.
+Befunde, die beim Erstellen dieses Konzepts und bei den Mutationstests entstanden sind. Die Entscheidungen fielen am 12.12.2026; die Spalte „Status“ zeigt den Stand danach, die Spalte „Vorschlag“ den ursprünglichen Vorschlag. Die Befunde S-1 bis S-9 aus Block 05 Security stehen mit ihrer Umsetzung in der [Security-Übung, Abschnitt 3](uebungen/security.md#3-befunde-und-folgen).
 
 | Nr. | Befund                                                                                                                                                                                                                                                                                                                                                                                              | Vorschlag                                                                                                          | Status                                                                                                                                                                 |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -574,6 +577,7 @@ Befunde, die beim Erstellen dieses Konzepts und bei den Mutationstests entstande
 | QZ-5 Reproduzierbarkeit               | gleiche Ergebnisse an jedem Tag              | `architecture.test.ts` (Zeitregel), `zoned-time.test.ts`, Playwright mit fester Zeitzone                                                                |
 | QS-4 Fehlertoleranz                   | ein Kanal fällt aus                          | `demo-store.test.ts`, `DashboardPage.test.tsx`                                                                                                          |
 | QS-5 Vertraulichkeit                  | keine fremde Herkunft                        | `hero-flow.e2e.ts`, `security.e2e.ts` (Policy verweigert fremde Anfragen), `architecture.test.ts` (kein Netzwerkaufruf), `npm audit`                    |
+| QS-8 Integrität                       | untergeschobene Einträge bleiben wirkungslos | `security.e2e.ts`, `own-entries.boundaries.test.ts`, `url.test.ts`, `ics.test.ts`, `architecture.test.ts` (kein Markup aus Text)                        |
 
 ---
 
@@ -584,4 +588,5 @@ Befunde, die beim Erstellen dieses Konzepts und bei den Mutationstests entstande
 - Neue Schicht oder neue Abhängigkeitsregel: Regel im Architekturtest ergänzen und in Abschnitt 3.1 eintragen.
 - Schwellen der Überdeckung nur anheben, nie senken, ohne den Grund hier zu dokumentieren.
 - Zahlen in Abschnitt 9.2 bei jeder größeren Änderung neu messen.
+- Neue Eingabe oder Vertrauensgrenze: Bedrohungsanalyse anpassen, negative Testfälle in Abschnitt 5.4 ergänzen (D14).
 - Änderung an `src/domain`: `npm run mutation` (oder den Workflow `mutation`) ansehen; überlebende Mutanten im geänderten Code mit einem Test aus der Spezifikation töten oder in Abschnitt 11 als äquivalent begründen. Die Schwelle `break` nur anheben, nie senken, ohne den Grund hier zu dokumentieren.

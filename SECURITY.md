@@ -19,4 +19,4 @@ Gepflegt wird nur der Stand auf `main` und damit die Website unter <https://stud
 - **Von Interesse:** ausführbarer Code über Eingaben oder gespeicherte Daten, Umgehung der Content-Security-Policy, Daten, die den Browser verlassen, manipulierte Abhängigkeiten oder Workflows.
 - **Bekannt und akzeptiert:** Wer Zugriff auf das Gerät hat, kann die lokal gespeicherten Einträge lesen und ändern. Die App hat keine Konten und keinen Server; alle Hochschuldaten sind erfunden.
 
-Welche Sicherheits-Header die Website sendet und welche Restrisiken dabei akzeptiert sind, steht in [ADR 0009](docs/adr/0009-sicherheits-header-und-csp.md).
+Welche Sicherheits-Header die Website sendet und welche Restrisiken dabei akzeptiert sind, steht in [ADR 0009](docs/adr/0009-sicherheits-header-und-csp.md). Schutzbedarf, Lieferkette und Prüfungen beschreibt das [Sicherheitskonzept](docs/sicherheit/sicherheitskonzept.md).

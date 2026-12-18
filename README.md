@@ -81,6 +81,7 @@ Die App läuft dann unter http://localhost:5173. Beim ersten Aufruf öffnet sich
 ## Dokumentation
 
 - [Studienleistung SE2, Teil 2](docs/studienleistung/README.md): Architekturdokumentation, ADRs, Testkonzept, Übungen und Definition of Done
+- [Sicherheitskonzept](docs/sicherheit/sicherheitskonzept.md) und [Bedrohungsanalyse](docs/sicherheit/bedrohungsanalyse.md) der geplanten Moodle-Anbindung
 - [Wie es entstanden ist](docs/PROZESS.md): von der Nutzerforschung über Konzept und Prototyp bis zu den Iterationen
 - [Technische Dokumentation](docs/TECHNIK.md): Daten und Berechnungen, Design-Tokens, App-Shell, Tests, Deployment
 - [CLAUDE.md](CLAUDE.md): Architektur- und Gestaltungskonventionen, an die sich auch die KI-gestützte Entwicklung hält

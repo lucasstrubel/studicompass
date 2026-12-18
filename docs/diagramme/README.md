@@ -4,13 +4,14 @@ Alle Diagramme der Dokumentation sind PlantUML-Quellen (`.puml`). Neben jeder Qu
 
 ## Ordner
 
-| Ordner                         | Inhalt                                                                        | verwendet in                                                                        |
-| ------------------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [`prozess/`](prozess/)         | Entwicklungsablauf, Zeitleiste, Einordnung des Vorgehens                      | [Prozess-Übungen](../uebungen/prozesse.md)                                          |
-| [`architektur/`](architektur/) | Qualitätsbaum, Kontext, Container, Bausteine, Laufzeit, Verteilung            | [arc42](../architektur/arc42.md), [Architektur-Übungen](../uebungen/architektur.md) |
-| [`adr/`](adr/)                 | Diagramme zu einzelnen Entscheidungen                                         | [ADRs](../adr/README.md)                                                            |
-| [`test/`](test/)               | Teststufen, Pipeline, Testdoubles                                             | [Testkonzept](../testkonzept.md)                                                    |
-| [`_stil.puml`](_stil.puml)     | Gemeinsamer Stil (Schrift, Farben, Linien); wird eingebunden, nicht gerendert | alle                                                                                |
+| Ordner                         | Inhalt                                                                        | verwendet in                                                                                       |
+| ------------------------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [`prozess/`](prozess/)         | Entwicklungsablauf, Zeitleiste, Einordnung des Vorgehens                      | [Prozess-Übungen](../uebungen/prozesse.md)                                                         |
+| [`architektur/`](architektur/) | Qualitätsbaum, Kontext, Container, Bausteine, Laufzeit, Verteilung            | [arc42](../architektur/arc42.md), [Architektur-Übungen](../uebungen/architektur.md)                |
+| [`adr/`](adr/)                 | Diagramme zu einzelnen Entscheidungen                                         | [ADRs](../adr/README.md)                                                                           |
+| [`test/`](test/)               | Teststufen, Pipeline, Testdoubles                                             | [Testkonzept](../testkonzept.md)                                                                   |
+| [`sicherheit/`](sicherheit/)   | Datenflussdiagramme mit Vertrauensgrenzen, Ablauf eines Missbrauchsfalls      | [Bedrohungsanalyse](../sicherheit/bedrohungsanalyse.md), [Security-Übung](../uebungen/security.md) |
+| [`_stil.puml`](_stil.puml)     | Gemeinsamer Stil (Schrift, Farben, Linien); wird eingebunden, nicht gerendert | alle                                                                                               |
 
 ## Rendern
 
@@ -30,6 +31,7 @@ Das Skript [`scripts/render-diagrams.mjs`](../../scripts/render-diagrams.mjs) re
 
 - Jede Sicht beantwortet eine Frage; ein Diagramm mischt keine Sichten (Architektur III).
 - C4: An jedem Element stehen Art, Technik und Verantwortung, jede Linie ist beschriftet.
+- Datenflussdiagramme: Notation nach Shostack (Security I, Folie 20) aus `sicherheit/_dfd.puml`. Rechteck für externe Entitäten, Ellipse für Prozesse, zwei Linien für Datenspeicher, gestrichelt für Vertrauensgrenzen; Flüsse sind nummeriert (F1, F2 …), damit der Text sich auf sie beziehen kann.
 - Farben aus `_stil.puml`: Graphit für Linien und Text, Mandarine nur als Akzent, gestrichelte oder graue Elemente für Simuliertes.
 - Schrift ist Arial. PlantUML schreibt den Wert von `defaultFontName` als einen einzigen Familiennamen in das SVG. Eine Liste wie „Hanken Grotesk, Arial“ fände kein Browser, und die Diagramme fielen auf eine Serifenschrift zurück.
 - Nach jeder Änderung an einer Quelle `npm run docs:diagrams` ausführen und das SVG mit einchecken, danach `npm run docs:pdf`, weil die PDFs die SVGs einbetten.

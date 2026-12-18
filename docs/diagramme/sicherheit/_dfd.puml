@@ -1,0 +1,40 @@
+' Notation der Datenflussdiagramme nach Security I, Folie 20 (Shostack 2014, Kap. 2):
+' Rechteck = externe Entität, Ellipse = Prozess, zwei waagerechte Linien = Datenspeicher,
+' Pfeil = Datenfluss, gestrichelte Linie = Vertrauensgrenze.
+
+hide stereotype
+skinparam ArrowFontSize 12
+skinparam usecase {
+  BackgroundColor $flaeche
+  BorderColor $graphit
+}
+skinparam rectangle {
+  RoundCorner 0
+  RoundCorner<<grenze>> 18
+  BackgroundColor<<grenze>> $flaeche
+  BorderColor<<grenze>> $mandarine
+  BorderStyle<<grenze>> dashed
+  BorderThickness<<grenze>> 2
+  FontColor<<grenze>> $graphit
+}
+skinparam label {
+  BorderColor $graphit
+}
+
+!procedure $extern($id, $name, $was)
+rectangle $id [
+**$name**
+$was
+]
+!endprocedure
+!procedure $prozess($id, $text)
+usecase "$text" as $id
+!endprocedure
+!procedure $speicher($id, $name, $was)
+label $id [
+----
+**$name**
+$was
+----
+]
+!endprocedure

@@ -12,6 +12,8 @@ Bearbeitung: Einzelarbeit. Die verbindliche Aufgabenstellung steht in Moodle; di
 | **2** | ADR zu einer echten Entscheidung                              | [ADR 0001: Ein Service-Interface je Kanal](../adr/0001-service-interface-je-kanal.md), dazu weitere ADRs im [Verzeichnis](../adr/README.md) | Architektur III; Ankündigung Folie 42                                         |
 | **3** | Knappes Testkonzept: was auf welcher Stufe womit geprüft wird | [Testkonzept](../testkonzept.md) mit den zugehörigen Tests im Code                                                                          | Qualität I und II; Ankündigung Qualität I, Folie 4, und Qualität II, Ausblick |
 
+Grundlage für Teil 4 (Bedrohungsanalyse eines Ausschnitts, Security I) ist die [Bedrohungsanalyse der Moodle-Anbindung](../sicherheit/bedrohungsanalyse.md); das [Sicherheitskonzept](../sicherheit/sicherheitskonzept.md) ordnet sie in das ganze Projekt ein.
+
 ## Übungen „Und dann Ihr eigenes Projekt“
 
 Jede Vorlesung endet mit einer Übung zu Karteo und einem Auftrag für das eigene Projekt. Die Antworten für StudiCompass:
@@ -26,6 +28,8 @@ Jede Vorlesung endet mit einer Übung zu Karteo und einem Auftrag für das eigen
 | Architektur III | Welche Entscheidung würde ein neues Teammitglied infrage stellen? Titel und Kontext   | [Architektur, Abschnitt 3](../uebungen/architektur.md#3-architektur-iii-einen-adr-schreiben)                                      |
 | Qualität I      | Äquivalenzklassen einer Funktion, die Eingaben prüft                                  | [Qualität, Abschnitt 1](../uebungen/qualitaet.md#1-qualität-i-testfälle-aus-der-spezifikation)                                    |
 | Qualität II     | Woher käme das erwartete Ergebnis eines Tests?                                        | [Qualität, Abschnitt 2](../uebungen/qualitaet.md#2-qualität-ii-generierte-tests-prüfen)                                           |
+| Security I      | Ausschnitt für die Bedrohungsanalyse wählen; wo liegen seine Vertrauensgrenzen?       | [Security, Abschnitt 1](../uebungen/security.md#1-security-i-bedrohungen-am-entwurf-finden)                                       |
+| Security II     | Wo liegen Schlüssel und Passwörter? Wie viele Abhängigkeiten, direkt und indirekt?    | [Security, Abschnitt 2](../uebungen/security.md#2-security-ii-schwachstellen-im-code-und-in-abhängigkeiten)                       |
 
 ## Dokumente im Überblick
 
@@ -35,6 +39,7 @@ docs/
   architektur/arc42.md          Teil 1: Architekturdokumentation (arc42, C4-Diagramme)
   adr/                          Teil 2: Architecture Decision Records nach Nygard
   testkonzept.md                Teil 3: Testkonzept
+  sicherheit/                   Bedrohungsanalyse (Grundlage für Teil 4) und Sicherheitskonzept
   uebungen/                     Antworten auf die Übungen je Block
   definition-of-done.md         Definition of Ready und Definition of Done
   diagramme/                    PlantUML-Quellen und gerenderte SVGs

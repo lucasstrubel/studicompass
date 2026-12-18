@@ -96,7 +96,8 @@ function render(file) {
     },
   });
   const html = marked.parse(readFileSync(file, "utf8"));
-  // German typesetting: no line break inside "78 %", "30 ECTS" or "§ 7"; code blocks stay as written.
+  // German typesetting: no line break inside "78 %", "30 ECTS", "§ 7", "ADR 0001" or a number such as
+  // "B-01"; code blocks stay as written.
   const body = html
     .split(/(<pre[\s\S]*?<\/pre>)/)
     .map((part) =>
@@ -104,10 +105,21 @@ function render(file) {
         ? part
         : part
             .replace(/(\d) (%|ECTS)/g, "$1&nbsp;$2")
-            .replace(/§ (?=\d)/g, "§&nbsp;"),
+            .replace(/§ (?=\d)/g, "§&nbsp;")
+            .replace(/(>[^<]*)/g, keepNumbersTogether),
     )
     .join("");
   return { title: title || relative(root, file), body };
+}
+
+/** Text between two tags; attributes such as href never get here. */
+function keepNumbersTogether(text) {
+  return text
+    .replace(/\bADR (?=\d{4}\b)/g, "ADR&nbsp;")
+    .replace(
+      /\b[A-Z]{1,2}-\d{1,2}\b/g,
+      '<span style="white-space: nowrap">$&</span>',
+    );
 }
 
 // The ID tree of the tagged PDF: one leaf that maps every structure ID to its object, sorted by ID.
