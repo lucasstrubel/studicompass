@@ -1,3 +1,4 @@
+import { isValid, parseISO } from "date-fns";
 import type { CourseworkStatus, PersonalDeadlineKind } from "@/domain/types";
 
 /** Upper bounds for own entries, so the local demo state stays small. */
@@ -26,11 +27,15 @@ export function validTitle(value: unknown): value is string {
     value.trim().length <= ENTRY_TITLE_MAX_LENGTH
   );
 }
+/**
+ * A date that exists. Date.parse is not enough: Chrome reads 2027-02-29 as 1 March, and a deadline that
+ * moves silently is worse than one that is missing.
+ */
 export function validDueAt(value: unknown, dateOnly = false): value is string {
   return (
     typeof value === "string" &&
     (DATE_ONLY.test(value) || (!dateOnly && INSTANT.test(value))) &&
-    !Number.isNaN(Date.parse(value))
+    isValid(parseISO(value))
   );
 }
 /** Weekly hours of a side job: a finite number from 0 to 168 (the hours of a week). */

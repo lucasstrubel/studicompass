@@ -1,0 +1,36 @@
+@startuml dfd-prototyp
+!pragma layout smetana
+!include ../_stil.puml
+!include _dfd.puml
+left to right direction
+title Datenflussdiagramm: StudiCompass heute (Prototyp mit Beispieldaten)
+
+$extern(E1, "E1 Studierende Person", "mit ihrem Gerät")
+$speicher(D1, "D1 localStorage", "Einträge, Einstellungen")
+$extern(E2, "E2 Auslieferung", "Vercel, GitHub, npm")
+
+rectangle "Vertrauensbereich: geöffnete Seite von StudiCompass im Browser" <<grenze>> as APP {
+  $prozess(P1, "**P1**\nEingaben\nprüfen")
+  $prozess(P2, "**P2**\nrechnen und\nanzeigen")
+  $speicher(D2, "D2 Beispieldaten", "Teil des Codes")
+  $prozess(P3, "**P3**\nKalender\nexportieren")
+}
+
+$extern(E3, "E3 verlinkte Seite", "eigene Links, Moodle-Kurs")
+$extern(E4, "E4 Kalender-App", "öffnet die ICS-Datei")
+
+E1 --> P1 : F1 Formulare, Adresszeile
+P1 <--> D1 : F2 gespeicherter Stand
+P1 --> P2 : F3 geprüfte Einträge
+P2 <-- D2 : F4 Studienstand
+E1 <-- P2 : F5 Anzeige
+E2 --> APP : F6 Code der App
+P2 --> P3 : F7 Termine
+P2 --> E3 : F8 geöffneter Link
+P3 --> E4 : F9 ICS-Datei
+
+legend bottom
+Rechteck: externe Entität · Ellipse: Prozess · zwei Linien: Datenspeicher · Pfeil: Datenfluss · gestrichelt: Vertrauensgrenze
+Kein Fluss führt zu einem Hochschulsystem: Die Kanäle sind Mocks im Code (D2).
+endlegend
+@enduml

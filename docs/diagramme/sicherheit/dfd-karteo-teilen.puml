@@ -1,0 +1,37 @@
+@startuml dfd-karteo-teilen
+!pragma layout smetana
+!include ../_stil.puml
+!include _dfd.puml
+left to right direction
+title Datenflussdiagramm Karteo: Kartensatz teilen (Security I, Folie 28)
+
+$extern(E1, "E1 Besitzerin", "im Browser, angemeldet")
+$extern(E2, "E2 Empfänger", "im Browser, angemeldet")
+$extern(E3, "E3 Finder", "jeder, dem der Link begegnet")
+
+rectangle "Vertrauensbereich: Server von Karteo" <<grenze>> as SRV {
+  $prozess(P1, "**P1**\nLink\nerzeugen")
+  $prozess(P4, "**P4**\nLink\nwiderrufen")
+  $prozess(P2, "**P2**\nLink\neinlösen")
+  $prozess(P3, "**P3**\nSatz\nkopieren")
+  $speicher(D1, "D1 Datenbank", "Kartensätze, Links")
+}
+
+E1 --> P1 : F1 „teilen“
+E1 <-- P1 : F2 Link
+P1 --> D1 : F3 neuer Link
+E1 --> P4 : F4 „widerrufen“
+P4 --> D1 : F5 Link ungültig
+E2 --> P2 : F7 Link
+P2 <-- D1 : F8 Satz
+E2 <-- P2 : F9 Satz
+E2 --> P3 : F10 „kopieren“
+P3 --> D1 : F11 Kopie
+E3 --> P2 : F12 gefundener Link
+E1 -[#F28C28,thickness=2]right-> E2 : <U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>F6 Link über Mail,\n<U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>Chat oder Forum
+
+legend bottom
+Rechteck: externe Entität · Ellipse: Prozess · zwei Linien: Datenspeicher · Pfeil: Datenfluss · gestrichelt: Vertrauensgrenze
+Jeder Fluss zwischen einem Browser und dem Server überquert die Grenze. F6 läuft ganz außerhalb: Karteo sieht und schützt ihn nicht.
+endlegend
+@enduml

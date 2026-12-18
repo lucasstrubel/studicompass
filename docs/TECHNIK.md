@@ -58,6 +58,8 @@ Lokal ist das nicht nötig: `npm run dev` und `npm run preview` liefern für unb
 
 ### Sicherheitsprüfungen in CI
 
+Warum es diese Prüfungen gibt und was sie nicht finden, steht im [Sicherheitskonzept](sicherheit/sicherheitskonzept.md#7-prüfungen-in-der-pipeline).
+
 Alle laufen bei jedem Pull Request, bei jedem Push auf `main` und zusätzlich montags. Der wöchentliche Lauf findet Meldungen zu Code, den gerade niemand ändert.
 
 | Workflow       | Job                                                    | Prüfung                                                                                                                                                                               |

@@ -1,0 +1,39 @@
+@startuml missbrauch-moodle
+!include ../_stil.puml
+title Missbrauchsfall: Der Schlüssel geht an eine falsche Moodle-Adresse (B-01)
+
+actor "Angreifer" as A
+actor "Studierende\nPerson" as P
+participant "StudiCompass\nim Browser" as S
+participant "nachgebautes Moodle\nmoodle-mannheim.example" as F
+participant "Moodle der\nHochschule" as M
+
+group #FFFFFF Adresse frei wählbar (Adapter in archive/v1.1.0)
+  A -> P : Nachricht: „Neue Moodle-Adresse\nfür StudiCompass: …“
+  P -> S : Adresse des Angreifers + eigener Schlüssel
+  S -> F : POST mit Schlüssel (wstoken)
+  note right of S
+    Die Policy erlaubt jede Adresse
+    (connect-src http: https:),
+    die App prüft nur das Format.
+  end note
+  F --> A : Schlüssel
+  F --> S : glaubwürdige Antwort
+  S --> P : „Verbunden“
+  A -> M : liest Kurse, Noten und Nachrichten, lädt Dateien hoch,\nalles im Namen der Person, bis der Schlüssel zurückgesetzt wird oder abläuft
+end
+
+group #FFFFFF Adresse fest im Code (ADR 0010, vorgeschlagen)
+  A -> P : dieselbe Nachricht
+  P -> S : öffnet „Mit Moodle verbinden“
+  S --> P : zeigt die feste Adresse, kein Eingabefeld dafür
+  P -> S : eigener Schlüssel
+  S -> M : POST mit Schlüssel
+  note right of S
+    Zweite Schicht: connect-src nennt
+    nur dieses Moodle. Eine andere
+    Adresse verweigert der Browser.
+  end note
+  M --> S : Kurse und Fristen
+end
+@enduml
