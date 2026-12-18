@@ -449,22 +449,22 @@ Stand 18.12.2026. Erledigte Schulden bleiben mit Verweis stehen, damit nachvollz
 
 ## 12 Glossar
 
-| Begriff                   | Bedeutung                                                                                                                                                              |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanal                     | Herkunftssystem einer Information: POS, Moodle, Hochschul-Mail, Hochschul-Website                                                                                      |
-| Quelle                    | Beleg einer Aussage: Dokument und Paragraph (z. B. StuPO § 56 Abs. 2) oder „Beispiel“ für eigene Rechenregeln. Quelle ≠ Kanal                                          |
-| StuPO                     | Studien- und Prüfungsordnung Bachelor der TH Mannheim, Fassung ab 01.09.2026; § 56 regelt den Studiengang UIB                                                          |
-| UIB                       | Unternehmens- und Wirtschaftsinformatik (Bachelor)                                                                                                                     |
-| Bachelorvorprüfung        | Abschluss des Grundstudiums; Voraussetzung für Praxissemester und Unternehmensinformatikprojekt                                                                        |
-| Meilenstein               | Praxissemester, Unternehmensinformatikprojekt, Bachelorarbeit, Ende des Grundstudiums                                                                                  |
-| Prüfungsvorleistung (PVL) | Leistung, die vor der Modulprüfung erbracht sein muss (StuPO § 56 Abs. 1)                                                                                              |
-| ECTS                      | Leistungspunkte; 210 für den Abschluss, 30 je Semester im Regelstudienplan                                                                                             |
-| Status (Ampel)            | Im Plan (bis 6 ECTS Rückstand), Knapp (7–23), Kritisch (ab 24 oder verschobener Meilenstein oder mehr als drei offene Grundstudiumsprüfungen); eigene Rechenregel DR-3 |
-| Folgen-Check              | Vergleich der Optionen vor einer Prüfungsabmeldung                                                                                                                     |
-| Simulation                | Aktion, die nur den Zustand im Browser ändert und zurückgenommen werden kann                                                                                           |
-| Was-wäre-wenn             | temporäres Verschieben von Modulen im Studienverlauf, ohne den gespeicherten Zustand zu ändern                                                                         |
-| DR-n                      | Regel-ID im Regelwerk der App (Demo-Regel), z. B. DR-8 „höchstens drei Versuche“                                                                                       |
-| `DEMO_NOW`                | fester „Jetzt“-Zeitpunkt der Demo: 25.01.2027, 19:30 Uhr                                                                                                               |
-| Service                   | Schnittstelle, über die der Store die Daten eines Kanals, des Regelwerks oder des Assistenten lädt                                                                     |
-| Mock                      | Implementierung eines Service mit Beispieldaten, Latenz und optionalem Fehler                                                                                          |
-| Selektor                  | reine Funktion, die aus dem Store-Zustand einen abgeleiteten Wert berechnet                                                                                            |
+| Begriff                   | Bedeutung                                                                                                                                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kanal                     | Herkunftssystem einer Information: POS, Moodle, Hochschul-Mail, Hochschul-Website                                                                                                               |
+| Quelle                    | Beleg einer Aussage: Dokument und Paragraph (z. B. StuPO § 56 Abs. 2) oder „Beispiel“ für eigene Rechenregeln. Quelle ≠ Kanal                                                                   |
+| StuPO                     | Studien- und Prüfungsordnung Bachelor der TH Mannheim, Fassung ab 01.09.2026; § 56 regelt den Studiengang UIB                                                                                   |
+| UIB                       | Unternehmens- und Wirtschaftsinformatik (Bachelor)                                                                                                                                              |
+| Bachelorvorprüfung        | Abschluss des Grundstudiums; Voraussetzung für Praxissemester und Unternehmensinformatikprojekt                                                                                                 |
+| Meilenstein               | Praxissemester, Unternehmensinformatikprojekt, Bachelorarbeit, Ende des Grundstudiums                                                                                                           |
+| Prüfungsvorleistung (PVL) | Leistung, die vor der Modulprüfung erbracht sein muss (StuPO § 56 Abs. 1)                                                                                                                       |
+| ECTS                      | Leistungspunkte; 210 für den Abschluss, 30 je Semester im Regelstudienplan                                                                                                                      |
+| Status (Ampel)            | Im Plan (bis 6 ECTS Rückstand), Knapp (mehr als 6 und weniger als 24), Kritisch (ab 24 oder verschobener Meilenstein oder mehr als drei offene Grundstudiumsprüfungen); eigene Rechenregel DR-3 |
+| Folgen-Check              | Vergleich der Optionen vor einer Prüfungsabmeldung                                                                                                                                              |
+| Simulation                | Aktion, die nur den Zustand im Browser ändert und zurückgenommen werden kann                                                                                                                    |
+| Was-wäre-wenn             | temporäres Verschieben von Modulen im Studienverlauf, ohne den gespeicherten Zustand zu ändern                                                                                                  |
+| DR-n                      | Regel-ID im Regelwerk der App (Demo-Regel), z. B. DR-8 „höchstens drei Versuche“                                                                                                                |
+| `DEMO_NOW`                | fester „Jetzt“-Zeitpunkt der Demo: 25.01.2027, 19:30 Uhr                                                                                                                                        |
+| Service                   | Schnittstelle, über die der Store die Daten eines Kanals, des Regelwerks oder des Assistenten lädt                                                                                              |
+| Mock                      | Implementierung eines Service mit Beispieldaten, Latenz und optionalem Fehler                                                                                                                   |
+| Selektor                  | reine Funktion, die aus dem Store-Zustand einen abgeleiteten Wert berechnet                                                                                                                     |

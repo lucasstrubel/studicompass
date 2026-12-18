@@ -327,7 +327,7 @@ Stryker bringt zwei transitive Abhängigkeiten in Versionen mit bekannten Schwac
 - **Beispieldaten** in `src/data`: Persona Niklas Brandt (UIB, 3. Semester), 30 Module aus dem Modulhandbuch, 16 Regeln DR-1 bis DR-16, 12 Antworten des Assistenten, Mails, Termine. Noten, Termine und Kontaktdaten sind erfunden; es gibt keine echten personenbezogenen Daten.
 - **Fixture** `academicFixture()` liefert den Studienstand als frisches Objekt; Tests verändern eine Kopie und lassen die Beispieldaten unberührt.
 - **Synthetische Daten** dort, wo echte Daten den Testfall verwischen würden: eigener Antwortkatalog X-1/X-2 im Assistenten-Test, zusätzliche Fehlversuche in BWL 2 für den Grenzfall des letzten Versuchs.
-- **Persistenz:** Tests leeren `localStorage` vor jedem Lauf; Migrationstests legen alte Stände gezielt an. Ändern sich die Beispieldaten, steigt `DATA_VERSION` (derzeit 7), und alte Stände werden verworfen.
+- **Persistenz:** Tests leeren `localStorage` vor jedem Lauf; Migrationstests legen alte Stände gezielt an. Ändern sich die Beispieldaten, steigt `DATA_VERSION` (derzeit 8), und alte Stände werden verworfen.
 
 ---
 
@@ -399,7 +399,7 @@ Gemessen am 12.12.2026 mit `npm run coverage` (V8; Werte abgeschnitten wie in de
 | davon `progress.ts` (vorher 94,11 %)   |       100 % |       100 % |       100 % |       100 % |
 | davon `decision.ts`                    |       100 % |       100 % |       100 % |       100 % |
 
-Umfang am 18.12.2026: 60 Testdateien mit 530 Komponenten- und Integrationstests, davon 17 Dateien mit 193 Tests der Fachlogik; 10 Dateien mit 45 Systemtests. Am 12.12.2026 waren es 489 und 38; hinzu kamen die negativen Tests und Grenzwerttests aus Abschnitt 5.4. Die Überdeckung änderte das kaum (erneut gemessen: 91,16 % der Anweisungen, 84,27 % der Zweige, 90,59 % der Funktionen, 92,18 % der Zeilen). Das `it.todo` aus T-3 ist durch Tests ersetzt.
+Umfang am 18.12.2026: 60 Testdateien mit 532 Komponenten- und Integrationstests, davon 17 Dateien mit 195 Tests der Fachlogik; 10 Dateien mit 45 Systemtests. Am 12.12.2026 waren es 489 und 38; hinzu kamen die negativen Tests und Grenzwerttests aus Abschnitt 5.4. Die Überdeckung änderte das kaum (erneut gemessen: 91,16 % der Anweisungen, 84,27 % der Zweige, 90,59 % der Funktionen, 92,18 % der Zeilen). Das `it.todo` aus T-3 ist durch Tests ersetzt.
 
 Die Grenzwerttests hoben die Überdeckung kaum (Domain-Zweige +0,4 Punkte): Sie prüften bereits überdeckte Zeilen schärfer. Erst die Klassen, die der Mutationstest aufdeckte (Abschnitt 5.3), erreichten neue Zweige, vor allem in `projection.ts`. In `src/domain` sind danach nur noch drei Zweige und eine Anweisung nicht überdeckt, alle in `projection.ts` und alle Schutzcode für Zustände, die konsistente Daten nicht erzeugen: die Meldung „Modul fehlt im Studienverlaufsplan.“ und zweimal der Ersatzwert `?? 0` beim Nachschlagen eines Moduls (Abschnitt 11.3). `calculate` bleibt trotzdem ein Kandidat für die Zerlegung ([arc42 11.2](architektur/arc42.md#112-technische-schulden)), jetzt mit Tests, die eine Zerlegung absichern.
 
