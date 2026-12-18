@@ -76,7 +76,7 @@ Die App läuft dann unter http://localhost:5173. Beim ersten Aufruf öffnet sich
 | `npm run docs:diagrams` | PlantUML-Quellen unter `docs/` zu SVG rendern (Java und PlantUML-Jar)    |
 | `npm run docs:pdf`      | jedes Markdown-Dokument unter `docs/` als PDF daneben ablegen            |
 
-`npm run e2e` braucht ein lokal installiertes Google Chrome. GitHub Actions führt `check`, `coverage`, `npm audit` und `e2e` bei jedem Pull Request aus, bei Änderungen an Fachlogik, Daten oder Testdaten zusätzlich den Mutationstest.
+`npm run e2e` braucht ein lokal installiertes Google Chrome. GitHub Actions führt `check`, `coverage`, `npm audit` und `e2e` bei jedem Pull Request aus, dazu Sicherheitsprüfungen (CodeQL, Suche nach Geheimnissen, Stückliste der Abhängigkeiten) und bei Änderungen an Fachlogik, Daten oder Testdaten den Mutationstest.
 
 ## Dokumentation
 
@@ -85,6 +85,8 @@ Die App läuft dann unter http://localhost:5173. Beim ersten Aufruf öffnet sich
 - [Technische Dokumentation](docs/TECHNIK.md): Daten und Berechnungen, Design-Tokens, App-Shell, Tests, Deployment
 - [CLAUDE.md](CLAUDE.md): Architektur- und Gestaltungskonventionen, an die sich auch die KI-gestützte Entwicklung hält
 - [Präsentationskonzept](docs/praesentation/konzept.md) zu den [Folien](https://studicompass-six.vercel.app/praesentation/)
+
+Eine Schwachstelle gefunden? [SECURITY.md](SECURITY.md) beschreibt, wie du sie vertraulich meldest.
 
 Neben jedem Dokument unter `docs/` liegt dasselbe Dokument als PDF, zum Beispiel [Testkonzept als PDF](docs/testkonzept.pdf).
 

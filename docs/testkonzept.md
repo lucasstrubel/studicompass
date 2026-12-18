@@ -98,20 +98,24 @@ Läuft ohne den Code auszuführen und fängt ganze Fehlerklassen ab, bevor ein T
 | Lint            | `npm run lint` (ESLint mit `typescript-eslint` type-aware, React-Hooks-Regeln) | nicht behandelte Promises, unsichere `any`, Fehler in Hook-Abhängigkeiten                                                                                                                           |
 | Architekturtest | `src/architecture.test.ts`                                                     | Import gegen die Schichtrichtung, Dummy-Daten oder Mocks in der Oberfläche, Werte aus den Services in der Oberfläche, Importzyklen, `new Date()` ohne Argument und `Date.now()` außerhalb der Tests |
 | Tokens          | `src/styles/tokens.test.ts`                                                    | Farbpaare unter AA (4,5:1 Text, 3:1 Grafik), auch auf der dunklen Kopfzeile `.surface-hero`; Hex-Farben außerhalb von `globals.css`; eigene Fokusringe in Komponenten                               |
-| Abhängigkeiten  | `npm audit --audit-level=high` in CI                                           | bekannte Schwachstellen hoher oder kritischer Schwere ([Definition of Done D10](definition-of-done.md))                                                                                             |
+| Abhängigkeiten  | `npm audit --audit-level=high`, `npm audit signatures` in CI, auch wöchentlich | bekannte Schwachstellen hoher oder kritischer Schwere ([Definition of Done D10](definition-of-done.md)); Pakete, deren Signatur nicht zur Registry passt                                            |
+| SAST            | CodeQL (`codeql.yml`) mit `security-extended` für TypeScript und Workflows     | unsichere Muster und Datenflüsse im eigenen Code, etwa Text, der zu Markup wird, oder zu weite Rechte in Workflows                                                                                  |
+| Geheimnisse     | gitleaks (`security.yml`) über die ganze Git-Historie                          | eingecheckte Schlüssel, auch in alten Commits                                                                                                                                                       |
 
 Der **Architekturtest** ist neu in diesem Schritt. Er liest alle Quelldateien als Text (`import.meta.glob` mit `?raw`) und prüft die Importe mit regulären Ausdrücken, ohne zusätzliche Abhängigkeit wie dependency-cruiser. Geprüfte Regeln:
 
-| Regel                                                                                      | Herkunft                                                                                   |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `src/domain` importiert nur aus `src/domain` (kein React, Store, Service, Daten, keine UI) | [ADR 0005](adr/0005-reine-fachlogik-in-domain.md), CLAUDE.md                               |
-| Die Oberfläche importiert nie aus `src/data` oder `src/services/mock`                      | ADR 0001, ADR 0005                                                                         |
-| Die Oberfläche nutzt aus `src/services` nur `services/types`, und daraus nur Typen         | ADR 0001; Befund A-5, behoben am 12.12.2026 (`CHANNELS` liegt in `src/domain/channels.ts`) |
-| Store, Services, Daten, Fachlogik und `lib` importieren nie die Oberfläche                 | ADR 0005                                                                                   |
-| Der Store holt Daten nur über Services, nie direkt aus `src/data`                          | ADR 0001                                                                                   |
-| Services und Daten hängen nie vom Store ab                                                 | ADR 0005                                                                                   |
-| „Jetzt“ nur aus `DEMO_NOW`: kein `new Date()` ohne Argument, kein `Date.now()`             | [ADR 0003](adr/0003-jetzt-nur-ueber-demo-now.md)                                           |
-| Kein Modul in `src` ist Teil eines Importzyklus, Typ-Importe eingeschlossen                | Architektur II (keine Zyklen); Befund A-4, behoben am 12.12.2026 (`src/store/state.ts`)    |
+| Regel                                                                                                                                                                                              | Herkunft                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `src/domain` importiert nur aus `src/domain` (kein React, Store, Service, Daten, keine UI)                                                                                                         | [ADR 0005](adr/0005-reine-fachlogik-in-domain.md), CLAUDE.md                               |
+| Die Oberfläche importiert nie aus `src/data` oder `src/services/mock`                                                                                                                              | ADR 0001, ADR 0005                                                                         |
+| Die Oberfläche nutzt aus `src/services` nur `services/types`, und daraus nur Typen                                                                                                                 | ADR 0001; Befund A-5, behoben am 12.12.2026 (`CHANNELS` liegt in `src/domain/channels.ts`) |
+| Store, Services, Daten, Fachlogik und `lib` importieren nie die Oberfläche                                                                                                                         | ADR 0005                                                                                   |
+| Der Store holt Daten nur über Services, nie direkt aus `src/data`                                                                                                                                  | ADR 0001                                                                                   |
+| Services und Daten hängen nie vom Store ab                                                                                                                                                         | ADR 0005                                                                                   |
+| „Jetzt“ nur aus `DEMO_NOW`: kein `new Date()` ohne Argument, kein `Date.now()`                                                                                                                     | [ADR 0003](adr/0003-jetzt-nur-ueber-demo-now.md)                                           |
+| Kein Modul in `src` ist Teil eines Importzyklus, Typ-Importe eingeschlossen                                                                                                                        | Architektur II (keine Zyklen); Befund A-4, behoben am 12.12.2026 (`src/store/state.ts`)    |
+| Kein Text wird zu Markup oder Code: kein `dangerouslySetInnerHTML`, `innerHTML`, `document.write`, `eval`, `new Function`; einzige Ausnahme `components/ui/chart.tsx` (Farbvariablen aus dem Code) | Security II (Injection, XSS), seit 18.12.2026                                              |
+| Kein Netzwerkaufruf: kein `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`                                                                                                      | [ADR 0004](adr/0004-kein-eigenes-backend.md), QS-5, seit 18.12.2026                        |
 
 Bekannte Verstöße stehen in einer Liste im Test (`KNOWN_VIOLATIONS`). Ein eigener Test schlägt fehl, wenn ein Eintrag nicht mehr vorkommt; die Liste kann also nur schrumpfen. Ein Selbsttest prüft, dass die Hilfsfunktionen die verbotenen Muster erkennen; sonst würde ein kaputter Parser alle Regeln stillschweigend bestehen lassen. Der Test fand beim ersten Lauf einen echten Verstoß: Befund T-1 (Abschnitt 13). Seit dem 12.12.2026 ist T-1 behoben und die Liste leer.
 
@@ -163,9 +167,10 @@ Playwright öffnet den **Produktions-Build** (`npm run build`, dann `vite previe
 | `praesentation.e2e.ts` |      3 | Folien laden aus lokalen Dateien; Tastenkürzel von Folien und App stören sich nicht                                                                                                       |
 | `profile.e2e.ts`       |      2 | Profil im Onboarding, Anlaufstellen mit Verweisen zum Assistenten und zurück                                                                                                              |
 | `review-fixes.e2e.ts`  |      2 | Regressionen aus dem Review von PR 29: Profil ohne POS-Daten, ungültige Uhrzeit bei der Zeitumstellung                                                                                    |
-| **gesamt**             | **38** |                                                                                                                                                                                           |
+| `security.e2e.ts`      |      7 | Sicherheits-Header und Content-Security-Policy, Angriffsversuche auf gespeicherte Einträge, Meldeweg, Referentenansicht der Folien (Abschnitt 5.4)                                        |
+| **gesamt**             | **45** |                                                                                                                                                                                           |
 
-Der Systemtest läuft in CI als eigener Job, lokal mit `npm run e2e`. Er ist nicht Teil von `npm run check`, weil er einen Browser braucht und rund eine Minute dauert.
+Der Systemtest läuft in CI als eigener Job, lokal mit `npm run e2e`. Er ist nicht Teil von `npm run check`, weil er einen Browser braucht und rund zwei Minuten dauert.
 
 ---
 
@@ -257,21 +262,40 @@ Wo ein erwarteter Wert zuerst aus einem Probelauf des Codes kam (etwa die Ampel 
 | Studienstand nach Projekt und Praxissemester (6. Semester)       | alle Module der Semester 1 bis 5 in ihrem Semester bestanden, aktuelles Semester SS 2028                  | Projekt SS 2027 und Praxissemester WS 2027/28 bleiben, nichts verschiebt sich, Abschluss WS 2028/29                                   | DR-1, Bestehen ist endgültig |
 | vier offene Grundlagenprüfungen                                  | vier bestandene Prüfungen aus Semester 1 und 2 entfernt                                                   | zählen nur für die Ampel des aktuellen Semesters; WS 2025/26 bleibt mit 25 von 30 ECTS „Im Plan“                                      | DR-7, DR-3                   |
 
+### 5.4 Negative Testfälle für die Sicherheit
+
+Normale Tests prüfen, ob etwas funktioniert. Ob etwas **nicht** möglich ist, prüft nur ein Test, der es versucht (Security I, „Vom Missbrauchsfall zum Akzeptanzkriterium“). Das Orakel ist hier ein Verbot: Der Angriff bleibt ohne Wirkung. Angegriffen werden die Stellen, an denen fremder oder gespeicherter Text in die App kommt.
+
+| Angriff                                                                                                                                | erwartet                                                             | Test                               | Gegenprobe am 18.12.2026: Schutz entfernt                      |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------- |
+| Link mit `javascript:`, `data:`, `vbscript:`, `file:` oder `blob:`, auch mit Großbuchstaben, Leerzeichen, Tabulator oder Steuerzeichen | abgewiesen                                                           | `url.test.ts` (11 Fälle)           | Prüfung des Schemas entfernt: alle 11 rot                      |
+| Gespeicherter Stand im `localStorage` mit `javascript:`-Link                                                                           | der Link erscheint nicht, die gültigen bleiben                       | `security.e2e.ts`                  | rot                                                            |
+| HTML in Bezeichnung, Notiz, Prüfungsvorleistung und eigenem Termin                                                                     | erscheint als Text, es entsteht kein Element, nichts wird ausgeführt | `security.e2e.ts`                  | Bezeichnung als HTML eingesetzt: rot, auch der Architekturtest |
+| Zeilenumbruch mit `BEGIN:VEVENT` im Titel eines Termins                                                                                | der Kalenderexport enthält weiter genau einen Termin                 | `ics.test.ts` (3 Fälle)            | Maskierung entfernt: rot                                       |
+| Eingeschleustes `<script>`, Ereignis-Attribut, `eval`, Anfrage an einen fremden Server                                                 | der Browser verweigert alle vier                                     | `security.e2e.ts`                  | Policy gelockert: rot                                          |
+| Ungültige Werte in einzelnen Feldern des gespeicherten Standes                                                                         | das Feld fällt auf den Ausgangswert zurück, die App startet          | `demo-store.test.ts` (seit Teil 1) | nicht erneut ausgeführt                                        |
+
+Die Gegenprobe ersetzt hier den Mutationstest, der nur `src/domain` abdeckt. Sie hat sich gelohnt: Der Test „Anfrage an einen fremden Server“ blieb zuerst auch ohne Policy grün, weil die Anfrage dann an der Herkunftsregel des Browsers (CORS) scheiterte. Er prüft seitdem den Grund, nicht nur den Fehlschlag.
+
+Auch der erste Lauf von CodeQL fand etwas, und zwar in diesem Test: Er verglich die blockierte Adresse mit `startsWith("https://example.org")`, was auch `https://example.org.angreifer.example` erfüllt. Im Test war das harmlos, in einer Prüfung von Adressen wäre es eine Lücke. Der Test vergleicht seitdem die ganze Adresse.
+
 ---
 
 ## 6 Werkzeuge
 
-| Werkzeug                                           | Version (package.json) | Zweck                                                             | Aufruf                                      |
-| -------------------------------------------------- | ---------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
-| Vitest                                             | 5                      | Testrunner für Komponenten- und Integrationstests, jsdom-Umgebung | `npm run test`                              |
-| `@vitest/coverage-v8`                              | 5                      | Anweisungs-, Zweig-, Funktions- und Zeilenüberdeckung, Schwellen  | `npm run coverage`                          |
-| Testing Library (React, user-event, jest-dom)      | –                      | Seiten rendern, bedienen wie ein Mensch, Abfragen über Rollen     | in den `*.test.tsx`                         |
-| Playwright                                         | –                      | Systemtest im installierten Google Chrome                         | `npm run e2e`                               |
-| TypeScript                                         | 6.0                    | statische Typprüfung                                              | `npm run typecheck`                         |
-| ESLint mit typescript-eslint                       | –                      | statische Analyse mit Typinformation                              | `npm run lint`                              |
-| npm audit                                          | –                      | bekannte Schwachstellen in Abhängigkeiten                         | in CI                                       |
-| Stryker (`@stryker-mutator/core`, `vitest-runner`) | 10.1                   | Mutationstest der Fachlogik                                       | `npm run mutation`, Workflow `mutation.yml` |
-| GitHub Actions                                     | –                      | führt alle Stufen je Pull Request aus                             | `.github/workflows/check.yml`               |
+| Werkzeug                                           | Version (package.json) | Zweck                                                                 | Aufruf                                      |
+| -------------------------------------------------- | ---------------------- | --------------------------------------------------------------------- | ------------------------------------------- |
+| Vitest                                             | 5                      | Testrunner für Komponenten- und Integrationstests, jsdom-Umgebung     | `npm run test`                              |
+| `@vitest/coverage-v8`                              | 5                      | Anweisungs-, Zweig-, Funktions- und Zeilenüberdeckung, Schwellen      | `npm run coverage`                          |
+| Testing Library (React, user-event, jest-dom)      | –                      | Seiten rendern, bedienen wie ein Mensch, Abfragen über Rollen         | in den `*.test.tsx`                         |
+| Playwright                                         | –                      | Systemtest im installierten Google Chrome                             | `npm run e2e`                               |
+| TypeScript                                         | 6.0                    | statische Typprüfung                                                  | `npm run typecheck`                         |
+| ESLint mit typescript-eslint                       | –                      | statische Analyse mit Typinformation                                  | `npm run lint`                              |
+| npm audit, npm sbom                                | –                      | bekannte Schwachstellen, Signaturen und Stückliste der Abhängigkeiten | `check.yml`, `security.yml`                 |
+| CodeQL                                             | Action v4              | statische Sicherheitsanalyse                                          | `codeql.yml`                                |
+| gitleaks                                           | 8.30.1                 | Suche nach Geheimnissen in der Git-Historie                           | `security.yml`                              |
+| Stryker (`@stryker-mutator/core`, `vitest-runner`) | 10.1                   | Mutationstest der Fachlogik                                           | `npm run mutation`, Workflow `mutation.yml` |
+| GitHub Actions                                     | –                      | führt alle Stufen je Pull Request aus                                 | `.github/workflows/`                        |
 
 `npm run check` fasst Typprüfung, Lint, Tests und Build zusammen und muss vor jedem Pull Request grün sein ([Definition of Done](definition-of-done.md)). Der Bericht der Überdeckung liegt nach `npm run coverage` als HTML unter `coverage/index.html`, der Bericht des Mutationstests nach `npm run mutation` unter `reports/mutation/index.html` (beide nicht eingecheckt).
 
@@ -310,18 +334,19 @@ Stryker bringt zwei transitive Abhängigkeiten in Versionen mit bekannten Schwac
 
 Risiko = Wahrscheinlichkeit × Schaden. Die Testtiefe folgt dem Risiko.
 
-| Nr.  | Risiko                                                             | Wahrscheinlichkeit    | Schaden | Testtiefe und Maßnahme                                                                                |
-| ---- | ------------------------------------------------------------------ | --------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| R-1  | Folge einer Abmeldung falsch berechnet (Meilenstein, Versuch)      | mittel                | hoch    | höchste: Äquivalenzklassen, Grenzwerte, Spezifikationstests, Mutationstest, Domain-Schwellen 97/90    |
-| R-2  | Ampel zeigt „Im Plan“, obwohl der Rückstand kritisch ist           | mittel                | hoch    | Grenzwerte 6/7 und 23/24; Parametertest gegen den angezeigten Regeltext                               |
-| R-3  | angezeigter Regeltext und Rechnung laufen auseinander (Befund A-1) | niedrig (vorher hoch) | mittel  | eine Quelle für die Zahlen (ADR 0007); Parametertests für DR-3, DR-7, DR-8, DR-10 und für Zahlwörter  |
-| R-4  | Abmeldung nach Fristende wird als möglich angezeigt                | niedrig               | hoch    | Grenzwerte der Frist auf die Minute; Systemtest des Kernflows                                         |
-| R-5  | Ausfall eines Kanals legt die ganze Übersicht lahm                 | niedrig               | mittel  | Integrationstest je Kanal mit `shouldFail`                                                            |
-| R-6  | Schichtenregeln erodieren unbemerkt                                | mittel                | mittel  | Architekturtest in jedem Lauf                                                                         |
-| R-7  | Tests hängen von Datum oder Zeitzone ab                            | niedrig               | mittel  | `DEMO_NOW`, feste Zeitzone, Architekturtest                                                           |
-| R-8  | Folgen werden nicht verstanden, obwohl sie richtig sind            | mittel                | hoch    | nur durch Validierung prüfbar: Usability-Test (Abschnitt 12); Leitfaden liegt vor, Durchführung offen |
-| R-9  | Kontrast unter AA nach einer Farbänderung                          | niedrig               | mittel  | `tokens.test.ts`                                                                                      |
-| R-10 | Schwachstelle in einer Abhängigkeit                                | mittel                | mittel  | `npm audit --audit-level=high` in CI, Dependabot                                                      |
+| Nr.  | Risiko                                                                                           | Wahrscheinlichkeit    | Schaden | Testtiefe und Maßnahme                                                                                                                         |
+| ---- | ------------------------------------------------------------------------------------------------ | --------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| R-1  | Folge einer Abmeldung falsch berechnet (Meilenstein, Versuch)                                    | mittel                | hoch    | höchste: Äquivalenzklassen, Grenzwerte, Spezifikationstests, Mutationstest, Domain-Schwellen 97/90                                             |
+| R-2  | Ampel zeigt „Im Plan“, obwohl der Rückstand kritisch ist                                         | mittel                | hoch    | Grenzwerte 6/7 und 23/24; Parametertest gegen den angezeigten Regeltext                                                                        |
+| R-3  | angezeigter Regeltext und Rechnung laufen auseinander (Befund A-1)                               | niedrig (vorher hoch) | mittel  | eine Quelle für die Zahlen (ADR 0007); Parametertests für DR-3, DR-7, DR-8, DR-10 und für Zahlwörter                                           |
+| R-4  | Abmeldung nach Fristende wird als möglich angezeigt                                              | niedrig               | hoch    | Grenzwerte der Frist auf die Minute; Systemtest des Kernflows                                                                                  |
+| R-5  | Ausfall eines Kanals legt die ganze Übersicht lahm                                               | niedrig               | mittel  | Integrationstest je Kanal mit `shouldFail`                                                                                                     |
+| R-6  | Schichtenregeln erodieren unbemerkt                                                              | mittel                | mittel  | Architekturtest in jedem Lauf                                                                                                                  |
+| R-7  | Tests hängen von Datum oder Zeitzone ab                                                          | niedrig               | mittel  | `DEMO_NOW`, feste Zeitzone, Architekturtest                                                                                                    |
+| R-8  | Folgen werden nicht verstanden, obwohl sie richtig sind                                          | mittel                | hoch    | nur durch Validierung prüfbar: Usability-Test (Abschnitt 12); Leitfaden liegt vor, Durchführung offen                                          |
+| R-9  | Kontrast unter AA nach einer Farbänderung                                                        | niedrig               | mittel  | `tokens.test.ts`                                                                                                                               |
+| R-10 | Schwachstelle in einer Abhängigkeit                                                              | mittel                | mittel  | `npm audit` je Pull Request und wöchentlich, Signaturen, Stückliste, Dependabot                                                                |
+| R-11 | Fremder Text (gespeicherte Einträge, später echte Kanäle) wird als Markup oder Skript ausgeführt | niedrig               | hoch    | Architekturtest, negative Tests (5.4), CodeQL, Content-Security-Policy als zweite Schicht ([ADR 0009](adr/0009-sicherheits-header-und-csp.md)) |
 
 ### 8.2 Projektrisiken
 
@@ -340,16 +365,16 @@ Risiko = Wahrscheinlichkeit × Schaden. Die Testtiefe folgt dem Risiko.
 
 Ein Pull Request ist aus Sicht des Tests fertig, wenn alle Kriterien erfüllt sind. CI prüft E-1 bis E-6 automatisch; E-7 ist Sache des Reviews, E-8 liefert ein eigener Workflow, der den Merge nicht sperrt.
 
-| Nr. | Kriterium                                                                                                                                                                           | geprüft durch                                              |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| E-1 | `npm run check` grün: keine Typ- oder Lint-Fehler, alle Komponenten- und Integrationstests grün, Build erfolgreich                                                                  | CI-Job `check`                                             |
-| E-2 | Überdeckung gesamt ≥ 90 % Anweisungen, ≥ 82 % Zweige, ≥ 88 % Funktionen, ≥ 91 % Zeilen                                                                                              | `npm run coverage`, Schwellen in `vite.config.ts`          |
-| E-3 | Überdeckung `src/domain` ≥ 99 % Anweisungen, ≥ 96 % Zweige, 100 % Funktionen, ≥ 99 % Zeilen                                                                                         | dieselbe Konfiguration, Schwelle je Ordner                 |
-| E-4 | Architekturtest grün, keine neuen bekannten Verstöße                                                                                                                                | `architecture.test.ts`                                     |
-| E-5 | alle Systemtests grün ohne Wiederholung                                                                                                                                             | CI-Job `e2e`                                               |
-| E-6 | keine Schwachstelle der Stufe high oder critical                                                                                                                                    | `npm audit --audit-level=high`                             |
-| E-7 | neue Regel oder geänderte Rechnung hat Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus der Quelle                                                                        | Review nach Definition of Done                             |
-| E-8 | Mutation Score der Fachlogik nicht unter der Schwelle `break` (94 %) aus `stryker.config.json`; neue überlebende Mutanten in geändertem Code getötet oder in Abschnitt 11 begründet | Workflow `mutation` (keine Pflichtprüfung), Review nach D4 |
+| Nr. | Kriterium                                                                                                                                                                           | geprüft durch                                                     |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| E-1 | `npm run check` grün: keine Typ- oder Lint-Fehler, alle Komponenten- und Integrationstests grün, Build erfolgreich                                                                  | CI-Job `check`                                                    |
+| E-2 | Überdeckung gesamt ≥ 90 % Anweisungen, ≥ 82 % Zweige, ≥ 88 % Funktionen, ≥ 91 % Zeilen                                                                                              | `npm run coverage`, Schwellen in `vite.config.ts`                 |
+| E-3 | Überdeckung `src/domain` ≥ 99 % Anweisungen, ≥ 96 % Zweige, 100 % Funktionen, ≥ 99 % Zeilen                                                                                         | dieselbe Konfiguration, Schwelle je Ordner                        |
+| E-4 | Architekturtest grün, keine neuen bekannten Verstöße                                                                                                                                | `architecture.test.ts`                                            |
+| E-5 | alle Systemtests grün ohne Wiederholung                                                                                                                                             | CI-Job `e2e`                                                      |
+| E-6 | keine Schwachstelle der Stufe high oder critical, kein Geheimnis in der Historie, kein offener Befund der statischen Sicherheitsanalyse                                             | `npm audit --audit-level=high`, Workflows `security` und `codeql` |
+| E-7 | neue Regel oder geänderte Rechnung hat Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus der Quelle                                                                        | Review nach Definition of Done                                    |
+| E-8 | Mutation Score der Fachlogik nicht unter der Schwelle `break` (94 %) aus `stryker.config.json`; neue überlebende Mutanten in geändertem Code getötet oder in Abschnitt 11 begründet | Workflow `mutation` (keine Pflichtprüfung), Review nach D4        |
 
 Für ein Release kommt hinzu: Usability-Test mit dem Kriterium aus QZ-2 bestanden (Abschnitt 12, [Leitfaden](usability-test.md)).
 
@@ -371,7 +396,7 @@ Gemessen am 12.12.2026 mit `npm run coverage` (V8; Werte abgeschnitten wie in de
 | davon `progress.ts` (vorher 94,11 %)   |       100 % |       100 % |       100 % |       100 % |
 | davon `decision.ts`                    |       100 % |       100 % |       100 % |       100 % |
 
-Umfang: 59 Testdateien mit 489 Komponenten- und Integrationstests, davon 17 Dateien mit 193 Tests der Fachlogik; 9 Dateien mit 38 Systemtests. Das `it.todo` aus T-3 ist durch Tests ersetzt.
+Umfang am 18.12.2026: 59 Testdateien mit 505 Komponenten- und Integrationstests, davon 17 Dateien mit 193 Tests der Fachlogik; 10 Dateien mit 45 Systemtests. Am 12.12.2026 waren es 489 und 38; hinzu kamen die negativen Tests aus Abschnitt 5.4. Die Überdeckung ist dabei gleich geblieben (erneut gemessen). Das `it.todo` aus T-3 ist durch Tests ersetzt.
 
 Die Grenzwerttests hoben die Überdeckung kaum (Domain-Zweige +0,4 Punkte): Sie prüften bereits überdeckte Zeilen schärfer. Erst die Klassen, die der Mutationstest aufdeckte (Abschnitt 5.3), erreichten neue Zweige, vor allem in `projection.ts`. In `src/domain` sind danach nur noch drei Zweige und eine Anweisung nicht überdeckt, alle in `projection.ts` und alle Schutzcode für Zustände, die konsistente Daten nicht erzeugen: die Meldung „Modul fehlt im Studienverlaufsplan.“ und zweimal der Ersatzwert `?? 0` beim Nachschlagen eines Moduls (Abschnitt 11.3). `calculate` bleibt trotzdem ein Kandidat für die Zerlegung ([arc42 11.2](architektur/arc42.md#112-technische-schulden)), jetzt mit Tests, die eine Zerlegung absichern.
 
@@ -386,7 +411,7 @@ Quelle: [`ci-pipeline.puml`](diagramme/test/ci-pipeline.puml)
 1. Branch nach den Git-Regeln in CLAUDE.md, Änderung mit Tests.
 2. Lokal `npm run check`, bei Änderungen an der Fachlogik `npm run coverage` und `npm run mutation`, bei Änderungen an Abläufen `npm run e2e`.
 3. Pull Request mit der Checkliste der [Definition of Done](definition-of-done.md).
-4. GitHub Actions führt die Jobs `check` (mit Überdeckung und `npm audit`) und `e2e` parallel aus, bei Änderungen an Fachlogik, Daten oder Testdaten zusätzlich den Workflow `mutation` (keine Pflichtprüfung); Vercel baut eine Vorschau.
+4. GitHub Actions führt die Jobs `check` (mit Überdeckung und `npm audit`) und `e2e` parallel aus, dazu die Workflows `security` und `codeql`, bei Änderungen an Fachlogik, Daten oder Testdaten zusätzlich den Workflow `mutation` (keine Pflichtprüfung); Vercel baut eine Vorschau.
 5. Merge per Squash erst, wenn alles grün ist und das Review nach der Definition of Done abgeschlossen ist.
 
 ---
@@ -548,7 +573,7 @@ Befunde, die beim Erstellen dieses Konzepts und bei den Mutationstests entstande
 | QZ-4 Änderbarkeit                     | neuer Kanal ohne Änderung der Oberfläche     | `architecture.test.ts` (Oberfläche nimmt aus den Services nur Typen), `service-keys.test.ts` (eine Kanalliste), Store-Tests mit ausgetauschten Services |
 | QZ-5 Reproduzierbarkeit               | gleiche Ergebnisse an jedem Tag              | `architecture.test.ts` (Zeitregel), `zoned-time.test.ts`, Playwright mit fester Zeitzone                                                                |
 | QS-4 Fehlertoleranz                   | ein Kanal fällt aus                          | `demo-store.test.ts`, `DashboardPage.test.tsx`                                                                                                          |
-| QS-5 Vertraulichkeit                  | keine fremde Herkunft                        | `hero-flow.e2e.ts`, `npm audit`                                                                                                                         |
+| QS-5 Vertraulichkeit                  | keine fremde Herkunft                        | `hero-flow.e2e.ts`, `security.e2e.ts` (Policy verweigert fremde Anfragen), `architecture.test.ts` (kein Netzwerkaufruf), `npm audit`                    |
 
 ---
 

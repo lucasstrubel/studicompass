@@ -30,6 +30,23 @@ it("P4-04: maskiert Sonderzeichen und faltet UTF-8 ohne Zeichenverlust", () => {
   expect(unfolded).toContain("SUMMARY:Ä😀\\; Test\\, \\\\ neuer\\nTitel");
   expect(unfolded).not.toContain("�");
 });
+it.each([["\r\n"], ["\n"], ["\r"]])(
+  "S-8: ein Titel mit Zeilenumbruch (%j) fügt keinen zweiten Termin ein",
+  (lineBreak) => {
+    const title = [
+      "Abgabe",
+      "END:VEVENT",
+      "BEGIN:VEVENT",
+      "SUMMARY:Falsch",
+    ].join(lineBreak);
+    const lines = deadlinesToIcs([{ ...deadlines[0], title }]).split(
+      /\r\n|\r|\n/,
+    );
+    expect(lines.filter((line) => line === "BEGIN:VEVENT")).toHaveLength(1);
+    expect(lines.filter((line) => line === "END:VEVENT")).toHaveLength(1);
+    expect(lines.filter((line) => line.startsWith("SUMMARY:"))).toHaveLength(1);
+  },
+);
 it("Gegencheck: Zeiträume mit Uhrzeit enden zur Frist, Kanal mit UI-Namen", () => {
   const ics = deadlinesToIcs([
     {

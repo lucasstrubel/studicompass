@@ -58,13 +58,15 @@ docs/                   PROZESS.md (Entstehung, für Besucher des Repos), TECHNI
                         definition-of-done.md, usability-test.md, diagramme/ (PlantUML + SVG);
                         neben jedem Dokument seine PDF (aus `npm run docs:pdf`, nie von Hand bearbeiten)
 .github/workflows/      check.yml: `npm run check`, `npm run coverage`, `npm audit` und `npm run e2e` bei jedem PR und auf main;
-                        mutation.yml: `npm run mutation` bei Änderungen an Fachlogik, Daten oder Testdaten (keine Pflichtprüfung)
+                        mutation.yml: `npm run mutation` bei Änderungen an Fachlogik, Daten oder Testdaten (keine Pflichtprüfung);
+                        security.yml: gitleaks über die Historie, `npm audit` mit Signaturen, SBOM; codeql.yml: CodeQL;
+                        beide bei jedem PR, auf main und wöchentlich. Actions immer per Commit-SHA mit Version als Kommentar
 ```
 
 ## Architektur
 Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store → Services → Data.
 - `src/domain` ist pure TypeScript: keine React-Imports, keine Seiteneffekte, vollständig unit-getestet.
-- `src/architecture.test.ts` prüft diese Richtungen, die `DEMO_NOW`-Regel, dass die UI aus `src/services` nur Typen importiert, und dass es keine Importzyklen gibt (auch nicht über Typ-Importe); bekannte Ausnahmen nur über `KNOWN_VIOLATIONS`, die Liste darf nur schrumpfen (derzeit leer). Neue Regeln oder Rechnungen bekommen Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus StuPO oder Regeltext (`docs/testkonzept.md`).
+- `src/architecture.test.ts` prüft diese Richtungen, die `DEMO_NOW`-Regel, dass die UI aus `src/services` nur Typen importiert, und dass es keine Importzyklen gibt (auch nicht über Typ-Importe); bekannte Ausnahmen nur über `KNOWN_VIOLATIONS`, die Liste darf nur schrumpfen (derzeit leer). Er verbietet außerdem, Text zu Markup oder Code zu machen (`dangerouslySetInnerHTML`, `innerHTML`, `eval`; Ausnahme nur `components/ui/chart.tsx`), und Netzwerkaufrufe. Neue Regeln oder Rechnungen bekommen Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus StuPO oder Regeltext (`docs/testkonzept.md`).
 - UI importiert **nie** direkt aus `src/data`; Daten kommen über Services in den Store.
 - Zahlen einer Regel (Schwellen, Höchstwerte) stehen einmal als Konstante in `src/domain` (`TRAFFIC_LIGHT_RULE`, `FOUNDATION_RULE`, `ATTEMPT_RULE`, `LOAD_RULE`); `src/data/rules.ts` bildet Parameter und Text daraus (ADR 0007). Ungültige Eingaben weist die Fachlogik mit `RangeError` und deutscher Meldung ab (ADR 0008).
 - Die Kanalliste ist `CHANNELS` in `src/domain/channels.ts`; Service-Schlüssel, leere Ressourcen und Kanalaufzählungen leiten sich daraus ab.
@@ -73,6 +75,8 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 - Simulierte Aktionen (z. B. Abmeldung) ändern nur den Store, speichern vorher einen Snapshot (Rückgängig) und sind im UI als Simulation erkennbar.
 - Persistenz über Zustand `persist` mit `version`. Ändern sich Dummy-Daten: Version erhöhen, damit alte Demo-Stände verworfen werden. „Demo zurücksetzen“ in den Einstellungen.
 - Nur helles Design: kein Theme-Code. `@custom-variant dark` in `globals.css` bleibt an die nie gesetzte Klasse `.dark` gebunden, damit die generierten `dark:`-Klassen von shadcn wirkungslos bleiben – nicht entfernen.
+- Sicherheits-Header und Content-Security-Policy stehen nur in `vercel.json`, eine Regel für alle Pfade (ADR 0009); `vite preview` sendet dieselben, der Entwicklungsserver nicht. Keine Inline-Skripte, keine fremden Adressen; eine neue Adresse in `connect-src` nur mit ADR.
+- Build-Werkzeuge gehören in `devDependencies`, auch `shadcn` und Tailwind.
 - App-Starts und GUI-Tests öffnen Fenster auf Lucas' Desktop: vorher ankündigen.
 
 ## UI und Inhalte

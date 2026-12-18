@@ -5,8 +5,8 @@ Details zu Daten, Architektur, Gestaltung und Tests. Den Einstieg gibt das [READ
 ## Unit-Tests, Überdeckung und Architekturtest
 
 - Vorgehen, Stufen und Endekriterien beschreibt das [Testkonzept](testkonzept.md).
-- `npm run coverage` misst Anweisungs-, Zweig-, Funktions- und Zeilenüberdeckung mit V8 (`@vitest/coverage-v8`). Die Schwellen stehen in `vite.config.ts` (gesamt 90/82/88/91 %, `src/domain` 99/96/100/99 %); darunter schlägt der Befehl fehl. Der HTML-Bericht liegt danach unter `coverage/index.html` und wird nicht eingecheckt. CI führt den Befehl nach `npm run check` aus, danach `npm audit --audit-level=high`.
-- `src/architecture.test.ts` prüft die Schichtenregeln, „jetzt nur aus `DEMO_NOW`“, dass die Oberfläche aus `src/services` nur Typen nimmt, und dass kein Modul Teil eines Importzyklus ist (Typ-Importe eingeschlossen), als normalen Vitest-Test. Bekannte Verstöße stünden in `KNOWN_VIOLATIONS`; die Liste ist seit dem 12.12.2026 leer und darf nur schrumpfen. Ein Eintrag, der nicht mehr vorkommt, lässt den Test fehlschlagen.
+- `npm run coverage` misst Anweisungs-, Zweig-, Funktions- und Zeilenüberdeckung mit V8 (`@vitest/coverage-v8`). Die Schwellen stehen in `vite.config.ts` (gesamt 90/82/88/91 %, `src/domain` 99/96/100/99 %); darunter schlägt der Befehl fehl. Der HTML-Bericht liegt danach unter `coverage/index.html` und wird nicht eingecheckt. CI führt den Befehl nach `npm run check` aus, danach `npm audit --audit-level=high`; weitere Sicherheitsprüfungen stehen [unten](#sicherheitsprüfungen-in-ci).
+- `src/architecture.test.ts` prüft die Schichtenregeln, „jetzt nur aus `DEMO_NOW`“, dass die Oberfläche aus `src/services` nur Typen nimmt, dass kein Modul Teil eines Importzyklus ist (Typ-Importe eingeschlossen), dass kein Text zu Markup oder Code wird (`dangerouslySetInnerHTML`, `innerHTML`, `eval` usw.; einzige Ausnahme ist die generierte Datei `components/ui/chart.tsx`) und dass der Code keine Netzwerkaufrufe enthält, als normalen Vitest-Test. Bekannte Verstöße stünden in `KNOWN_VIOLATIONS`; die Liste ist seit dem 12.12.2026 leer und darf nur schrumpfen. Ein Eintrag, der nicht mehr vorkommt, lässt den Test fehlschlagen.
 - `npm run mutation` startet den Mutationstest mit Stryker für `src/domain` (`stryker.config.json`). Er nutzt eine eigene, schlanke Vitest-Konfiguration ohne jsdom (`vitest.domain.config.ts`) und dauert lokal etwa vier Minuten. Unter einem Mutation Score von 94 % (`thresholds.break`) endet er mit Fehler. Der HTML-Bericht liegt danach unter `reports/mutation/index.html` (nicht eingecheckt). In CI läuft er als eigener Workflow `mutation.yml`, wenn sich Fachlogik, Daten oder Testdaten ändern; er ist keine Pflichtprüfung. Stand und Auswertung: [Testkonzept, Abschnitt 11](testkonzept.md#11-wirksamkeit-der-tests-mutationstest).
 - Der Usability-Test ist nicht automatisiert; Leitfaden und Beobachtungsbogen stehen in [usability-test.md](usability-test.md).
 - Dateien `*.boundaries.test.ts` enthalten Testfälle aus Äquivalenzklassen und Grenzwerten; die Klassennamen (g1, u1 …) verweisen auf die [Qualitäts-Übung](uebungen/qualitaet.md). `*.spec.ts` sind Abnahmetests aus der Fachspezifikation.
@@ -17,6 +17,7 @@ Details zu Daten, Architektur, Gestaltung und Tests. Den Einstieg gibt das [READ
 - Der Befehl baut die App (`npm run build`) und startet `vite preview` auf Port 4173. Läuft dort schon ein Server, wird er wiederverwendet.
 - `npm run e2e` prüft Übersicht → Folgen-Check → simulierte Abmeldung → Übersicht (Kritisch, SS 2028, SS 2029) → „Rückgängig“, dazu denselben Weg nur per Tastatur und horizontales Scrollen auf den Kernscreens.
 - Zusätzlich prüft `e2e` Onboarding und Tour per Tastatur, Postfach-Deep-Links und Gelesenstatus nach Neuladen, neun Assistentenfragen per Klick und Freitext, Fallback, ICS-Download, Profiländerungen, Kanalverbindungen und Demo-Reset. Kalender und Anlaufstellen gehören zu den ergänzenden Screens bei 360 bis 1920 px; der Kalender hat außerdem einen Touchtest bei 360 px. Der Hero-Flow-Test fragt den Assistenten im Fenster vom Folgen-Check aus.
+- `vite preview` sendet dieselben Sicherheits-Header wie die Produktion (siehe [Sicherheits-Header](#sicherheits-header)); alle End-to-End-Tests laufen deshalb unter ihrer Content-Security-Policy. `security.e2e.ts` prüft Header und Policy, eingeschleustes Markup und fremde Link-Schemata in gespeicherten Einträgen sowie die Referentenansicht der Folien.
 - `npm run check` enthält die End-to-End-Tests nicht; Playwright-Dateien enden auf `.e2e.ts`, damit Vitest sie nicht aufgreift.
 
 ## Daten und Berechnungen
@@ -47,6 +48,27 @@ Vercel baut die App bei jedem Push und veröffentlicht sie statisch (Preset Vite
 - [`vercel.json`](../vercel.json) leitet alle Pfade ohne passende Datei auf `index.html` um. So öffnen Direktlinks wie `/verlauf` die App auch nach dem Neuladen; die Route löst React Router im Browser auf.
 
 Lokal ist das nicht nötig: `npm run dev` und `npm run preview` liefern für unbekannte Pfade ohnehin `index.html`.
+
+### Sicherheits-Header
+
+- `vercel.json` ist die einzige Quelle: eine Regel für alle Pfade mit `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` und `Permissions-Policy`. Gründe und akzeptierte Restrisiken: [ADR 0009](adr/0009-sicherheits-header-und-csp.md). `Strict-Transport-Security` setzt Vercel selbst.
+- `productionHeaders()` in `vite.config.ts` liest dieselbe Datei für `npm run preview`. `npm run dev` sendet die Header nicht, weil das Nachladen von Vite Inline-Skripte braucht. Was nur im Entwicklungsserver läuft und in der Vorschau nicht, scheitert wahrscheinlich an der Policy; die Konsole des Browsers nennt die verletzte Direktive.
+- `script-src` erlaubt genau ein Inline-Skript per SHA-256-Hash: das der Referentenansicht in `public/praesentation/vendor/reveal/plugin/notes.mjs`. Nach einem Update von reveal.js wird der Systemtest der Referentenansicht rot; Chrome nennt den neuen Hash in der Konsole.
+- Wer Schwachstellen melden will, findet den Weg in [SECURITY.md](../SECURITY.md) und maschinenlesbar unter `/.well-known/security.txt` (RFC 9116). Das Datum `Expires` dort (01.12.2027) ist rechtzeitig zu verlängern.
+
+### Sicherheitsprüfungen in CI
+
+Alle laufen bei jedem Pull Request, bei jedem Push auf `main` und zusätzlich montags. Der wöchentliche Lauf findet Meldungen zu Code, den gerade niemand ändert.
+
+| Workflow       | Job                                                    | Prüfung                                                                                                                                                                               |
+| -------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `security.yml` | `secrets`                                              | gitleaks in fester Version mit geprüfter Prüfsumme über die gesamte Git-Historie                                                                                                      |
+| `security.yml` | `dependencies`                                         | `npm audit --audit-level=high`, `npm audit signatures` (Signaturen der Registry), Stückliste (SBOM, CycloneDX) für alle Pakete und nur für die Laufzeit als Artefakt `sbom` (90 Tage) |
+| `codeql.yml`   | `analyze (javascript-typescript)`, `analyze (actions)` | statische Sicherheitsanalyse mit den Abfragen `security-extended`; Befunde stehen auf GitHub unter Security → Code scanning. Ausgenommen ist das mitgelieferte reveal.js.             |
+
+- Alle Actions sind per Commit-SHA eingebunden, die Version steht als Kommentar daneben. Ein verschobener Tag ändert damit nicht, was mit den Rechten des Workflows läuft. Aktualisiert werden sie von Hand.
+- Die Stückliste entsteht lokal mit `npm sbom --sbom-format cyclonedx`; sie beschreibt, was auf dem jeweiligen Betriebssystem installiert ist, und unterscheidet sich deshalb leicht von der aus CI.
+- Build-Werkzeuge (Tailwind, die CLI `shadcn`, Vite) stehen in `devDependencies`. `npm audit --omit=dev` beurteilt damit nur Pakete, deren Code im Browser landen kann.
 
 ## Dokumentation als PDF
 
