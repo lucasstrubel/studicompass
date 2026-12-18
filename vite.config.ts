@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -13,6 +14,23 @@ function demoConfigInHtml(): Plugin {
   };
 }
 
+/**
+ * The security headers of production (vercel.json, ADR 0009), also sent by `vite preview`, so the end-to-end
+ * tests run under the same Content Security Policy. The dev server stays without: hot reloading needs inline scripts.
+ */
+function productionHeaders(): Record<string, string> {
+  const { headers } = JSON.parse(
+    readFileSync(path.resolve(import.meta.dirname, "vercel.json"), "utf8"),
+  ) as {
+    headers: { source: string; headers: { key: string; value: string }[] }[];
+  };
+  if (headers.length !== 1 || headers[0].source !== "/(.*)")
+    throw new Error("vercel.json: expected one header rule for all paths");
+  return Object.fromEntries(
+    headers[0].headers.map(({ key, value }) => [key, value]),
+  );
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), demoConfigInHtml()],
@@ -21,6 +39,7 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
+  preview: { headers: productionHeaders() },
   build: {
     rolldownOptions: {
       output: {

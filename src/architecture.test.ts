@@ -125,6 +125,20 @@ function code(source: string): string {
     .replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1/g, '""');
 }
 
+/**
+ * Ways to turn text into markup or code (Security II, injection). React escapes everything it renders, so a
+ * stored title or a channel message stays text as long as none of these appear.
+ */
+const MARKUP_OR_CODE =
+  /\bdangerouslySetInnerHTML\b|\b(?:inner|outer)HTML\b|\binsertAdjacentHTML\b|\bdocument\.write(?:ln)?\b|\beval\s*\(|\bnew\s+Function\b/;
+
+/** The generated chart writes a <style> with colour variables from constants of the code, never from input. */
+const MARKUP_EXCEPTIONS = ["./components/ui/chart.tsx"];
+
+/** Ways to send data out of the browser; the prototype has no channel that needs one (ADR 0004, QS-5). */
+const NETWORK =
+  /\bfetch\s*\(|\bXMLHttpRequest\b|\bnew\s+(?:WebSocket|EventSource)\b|\bsendBeacon\b/;
+
 describe("architecture rules", () => {
   it("finds the source files it checks", () => {
     expect(filesIn("domain").length).toBeGreaterThan(5);
@@ -204,6 +218,23 @@ describe("architecture rules", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("never turns text into markup or code (finding S-8)", () => {
+    const offenders = Object.entries(sources)
+      .filter(([path]) => !isTest(path))
+      .filter(([, source]) => MARKUP_OR_CODE.test(code(source)))
+      .map(([path]) => path);
+    // Exactly the exceptions: one that is no longer needed has to leave the list.
+    expect(offenders).toEqual(MARKUP_EXCEPTIONS);
+  });
+
+  it("sends nothing over the network (ADR 0004)", () => {
+    const offenders = Object.entries(sources)
+      .filter(([path]) => !isTest(path))
+      .filter(([, source]) => NETWORK.test(code(source)))
+      .map(([path]) => path);
+    expect(offenders).toEqual([]);
+  });
+
   it("lists only known violations that still occur", () => {
     const all = Object.entries(sources)
       .filter(([path]) => !isTest(path))
@@ -241,5 +272,22 @@ describe("architecture rules", () => {
     expect(code("// new Date()\nconst a = 1;")).not.toMatch(/new Date/);
     expect(code('const s = "Date.now()";')).not.toMatch(/Date\.now/);
     expect(code("const t = new Date();")).toMatch(/new Date\(\)/);
+    for (const sink of [
+      "<p dangerouslySetInnerHTML={{ __html: title }} />",
+      "node.innerHTML = title;",
+      'node.insertAdjacentHTML("beforeend", title);',
+      "document.write(title);",
+      "eval(title);",
+      "new Function(title)();",
+    ])
+      expect(code(sink)).toMatch(MARKUP_OR_CODE);
+    for (const request of [
+      "await fetch(url);",
+      "new XMLHttpRequest();",
+      "new WebSocket(url);",
+      "navigator.sendBeacon(url);",
+    ])
+      expect(code(request)).toMatch(NETWORK);
+    expect(code("const prefetched = refetch();")).not.toMatch(NETWORK);
   });
 });
