@@ -3,10 +3,10 @@
 !include ../_stil.puml
 title Teststufen von StudiCompass (Testkonzept Abschnitt 3)
 
-rectangle "Systemtest\nPlaywright in Chrome gegen den Produktions-Build\n9 Dateien, 38 Tests (e2e/*.e2e.ts)\nKernflow, Tastatur, Breiten 320–1920 px, eigene Herkunft" as sys
+rectangle "Systemtest\nPlaywright in Chrome gegen den Produktions-Build\n10 Dateien, 45 Tests (e2e/*.e2e.ts)\nKernflow, Tastatur, Breiten 320–1920 px, Sicherheits-Header" as sys
 rectangle "Integrationstest\nVitest + Testing Library in jsdom\nStore mit Mock-Services (demo-store, selectors, withdraw)\nSeiten mit Store (features/*/…Page.test.tsx)" as integ
 rectangle "Komponententest\nVitest (jsdom; Mutationstest in Node)\nFachlogik src/domain (17 Dateien), lib (10), Daten (1)\nÄquivalenzklassen, Grenzwerte, unabhängige Spezifikationstests" as comp
-rectangle "Statische Prüfung\ntsc strict, ESLint type-aware, Architekturtest\n(Schichten, nur Typen aus services, keine Importzyklen),\nKontraste (tokens.test.ts), npm audit" as stat
+rectangle "Statische Prüfung\ntsc strict, ESLint type-aware, Architekturtest\n(Schichten, nur Typen aus services, keine Importzyklen),\nKontraste (tokens.test.ts), npm audit, CodeQL, gitleaks" as stat
 
 sys -[hidden]down- integ
 integ -[hidden]down- comp

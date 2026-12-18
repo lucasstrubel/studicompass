@@ -1,9 +1,9 @@
 @startuml ci-pipeline
 !include ../_stil.puml
-title Prüfungen je Pull Request (.github/workflows/check.yml und mutation.yml)
+title Prüfungen je Pull Request (.github/workflows/)
 
 start
-:Pull Request geöffnet oder Push auf main;
+:Pull Request geöffnet oder Push auf main\n(security.yml und codeql.yml auch wöchentlich);
 fork
   partition "Job check" {
     :npm ci;
@@ -24,6 +24,17 @@ fork again
     endif
   }
 fork again
+  partition "security.yml" {
+    :gitleaks über die\nganze Git-Historie;
+    :npm audit,\nnpm audit signatures;
+    :Stückliste (SBOM)\nals Artefakt (90 Tage);
+  }
+fork again
+  partition "codeql.yml" {
+    :CodeQL für TypeScript\nund für die Workflows;
+    :Befunde unter\nSecurity → Code scanning;
+  }
+fork again
   partition "Workflow mutation (keine Pflichtprüfung)" {
     if (Änderung an src/domain, src/data\noder src/test?) then (ja)
       :npm ci;
@@ -38,7 +49,7 @@ fork again
     :Preview-Build je Branch;
   }
 end fork
-if (check und e2e grün?) then (ja)
+if (check, e2e, security\nund codeql grün?) then (ja)
   :Review nach Definition of Done\n(Checkliste im PR);
   :Merge per Squash nach OK;
   stop
