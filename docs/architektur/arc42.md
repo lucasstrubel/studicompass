@@ -263,7 +263,7 @@ Ausgewählt nach Bedeutung für die Architektur (arc42, Abschnitt 6): der wichti
 
 Quelle: [`laufzeit-folgen-check.puml`](../diagramme/architektur/laufzeit-folgen-check.puml)
 
-**Ablauf im Beispiel der Persona.** Niklas ist für Programmierung 2 angemeldet, die Abmeldefrist läuft noch. Die Übersicht zeigt unter „Jetzt wichtig“ einen Hinweis, weil `hasSpecialRuleImpact` für die Abmeldung eine kritische Folge findet: Ohne Programmierung 2 fehlt die Bachelorvorprüfung, das Unternehmensinformatikprojekt setzt sie voraus (StuPO § 56 Abs. 2) und läuft nur im Sommer. Der Folgen-Check zeigt drei Optionen; bei der Abmeldung verschiebt sich das Projekt von SS 2028 auf SS 2029, der Status wird „Kritisch“. Nach der simulierten Abmeldung zeigt die Übersicht diesen Zustand, bis Niklas „Rückgängig“ wählt.
+**Ablauf im Beispiel der Persona.** Niklas ist für Programmierung 2 angemeldet, die Abmeldefrist läuft noch. Die Übersicht zeigt unter „Jetzt wichtig“ einen Hinweis, weil `hasSpecialRuleImpact` für die Abmeldung eine kritische Folge findet: Ohne Programmierung 2 fehlt die Bachelorvorprüfung, das Unternehmensinformatikprojekt setzt sie voraus (StuPO § 56 Abs. 2) und läuft nur im Sommer. Der Folgen-Check zeigt drei Optionen; bei der Abmeldung verschiebt sich das Projekt von SS 2027 auf SS 2028, der Status wird „Kritisch“. Nach der simulierten Abmeldung zeigt die Übersicht diesen Zustand, bis Niklas „Rückgängig“ wählt.
 
 **Bemerkenswert an diesem Ablauf**
 
