@@ -133,7 +133,7 @@ test("the policy stops injected scripts, code from text and foreign requests", a
     // Asks for the reason: without a policy the request could still fail, e.g. for CORS.
     const foreign = new Promise<string>((resolve) => {
       document.addEventListener("securitypolicyviolation", (event) => {
-        if (event.blockedURI.startsWith("https://example.org"))
+        if (event.blockedURI === "https://example.org/")
           resolve(event.violatedDirective);
       });
       setTimeout(() => resolve("not blocked by the policy"), 2000);

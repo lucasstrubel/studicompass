@@ -277,6 +277,8 @@ Normale Tests prüfen, ob etwas funktioniert. Ob etwas **nicht** möglich ist, p
 
 Die Gegenprobe ersetzt hier den Mutationstest, der nur `src/domain` abdeckt. Sie hat sich gelohnt: Der Test „Anfrage an einen fremden Server“ blieb zuerst auch ohne Policy grün, weil die Anfrage dann an der Herkunftsregel des Browsers (CORS) scheiterte. Er prüft seitdem den Grund, nicht nur den Fehlschlag.
 
+Auch der erste Lauf von CodeQL fand etwas, und zwar in diesem Test: Er verglich die blockierte Adresse mit `startsWith("https://example.org")`, was auch `https://example.org.angreifer.example` erfüllt. Im Test war das harmlos, in einer Prüfung von Adressen wäre es eine Lücke. Der Test vergleicht seitdem die ganze Adresse.
+
 ---
 
 ## 6 Werkzeuge
