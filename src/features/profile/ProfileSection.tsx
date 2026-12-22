@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ResourceBoundary } from "@/components/common/ResourceBoundary";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { selectProfileName } from "@/store/selectors";
 import { ProfileFields } from "./ProfileFields";
 import {

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 import { LATENCY_MS } from "@/config/demo";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { OfficesPage } from "./OfficesPage";
 
 afterEach(() => vi.useRealTimers());

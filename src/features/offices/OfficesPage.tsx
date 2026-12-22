@@ -5,7 +5,7 @@ import { CitationList } from "@/components/common/CitationList";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ResourceBoundary } from "@/components/common/ResourceBoundary";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 /** S10: responsibilities, contacts and matching catalog questions from the connected services. */
 export function OfficesPage() {

@@ -15,7 +15,7 @@ import {
   selectOverviewDeadline,
   selectRulesById,
 } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { cn } from "@/lib/utils";
 import { CHANNELS } from "@/domain/channels";
 

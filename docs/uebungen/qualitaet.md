@@ -49,7 +49,7 @@ StudiCompass hat mehrere Funktionen, die Eingaben prüfen. Bearbeitet sind vier,
 
 ### 1.3 `compareDecision`: Folgen einer Entscheidung
 
-**Spezifikation.** Für eine im aktuellen Semester angemeldete Prüfung liefert die Funktion die Folgen der Optionen „bestehen“, „nicht bestehen“ und „abmelden“. Abmelden ist nur eine Option, wenn eine Abmeldefrist besteht; Wiederholungen werden von Amts wegen angemeldet und haben keine (DR-15, StuPO § 14 Abs. 1 und 3). Höchstens drei Versuche (DR-8, § 14 Abs. 2 und 6).
+**Spezifikation.** Für eine im aktuellen Semester angemeldete Prüfung liefert die Funktion die Folgen der Optionen „bestehen“, „nicht bestehen“ und „abmelden“. Abmelden ist nur eine Option, solange die Abmeldefrist läuft (seit dem 22.12.2026; vorher genügte, dass es eine gab); Wiederholungen werden von Amts wegen angemeldet und haben keine (DR-15, StuPO § 14 Abs. 1 und 3). Höchstens drei Versuche (DR-8, § 14 Abs. 2 und 6).
 
 **Eingabe.** Studienstand `state` und Prüfungs-ID `examId`. Geprüft werden Eigenschaften der Prüfung, die `examId` bezeichnet.
 

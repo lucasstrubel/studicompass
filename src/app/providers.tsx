@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { LazyMotion, MotionConfig } from "motion/react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 
 const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((module) => module.default);

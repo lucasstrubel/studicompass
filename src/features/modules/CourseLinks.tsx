@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import type { CourseLink } from "@/domain/types";
 import { parseWebUrl } from "@/lib/url";
 import { LINK_LABEL_MAX_LENGTH } from "@/store/validation";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 const FIELD =
   "h-9 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-body placeholder:text-muted-foreground aria-invalid:border-status-critical";

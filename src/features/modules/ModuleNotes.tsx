@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { NOTE_MAX_LENGTH } from "@/store/validation";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 /** Own notes per module (P5-12, US-23): stored only in this browser, cleared by "Demo zurücksetzen". */
 export function ModuleNotes({ moduleId }: { moduleId: string }) {

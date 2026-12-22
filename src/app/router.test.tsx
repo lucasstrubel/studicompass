@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/router";
 import { NAV_ITEMS, SETTINGS_ITEM } from "@/components/layout/navigation";

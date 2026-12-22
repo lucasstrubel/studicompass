@@ -4,7 +4,7 @@ import { AppProviders } from "@/app/providers";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 import { LATENCY_MS } from "@/config/demo";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { DeadlinesPage } from "./DeadlinesPage";
 
 afterEach(() => vi.useRealTimers());

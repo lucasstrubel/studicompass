@@ -1,7 +1,7 @@
 import { CHANNEL_LABELS } from "./labels";
 import { ResourceBoundary } from "./ResourceBoundary";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { formatShortDateTime } from "@/lib/format";
 import { CHANNELS } from "@/domain/channels";
 

@@ -1,6 +1,6 @@
 import { Navigate } from "react-router";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 /** Only the overview initiates onboarding; all other deep links remain usable. */
 export function OverviewEntry() {

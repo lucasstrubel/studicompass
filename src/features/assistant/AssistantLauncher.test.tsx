@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/router";
 import { LATENCY_MS } from "@/config/demo";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { preloadAssistantChat } from "./assistant-chat-module";
 
 beforeEach(async () => {

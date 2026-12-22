@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEMO_NOW } from "@/config/demo";
 import { academicFixture } from "@/test/academic-fixture";
 import { compareDecision, hasSpecialRuleImpact } from "./decision";
 import type { AcademicState, ExamRecord } from "./types";
@@ -29,7 +30,7 @@ const failedBwl2 = (attempt: number): ExamRecord => ({
 
 describe("compareDecision: valid classes", () => {
   it("g1: a first attempt with a running withdrawal deadline offers three options", () => {
-    const outcomes = compareDecision(academicFixture(), "e-pr2-ws26");
+    const outcomes = compareDecision(academicFixture(), "e-pr2-ws26", DEMO_NOW);
     expect(outcomes.map((outcome) => outcome.option)).toEqual([
       "attendPass",
       "attendFail",
@@ -43,7 +44,11 @@ describe("compareDecision: valid classes", () => {
   });
 
   it("g2: a retake without deadline (DR-15) offers no withdrawal; failing uses the second attempt as info", () => {
-    const outcomes = compareDecision(academicFixture(), "e-bwl2-ws26");
+    const outcomes = compareDecision(
+      academicFixture(),
+      "e-bwl2-ws26",
+      DEMO_NOW,
+    );
     expect(outcomes.map((outcome) => outcome.option)).toEqual([
       "attendPass",
       "attendFail",
@@ -58,7 +63,7 @@ describe("compareDecision: valid classes", () => {
 
   it("g3 (boundary): two attempts used → the third is the last; failing it is critical and offers no further attempt", () => {
     const state = withExams(academicFixture(), failedBwl2(2));
-    const fail = compareDecision(state, "e-bwl2-ws26").find(
+    const fail = compareDecision(state, "e-bwl2-ws26", DEMO_NOW).find(
       (outcome) => outcome.option === "attendFail",
     );
     expect(fail?.attemptsUsed).toBe(3);
@@ -85,7 +90,7 @@ describe("compareDecision: attempts and next attempt per option (DR-4, DR-5, DR-
 
   it("passing uses the attempt and ends the module: no next attempt (DR-8)", () => {
     const pass = outcome(
-      compareDecision(academicFixture(), "e-pr2-ws26"),
+      compareDecision(academicFixture(), "e-pr2-ws26", DEMO_NOW),
       "attendPass",
     );
     expect(pass.attemptsUsed).toBe(1);
@@ -94,7 +99,7 @@ describe("compareDecision: attempts and next attempt per option (DR-4, DR-5, DR-
 
   it("failing counts the attempt and says how many of three are used (DR-8)", () => {
     const fail = outcome(
-      compareDecision(academicFixture(), "e-pr2-ws26"),
+      compareDecision(academicFixture(), "e-pr2-ws26", DEMO_NOW),
       "attendFail",
     );
     expect(fail.consequences).toContainEqual({
@@ -108,7 +113,7 @@ describe("compareDecision: attempts and next attempt per option (DR-4, DR-5, DR-
 
   it("withdrawing uses no attempt and says so (DR-5)", () => {
     const withdraw = outcome(
-      compareDecision(academicFixture(), "e-pr2-ws26"),
+      compareDecision(academicFixture(), "e-pr2-ws26", DEMO_NOW),
       "withdraw",
     );
     expect(withdraw.consequences).toContainEqual({
@@ -127,7 +132,7 @@ describe("compareDecision: attempts and next attempt per option (DR-4, DR-5, DR-
     const module = state.modules.find((entry) => entry.id === "m-wi3");
     if (!module) throw new Error("Fixture module missing");
     module.offering = "WS";
-    const outcomes = compareDecision(state, "e-wi3-ws26");
+    const outcomes = compareDecision(state, "e-wi3-ws26", DEMO_NOW);
 
     const fail = outcome(outcomes, "attendFail");
     expect(fail.nextAttemptTerm).toEqual({ season: "SS", year: 2027 });
@@ -146,7 +151,7 @@ describe("compareDecision: attempts and next attempt per option (DR-4, DR-5, DR-
 
 describe("hasSpecialRuleImpact: when the overview raises a decision", () => {
   const withdrawOf = (examId: string) => {
-    const found = compareDecision(academicFixture(), examId).find(
+    const found = compareDecision(academicFixture(), examId, DEMO_NOW).find(
       (entry) => entry.option === "withdraw",
     );
     if (!found) throw new Error("Withdraw option missing");
@@ -171,9 +176,11 @@ describe("hasSpecialRuleImpact: when the overview raises a decision", () => {
   });
 
   it("ignores the other options and an empty list", () => {
-    const outcomes = compareDecision(academicFixture(), "e-pr2-ws26").filter(
-      (entry) => entry.option !== "withdraw",
-    );
+    const outcomes = compareDecision(
+      academicFixture(),
+      "e-pr2-ws26",
+      DEMO_NOW,
+    ).filter((entry) => entry.option !== "withdraw");
     expect(hasSpecialRuleImpact(outcomes)).toBe(false);
     expect(hasSpecialRuleImpact([])).toBe(false);
   });
@@ -181,9 +188,9 @@ describe("hasSpecialRuleImpact: when the overview raises a decision", () => {
 
 describe("compareDecision: invalid classes are rejected with a German message (ADR 0008)", () => {
   it("u1: unknown exam", () => {
-    expect(() => compareDecision(academicFixture(), "e-unknown")).toThrow(
-      "Die Prüfung ist in diesem Semester nicht angemeldet.",
-    );
+    expect(() =>
+      compareDecision(academicFixture(), "e-unknown", DEMO_NOW),
+    ).toThrow("Die Prüfung ist in diesem Semester nicht angemeldet.");
   });
 
   it.each([
@@ -191,7 +198,7 @@ describe("compareDecision: invalid classes are rejected with a German message (A
     ["withdrawn", "e-pr2-ss26"],
     ["failed", "e-bwl2-ss26"],
   ])("u2: exam with status %s", (_status, examId) => {
-    expect(() => compareDecision(academicFixture(), examId)).toThrow(
+    expect(() => compareDecision(academicFixture(), examId, DEMO_NOW)).toThrow(
       RangeError,
     );
   });
@@ -201,7 +208,7 @@ describe("compareDecision: invalid classes are rejected with a German message (A
     const exam = state.exams.find((entry) => entry.id === "e-pr2-ws26");
     if (!exam) throw new Error("Fixture exam missing");
     exam.status = "withdrawn";
-    expect(() => compareDecision(state, "e-pr2-ws26")).toThrow(
+    expect(() => compareDecision(state, "e-pr2-ws26", DEMO_NOW)).toThrow(
       "Die Prüfung ist in diesem Semester nicht angemeldet.",
     );
   });
@@ -211,12 +218,14 @@ describe("compareDecision: invalid classes are rejected with a German message (A
     const exam = state.exams.find((entry) => entry.id === "e-dm-ws26");
     if (!exam) throw new Error("Fixture exam missing");
     exam.term = { season: "SS", year: 2027 };
-    expect(() => compareDecision(state, "e-dm-ws26")).toThrow(RangeError);
+    expect(() => compareDecision(state, "e-dm-ws26", DEMO_NOW)).toThrow(
+      RangeError,
+    );
   });
 
   it("u4 (boundary): three attempts used", () => {
     const state = withExams(academicFixture(), failedBwl2(3));
-    expect(() => compareDecision(state, "e-bwl2-ws26")).toThrow(
+    expect(() => compareDecision(state, "e-bwl2-ws26", DEMO_NOW)).toThrow(
       "Es sind bereits drei Prüfungsversuche genutzt.",
     );
   });
@@ -224,7 +233,7 @@ describe("compareDecision: invalid classes are rejected with a German message (A
   it("u5: the exam's module is missing from the state (own message, finding T-5)", () => {
     const state = academicFixture();
     state.modules = state.modules.filter((module) => module.id !== "m-pr2");
-    expect(() => compareDecision(state, "e-pr2-ws26")).toThrow(
+    expect(() => compareDecision(state, "e-pr2-ws26", DEMO_NOW)).toThrow(
       new RangeError("Zu dieser Prüfung fehlt das Modul im Studienstand."),
     );
   });

@@ -7,11 +7,12 @@ import { Countdown } from "@/components/common/Countdown";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ResourceBoundary } from "@/components/common/ResourceBoundary";
 import { DEMO_CURRENT_TERM, DEMO_NOW } from "@/config/demo";
+import { canWithdraw } from "@/domain/withdrawal";
 import { formatDateTime, formatGrade } from "@/lib/format";
 import { offeringRule } from "@/lib/offering-rule";
 import { selectModuleRecord } from "@/store/module-selectors";
 import { selectRulesById } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { CourseLinks } from "./CourseLinks";
 import { CourseworkCard } from "./CourseworkCard";
 import { ExamStatusLabel } from "./ExamStatusLabel";
@@ -51,11 +52,10 @@ export function ModuleDetail({ id }: { id: string }) {
     exam.term.year === DEMO_CURRENT_TERM.year &&
     exam.term.season === DEMO_CURRENT_TERM.season;
   const canDecide =
-    exam?.status === "registered" &&
+    exam !== null &&
+    canWithdraw(exam, DEMO_NOW) &&
     exam.term.year === DEMO_CURRENT_TERM.year &&
-    exam.term.season === DEMO_CURRENT_TERM.season &&
-    exam.withdrawalDeadline &&
-    Date.parse(exam.withdrawalDeadline) > DEMO_NOW.getTime();
+    exam.term.season === DEMO_CURRENT_TERM.season;
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">

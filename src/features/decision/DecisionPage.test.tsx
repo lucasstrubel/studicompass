@@ -4,8 +4,8 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/router";
-import { FLAGS, LATENCY_MS } from "@/config/demo";
-import { demoStore } from "@/store/demo-store";
+import { DEMO_NOW, FLAGS, LATENCY_MS } from "@/config/demo";
+import { demoStore } from "@/composition";
 
 beforeEach(async () => {
   vi.useFakeTimers();
@@ -340,6 +340,26 @@ describe("Folgen-Check (P3-03 review)", () => {
     expect(independent).toHaveTextContent("Hohe Belastung im WS 2027/28");
     expect(independent).not.toHaveTextContent("Hohe Belastung im SS 2027");
     expect(screen.queryByText(/42 ECTS geplant/)).not.toBeInTheDocument();
+  });
+
+  it("offers no withdrawal once the deadline has passed, in comparison and action alike", () => {
+    const { pos } = demoStore.getState().resources;
+    const data = structuredClone(pos.data!);
+    data.exams.find((exam) => exam.id === "e-pr2-ws26")!.withdrawalDeadline =
+      new Date(DEMO_NOW.getTime() - 60_000).toISOString();
+    demoStore.setState((state) => ({
+      resources: { ...state.resources, pos: { ...pos, data } },
+    }));
+    renderCheck("e-pr2-ws26");
+    expect(
+      screen.queryByRole("button", { name: "Abmeldung vornehmen" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Die Abmeldefrist ist abgelaufen."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("columnheader", { name: /abmelde/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("shows channel errors with retry next to the help offers", async () => {

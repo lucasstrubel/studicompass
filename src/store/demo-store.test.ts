@@ -6,7 +6,9 @@ import {
   FLAGS,
   LATENCY_MS,
 } from "@/config/demo";
+import { CHANNELS } from "@/domain/channels";
 import { createMockServices } from "@/services/mock";
+import { SERVICE_KEYS } from "@/services/types";
 import { createDemoStore } from "./demo-store";
 import { ASSISTANT_DELAY_MS } from "./slices/assistant";
 import {
@@ -24,7 +26,7 @@ afterEach(() => {
 describe("P2-05: channel loading and recovery", () => {
   it("exposes loading for the configured latency and then independent channel data", async () => {
     vi.useFakeTimers();
-    const store = createDemoStore();
+    const store = createDemoStore(createMockServices());
     expect(store.getState().resources.pos.status).toBe("idle");
     const ready = store.getState().hydrate();
     expect(store.getState().resources.pos.status).toBe("loading");
@@ -45,29 +47,34 @@ describe("P2-05: channel loading and recovery", () => {
     expect(store.getState().resources.moodle.data?.progress).toHaveLength(5);
   });
 
-  it("isolates a channel failure and supports a successful retry", async () => {
-    let failed = true;
-    const store = createDemoStore(
-      createMockServices({
-        latencyMs: 0,
-        shouldFail: (key) => failed && key === "moodle",
-      }),
-    );
-    await store.getState().hydrate();
-    expect(store.getState().resources.moodle).toMatchObject({
-      status: "error",
-      data: null,
-      updatedAt: null,
-    });
-    expect(store.getState().resources.moodle.error).toBeTruthy();
-    expect(store.getState().resources.pos.status).toBe("ready");
-    failed = false;
-    await store.getState().retry("moodle");
-    expect(store.getState().resources.moodle).toMatchObject({
-      status: "ready",
-      error: null,
-    });
-  });
+  it.each(CHANNELS)(
+    "isolates a failure of %s and supports a successful retry",
+    async (channel) => {
+      let failed = true;
+      const store = createDemoStore(
+        createMockServices({
+          latencyMs: 0,
+          shouldFail: (key) => failed && key === channel,
+        }),
+      );
+      await store.getState().hydrate();
+      expect(store.getState().resources[channel]).toMatchObject({
+        status: "error",
+        data: null,
+        updatedAt: null,
+      });
+      expect(store.getState().resources[channel].error).toBeTruthy();
+      // Every other service stays usable.
+      for (const other of SERVICE_KEYS.filter((key) => key !== channel))
+        expect(store.getState().resources[other].status).toBe("ready");
+      failed = false;
+      await store.getState().retry(channel);
+      expect(store.getState().resources[channel]).toMatchObject({
+        status: "ready",
+        error: null,
+      });
+    },
+  );
 
   it("FLAGS.simulateErrors causes a visible service error and retains stale data on retry", async () => {
     const store = createDemoStore(createMockServices({ latencyMs: 0 }));

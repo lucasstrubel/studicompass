@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEMO_NOW } from "@/config/demo";
 import { academicFixture } from "@/test/academic-fixture";
 import { compareDecision } from "./decision";
 import { projectPlan } from "./projection";
@@ -60,9 +61,11 @@ describe("demo scenarios", () => {
       graduationSeason,
       graduationYear,
     ) => {
-      const outcome = compareDecision(academicFixture(), "e-pr2-ws26").find(
-        (item) => item.option === option,
-      );
+      const outcome = compareDecision(
+        academicFixture(),
+        "e-pr2-ws26",
+        DEMO_NOW,
+      ).find((item) => item.option === option);
       expect(outcome).toMatchObject({
         ectsEndOfTerm: ects,
         targetEndOfTerm: 90,
@@ -87,9 +90,11 @@ describe("demo scenarios", () => {
   );
 
   it("Szenario D: Wirtschaftsinformatik 3 withdrawal loses 5 ECTS but does not shift milestones; SS 2027 load 45", () => {
-    const outcome = compareDecision(academicFixture(), "e-wi3-ws26").find(
-      (item) => item.option === "withdraw",
-    );
+    const outcome = compareDecision(
+      academicFixture(),
+      "e-wi3-ws26",
+      DEMO_NOW,
+    ).find((item) => item.option === "withdraw");
     expect(outcome).toMatchObject({
       ectsEndOfTerm: 70,
       targetEndOfTerm: 90,
@@ -119,7 +124,11 @@ describe("demo scenarios", () => {
   });
 
   it("DR-15: a retake has no withdrawal option, failing it moves the project as well", () => {
-    const outcomes = compareDecision(academicFixture(), "e-bwl2-ws26");
+    const outcomes = compareDecision(
+      academicFixture(),
+      "e-bwl2-ws26",
+      DEMO_NOW,
+    );
     expect(outcomes.map((item) => item.option)).toEqual([
       "attendPass",
       "attendFail",

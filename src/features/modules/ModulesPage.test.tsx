@@ -8,7 +8,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { DEMO_STORAGE_KEY, LATENCY_MS } from "@/config/demo";
 import { ModulesPage } from "./ModulesPage";
 

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { LATENCY_MS } from "@/config/demo";
 import { InboxPage } from "./InboxPage";
 

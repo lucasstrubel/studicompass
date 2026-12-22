@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/router";
 import { FLAGS, LATENCY_MS } from "@/config/demo";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 
 beforeEach(async () => {
   vi.useFakeTimers();

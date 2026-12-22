@@ -2,6 +2,7 @@ import { matchAssistant } from "@/domain/assistant-matching";
 import { passedModuleRecords } from "@/domain/progress";
 import { ATTEMPT_RULE } from "@/domain/rules";
 import { compare, format, next, semesterNumber } from "@/domain/terms";
+import { canWithdraw } from "@/domain/withdrawal";
 import { DEMO_NOW } from "@/config/demo";
 import { formatGrade, formatShortDateTime } from "@/lib/format";
 import type { AssistantEntry } from "@/domain/types";
@@ -34,12 +35,7 @@ export function selectAssistantPersonal(
   switch (entry.resolver) {
     case "nextWithdrawalDeadline": {
       const exam = academic.exams
-        .filter(
-          (exam) =>
-            exam.status === "registered" &&
-            exam.withdrawalDeadline &&
-            new Date(exam.withdrawalDeadline) > DEMO_NOW,
-        )
+        .filter((exam) => canWithdraw(exam, DEMO_NOW))
         .sort((a, b) =>
           (a.withdrawalDeadline ?? "").localeCompare(
             b.withdrawalDeadline ?? "",

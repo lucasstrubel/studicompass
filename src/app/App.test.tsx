@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { App } from "@/app/App";
 import { APP_NAME } from "@/config/demo";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 
 describe("App", () => {
   it("opens on the Übersicht inside the app shell", () => {

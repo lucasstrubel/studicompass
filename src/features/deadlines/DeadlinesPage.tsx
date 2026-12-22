@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SegmentedButton, SegmentedGroup } from "@/components/common/Segmented";
 import { ChannelStatus } from "@/components/common/ChannelStatus";
 import { EmptyState } from "@/components/common/EmptyState";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { selectAcademicState, selectAgenda } from "@/store/selectors";
 import { DEMO_NOW } from "@/config/demo";
 import type { PersonalDeadline } from "@/domain/types";

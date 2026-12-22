@@ -13,7 +13,9 @@ component "store\nZustand-Store, Selektoren,\nSimulation mit Snapshot" as store
 component "domain\nreine Fachlogik:\nStudienstand, Regeln,\nProjektion, Folgen-Check,\nAssistent-Abgleich" as domain #FDEBD8
 component "services\nSchnittstelle je Kanal\nund Regelwerk" as services
 component "services/mock\nMocks mit Latenz\nund optionalem Fehler" as mock #EEF1F5
-component "data\nBeispieldaten:\nModule, Prüfungen, Regeln,\nPostfach, Fristen, Katalog" as data #EEF1F5
+component "data: Beispieldaten\nPrüfungen, Postfach,\nFristen, Fortschritt" as data #EEF1F5
+component "data: Regelwerk und Inhalte\nStuPO, Module,\nAnlaufstellen, Katalog" as rules
+component "composition\nsetzt Store und\nServices zusammen" as comp
 component "config\nDEMO_NOW, LATENCY_MS,\nFLAGS, DATA_VERSION" as config
 component "lib\nFormatierung, ICS,\nZeitzone, URL" as lib
 
@@ -24,8 +26,11 @@ components --> store : ResourceBoundary\nliest Ladezustand
 store --> domain : berechnet mit
 store --> services : lädt über Schnittstelle
 mock ..|> services : implementiert
-store ..> mock : Standard-Implementierung\n(createDemoStore)
+features --> comp : demoStore,\nuseDemoStore
+comp --> store : createDemoStore
+comp --> mock : wählt die\nImplementierung
 mock --> data : kopiert
+mock --> rules : kopiert
 features --> domain : Typen, Formatierung\nvon Semestern
 features --> lib
 store --> config

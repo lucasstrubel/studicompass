@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { DEMO_NOW } from "@/config/demo";
 import { formatRelativeDay, formatTime } from "@/lib/format";
 import { selectImportantDecisions, selectRulesById } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 /**
  * "Jetzt wichtig" (US-07): at most two decisions where a special rule applies, text in the chosen hint tone.

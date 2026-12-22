@@ -197,6 +197,18 @@ describe("architecture rules", () => {
     ).toEqual([]);
   });
 
+  it("lets only the composition root choose the mock implementations (ADR 0001)", () => {
+    const production = Object.entries(sources).filter(
+      ([path]) => !isTest(path) && !path.startsWith("./services/mock/"),
+    );
+    const users = production
+      .filter(([, source]) =>
+        importsOf(source).some((s) => s.startsWith("@/services/mock")),
+      )
+      .map(([path]) => path);
+    expect(users).toEqual(["./composition.ts"]);
+  });
+
   it("lets data reach the store only through services", () => {
     expect(violations(filesIn("store"), (s) => s.startsWith("@/data"))).toEqual(
       [],

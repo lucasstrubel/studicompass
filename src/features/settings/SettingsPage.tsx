@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { CHANNEL_LABELS } from "@/components/common/labels";
 import { ChannelStatus } from "@/components/common/ChannelStatus";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { APP_NAME } from "@/config/demo";
 import { CitationList } from "@/components/common/CitationList";
 import type { Notification } from "@/domain/types";

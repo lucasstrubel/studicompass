@@ -26,7 +26,7 @@ import {
   selectProgress,
   selectRulesById,
 } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { ExamStatusLabel } from "./ExamStatusLabel";
 import { OFFERING } from "./module-labels";
 

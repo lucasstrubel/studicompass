@@ -22,7 +22,7 @@ import { milestoneModules, type MilestoneKind } from "@/domain/milestones";
 import { compare, format, next } from "@/domain/terms";
 import { consequenceCitations, generalOfferingRule } from "@/lib/offering-rule";
 import type { Citation, PlanOverride, Term } from "@/domain/types";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import {
   selectAcademicState,
   selectCanMove,
@@ -31,7 +31,7 @@ import {
   selectRulesById,
   selectTimeline,
 } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import {
   SimulationResultDialog,
   type LastMove,

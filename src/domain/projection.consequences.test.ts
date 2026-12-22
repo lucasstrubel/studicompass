@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEMO_NOW } from "@/config/demo";
 import { academicFixture } from "@/test/academic-fixture";
 import { compareDecision } from "./decision";
 import { projectPlan } from "./projection";
@@ -18,7 +19,7 @@ import type {
  */
 
 const consequencesOf = (examId: string, option: DecisionOption) => {
-  const outcome = compareDecision(academicFixture(), examId).find(
+  const outcome = compareDecision(academicFixture(), examId, DEMO_NOW).find(
     (entry) => entry.option === option,
   );
   if (!outcome) throw new Error(`Option ${option} missing for ${examId}`);

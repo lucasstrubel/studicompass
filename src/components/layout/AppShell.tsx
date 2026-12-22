@@ -4,7 +4,7 @@ import { RightRail } from "@/components/layout/RightRail";
 import { useRouteHandle } from "@/components/layout/route-handle";
 import { Topbar } from "@/components/layout/Topbar";
 import { APP_NAME } from "@/config/demo";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { CHANNEL_LABELS } from "@/components/common/labels";
 import { AssistantLauncher } from "@/features/assistant/AssistantLauncher";
 import { ProductTour } from "@/features/onboarding/ProductTour";

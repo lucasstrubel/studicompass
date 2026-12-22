@@ -1,5 +1,6 @@
 import { DEMO_NOW } from "@/config/demo";
 import { projectPlan } from "@/domain/projection";
+import { canWithdraw } from "@/domain/withdrawal";
 import { selectAcademicState } from "../selectors";
 import type { DemoState, SimulationSnapshot, SliceApi } from "../state";
 
@@ -27,15 +28,10 @@ export function createSimulationSlice({ set, get }: SliceApi): SimulationSlice {
       const exam = get().resources.pos.data?.exams.find(
         (item) => item.id === id,
       );
-      const deadline = exam?.withdrawalDeadline
-        ? Date.parse(exam.withdrawalDeadline)
-        : NaN;
       if (
         !exam ||
-        exam.status !== "registered" ||
-        get().withdrawnExamIds.includes(id) ||
-        !Number.isFinite(deadline) ||
-        deadline < DEMO_NOW.getTime()
+        !canWithdraw(exam, DEMO_NOW) ||
+        get().withdrawnExamIds.includes(id)
       )
         return false;
       set({

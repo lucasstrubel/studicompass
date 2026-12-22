@@ -14,6 +14,20 @@ Bearbeitung: Einzelarbeit. Die verbindliche Aufgabenstellung steht in Moodle; di
 
 Grundlage für Teil 4 (Bedrohungsanalyse eines Ausschnitts, Security I) ist die [Bedrohungsanalyse der Moodle-Anbindung](../sicherheit/bedrohungsanalyse.md); das [Sicherheitskonzept](../sicherheit/sicherheitskonzept.md) ordnet sie in das ganze Projekt ein.
 
+## Zuordnung: abgegebenes PDF und ausführliche Fassung
+
+Das abgegebene PDF verdichtet die Dokumente dieses Verzeichnisses und nummeriert neu. Es gehört zusammen:
+
+| Teil | Im PDF                                           | Hier                                                                                                                                                                                                                                                                                   |
+| ---- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | sieben Bausteine                                 | [arc42, 5.1](../architektur/arc42.md#51-ebene-1-whitebox-studicompass): Oberfläche = app, features, components; Zustand = store; Fachlogik = domain; Service-Schnittstellen = services; Simulierte Kanäle = services/mock und Beispieldaten; Regelwerk und Inhalte = Regelwerk in data |
+| 2    | ADR 1                                            | [ADR 0001](../adr/0001-service-interface-je-kanal.md), Folge-ADR: [ADR 0011](../adr/0011-verbindungsaufbau-je-kanal.md)                                                                                                                                                                |
+| 3    | Klassen g1, g2, g3 (Rückstand)                   | [`rules.boundaries.test.ts`](../../src/domain/rules.boundaries.test.ts): g1 und g2, g3, g4                                                                                                                                                                                             |
+| 3    | g4, g5 (Verschiebung); g6, g7 (offene Prüfungen) | g5; g6                                                                                                                                                                                                                                                                                 |
+| 3    | u1, u2, u3; u4 und u5                            | u1, u2, u3; u4                                                                                                                                                                                                                                                                         |
+| 4    | B1, B2, B3, B4, B5                               | [B-01; B-04 und B-11; B-06; B-07 und B-16; B-03 und B-10](../sicherheit/bedrohungsanalyse.md#22-bedrohungen)                                                                                                                                                                           |
+| 4    | B6, B7, B8, B9, B10                              | B-14; B-15; B-09 und B-11; B-05; B-02                                                                                                                                                                                                                                                  |
+
 ## Übungen „Und dann Ihr eigenes Projekt“
 
 Jede Vorlesung endet mit einer Übung zu Karteo und einem Auftrag für das eigene Projekt. Die Antworten für StudiCompass:

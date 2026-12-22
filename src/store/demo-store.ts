@@ -5,7 +5,6 @@ import {
   type StateStorage,
 } from "zustand/middleware";
 import { DATA_VERSION, DEMO_STORAGE_KEY } from "@/config/demo";
-import { createMockServices } from "@/services/mock";
 import type { Services } from "@/services/types";
 import {
   defaultPreferences,
@@ -22,10 +21,10 @@ import type { DemoState } from "./state";
 
 /**
  * Composes the demo store from one slice per responsibility (Architektur II, finding A-2). Services and storage
- * are passed in (ADR 0001); "now" stays DEMO_NOW for store and selectors alike (ADR 0003).
+ * are passed in by src/composition.ts or a test (ADR 0001); "now" stays DEMO_NOW for store and selectors alike (ADR 0003).
  */
 export function createDemoStore(
-  services: Services = createMockServices(),
+  services: Services,
   storage: StateStorage = safeStorage,
 ) {
   return createStore<DemoState>()(
@@ -73,5 +72,3 @@ export function createDemoStore(
     ),
   );
 }
-
-export const demoStore = createDemoStore();
