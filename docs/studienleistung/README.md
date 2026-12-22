@@ -2,7 +2,7 @@
 
 Einstieg in die Abgaben zur zweiten Hälfte der Vorlesung Software Engineering 2 (Prof. Dr. Kai Eckert, TH Mannheim, Wintersemester 2026/27). Teil 1 der Vorlesung („Das richtige System entwickeln“) endete mit der Präsentation von StudiCompass am 13.11.2026. Teil 2 („Das System richtig entwickeln“) behandelt Prozesse, Architektur, Qualitätssicherung, Security und Ethik und wendet sie auf dasselbe Projekt an, ausgehend vom Stand der Präsentation ([`v1.0.0`](https://github.com/lucasstrubel/studicompass/tree/v1.0.0)).
 
-Bearbeitung: Einzelarbeit. Die verbindliche Aufgabenstellung steht in Moodle; die Zuordnung unten folgt den Ankündigungen auf den Folien.
+Bearbeitung: Die Übungen und die ausführlichen Dokumente in diesem Repository sind in Einzelarbeit entstanden. Das abgegebene PDF hat die Gruppe A gemeinsam gestaltet; dafür hat sie diese Unterlagen besprochen und als Grundlage genutzt. Die verbindliche Aufgabenstellung ist ein eigenes Dokument und steht nicht auf den Folien; die Tabelle „Abgaben“ folgt den Ankündigungen in der Vorlesung.
 
 ## Abgaben
 
