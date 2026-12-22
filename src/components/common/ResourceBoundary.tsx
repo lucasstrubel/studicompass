@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import type { ServiceKey } from "@/services/types";
 import { ErrorState } from "./ErrorState";
 import { SERVICE_LABELS } from "./labels";

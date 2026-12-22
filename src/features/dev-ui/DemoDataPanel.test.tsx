@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FLAGS, LATENCY_MS } from "@/config/demo";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { DemoDataPanel } from "./DemoDataPanel";
 
 beforeEach(async () => {

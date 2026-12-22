@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/chart";
 import { compare, format, semesterNumber } from "@/domain/terms";
 import { selectAcademicState, selectBasePlan } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { cn } from "@/lib/utils";
 
 // The course line, the signature of the app: solid with a soft area = earned, dotted = forecast, dashed = target.

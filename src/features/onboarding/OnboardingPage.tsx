@@ -9,7 +9,7 @@ import { CHANNEL_LABELS } from "@/components/common/labels";
 import { CitationList } from "@/components/common/CitationList";
 import { APP_NAME, DEMO_CURRENT_TERM } from "@/config/demo";
 import { semesterNumber } from "@/domain/terms";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { CHANNELS } from "@/domain/channels";
 import type { ProfileName } from "@/domain/types";
 import { selectProfileName } from "@/store/selectors";

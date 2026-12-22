@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { CitationList } from "@/components/common/CitationList";
 import { DEMO_NOW } from "@/config/demo";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { selectAssistantPersonal } from "@/store/assistant-selectors";
 import type { AssistantEntry, Office } from "@/domain/types";
 import { selectAcademicState, selectProfileName } from "@/store/selectors";

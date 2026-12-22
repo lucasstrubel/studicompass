@@ -16,7 +16,7 @@ import {
   selectProgress,
   selectRulesById,
 } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 const CALCULATION_RULES = ["DR-1", "DR-2", "DR-3"];
 

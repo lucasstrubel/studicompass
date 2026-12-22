@@ -42,8 +42,7 @@ import {
   selectUndoableExamId,
   type DecisionView,
 } from "@/store/selectors";
-import { demoStore } from "@/store/demo-store";
-import { useDemoStore } from "@/store/use-demo-store";
+import { demoStore, useDemoStore } from "@/composition";
 import { ComparisonTable } from "./ComparisonTable";
 import { focusMainContent } from "@/lib/focus";
 import { rulesForModule } from "@/lib/offering-rule";
@@ -204,9 +203,12 @@ function HelpOffers({ exam, module }: { exam: ExamRecord; module: Module }) {
 function DecisionActions({
   exam,
   module,
+  withdrawable,
 }: {
   exam: ExamRecord;
   module: Module;
+  /** Withdrawing is one of the compared options, so button and comparison cannot disagree. */
+  withdrawable: boolean;
 }) {
   const navigate = useNavigate();
   const withdrawExam = useDemoStore((state) => state.withdrawExam);
@@ -236,7 +238,7 @@ function DecisionActions({
         >
           Ich trete an
         </Button>
-        {exam.withdrawalDeadline ? (
+        {withdrawable ? (
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="outline" size="lg">
@@ -272,8 +274,9 @@ function DecisionActions({
           </AlertDialog>
         ) : (
           <p className="self-center text-body text-muted-foreground">
-            Das ist eine Wiederholungsprüfung: Abmelden kannst du dich nur auf
-            Antrag bei der Fakultät.
+            {exam.withdrawalDeadline
+              ? "Die Abmeldefrist ist abgelaufen."
+              : "Das ist eine Wiederholungsprüfung: Abmelden kannst du dich nur auf Antrag bei der Fakultät."}
           </p>
         )}
       </div>
@@ -281,7 +284,7 @@ function DecisionActions({
       <p className="text-meta text-muted-foreground">
         „Ich trete an“ hält deine Entscheidung nur hier fest; an deiner
         Anmeldung ändert sich nichts.
-        {exam.withdrawalDeadline &&
+        {withdrawable &&
           " Vor der Abmeldung fragt StudiCompass noch einmal nach."}
       </p>
     </section>
@@ -410,7 +413,11 @@ function ReadyView({
       </section>
 
       <HelpOffers exam={exam} module={module} />
-      <DecisionActions exam={exam} module={module} />
+      <DecisionActions
+        exam={exam}
+        module={module}
+        withdrawable={withdraw !== undefined}
+      />
 
       <footer className="border-t pt-4 text-meta text-muted-foreground">
         Prognose auf Basis deiner Daten und der Regeln (Stand{" "}

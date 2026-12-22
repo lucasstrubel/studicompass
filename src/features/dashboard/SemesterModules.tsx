@@ -16,7 +16,7 @@ import {
   selectRulesById,
   type CurrentExam,
 } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { moduleArt, moduleToneStyle } from "./module-art";
 import { ModuleIllustration } from "./ModuleIllustration";
 

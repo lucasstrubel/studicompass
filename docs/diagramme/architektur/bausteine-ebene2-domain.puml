@@ -18,6 +18,8 @@ package "src/domain" {
   component "assistant-matching\nFrage → Katalogeintrag,\nSonderfälle, Vorschläge" as matching
 }
 
+component "withdrawal\nAbmeldung noch möglich?\n(DR-5, 15)" as withdrawal
+decision --> withdrawal
 decision --> projection
 decision --> progress
 decision --> rules

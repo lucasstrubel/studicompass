@@ -16,12 +16,15 @@ Architekturentscheidungen von StudiCompass, festgehalten nach Michael Nygard (�
 | [0008](0008-ungueltige-eingaben-in-der-fachlogik.md) | Die Fachlogik weist ungültige Eingaben mit `RangeError` ab                  | angenommen    | 12.12.2026                       | QZ-1 Richtigkeit, QZ-5 Testbarkeit    |
 | [0009](0009-sicherheits-header-und-csp.md)           | Sicherheits-Header und eine strenge Content-Security-Policy für alle Seiten | angenommen    | 18.12.2026                       | QS-5 Vertraulichkeit                  |
 | [0010](0010-moodle-schluessel.md)                    | Moodle-Schlüssel nur im Arbeitsspeicher, nur lesend, feste Adresse          | vorgeschlagen | offen                            | QS-5 Vertraulichkeit                  |
+| [0011](0011-verbindungsaufbau-je-kanal.md)           | Eigenes Interface für den Verbindungsaufbau                                 | vorgeschlagen | offen                            | QZ-4 Änderbarkeit der Kanäle          |
 
 **Nachträglich dokumentiert (0001 bis 0006).** Diese sechs Entscheidungen fielen in Teil 1 und stehen seit dem Konzeptstand (Tag [`m0`](https://github.com/lucasstrubel/studicompass/tree/m0), 25.10.2026) als Regeln in CLAUDE.md, aber ohne Begründung. Die ADRs wurden am 12.12.2026 geschrieben, um die Begründung nachzuholen. Wo sich seither etwas gezeigt hat, das für oder gegen die Entscheidung spricht, steht es unter „Erfahrungen“, getrennt vom ursprünglichen Kontext.
 
 **Zur Zeit der Entscheidung geschrieben (ab 0007).** Diese Entscheidungen fielen in Teil 2 als Antwort auf Befunde: 0007 und 0008 am 12.12.2026 (A-1 aus der [Architektur-Übung](../uebungen/architektur.md#4-befunde-und-folgen), T-3 und T-5 aus der [Qualitäts-Übung](../uebungen/qualitaet.md#3-befunde-und-folgen)), 0009 am 18.12.2026 zu Block 05 Security. Kontext und Optionen stehen so im ADR, wie sie vor der Entscheidung abgewogen wurden; Code und Tests entstanden im selben Pull Request.
 
 **Vorgeschlagen (0010).** Dieser ADR gehört zur [Bedrohungsanalyse](../sicherheit/bedrohungsanalyse.md) einer Anbindung, die es auf `main` nicht gibt. Er hält fest, unter welchen Bedingungen sie gebaut werden dürfte, und wird erst angenommen, wenn die offenen Fragen mit der Hochschule geklärt sind.
+
+**Vorgeschlagen (0011).** Folgt aus der Überprüfung von ADR 0001 nach dem Moodle-Versuch: `load()` kennt keinen Verbindungsaufbau. Zu entscheiden, bevor der erste echte Kanal angebunden wird.
 
 ## Aufbau
 

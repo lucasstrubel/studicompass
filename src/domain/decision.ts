@@ -4,9 +4,10 @@ import { next } from "./terms";
 import { ATTEMPT_RULE, nextOfferingTerm } from "./rules";
 import { projectPlan } from "./projection";
 import { usedAttempts } from "./progress";
+import { canWithdraw } from "./withdrawal";
 
 /** AttendPass / attendFail / withdraw, with DR-5/DR-8 attempts. Withdrawing is only an option where it is
- * open to the student: a retake without a deadline can only be withdrawn on application (DR-15).
+ * open to the student: until the deadline (DR-5); a retake without one only on application (DR-15).
  * Requires a registered current-term exam whose module is part of the state and whose attempts are not
  * exhausted; anything else is rejected with a RangeError and a German message, which the decision page shows
  * as the reason of a blocked decision (ADR 0008).
@@ -14,6 +15,7 @@ import { usedAttempts } from "./progress";
 export function compareDecision(
   state: AcademicState,
   examId: string,
+  now: Date,
 ): DecisionOutcome[] {
   const exam = state.exams.find((entry) => entry.id === examId);
   const module = state.modules.find((entry) => entry.id === exam?.moduleId);
@@ -31,7 +33,7 @@ export function compareDecision(
   const attemptsBefore = usedAttempts(state.exams, module.id);
   if (attemptsBefore >= maxAttempts)
     throw new RangeError("Es sind bereits drei Prüfungsversuche genutzt.");
-  const options: DecisionOption[] = exam.withdrawalDeadline
+  const options: DecisionOption[] = canWithdraw(exam, now)
     ? ["attendPass", "attendFail", "withdraw"]
     : ["attendPass", "attendFail"];
   // Every option lists only differences from the baseline, attendPass included.

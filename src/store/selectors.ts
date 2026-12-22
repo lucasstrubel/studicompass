@@ -27,6 +27,7 @@ import { gradeAverage } from "@/domain/grades";
 import { allowedMoveTerms, projectPlan } from "@/domain/projection";
 import { trafficLight } from "@/domain/rules";
 import { compare, next, semesterNumber } from "@/domain/terms";
+import { canWithdraw } from "@/domain/withdrawal";
 import { deadlineInstant } from "@/lib/zoned-time";
 import type { DemoState } from "./state";
 
@@ -278,7 +279,7 @@ export interface ImportantDecision {
 
 /**
  * "Jetzt wichtig": decision notifications whose exam is still registered, whose withdrawal
- * deadline lies after DEMO_NOW and where a special rule applies; at most two.
+ * deadline is still open and where a special rule applies; at most two.
  */
 function importantDecisions(state: DemoState): ImportantDecision[] {
   const academic = selectAcademicState(state);
@@ -291,16 +292,9 @@ function importantDecisions(state: DemoState): ImportantDecision[] {
       const module = academic.modules.find(
         (entry) => entry.id === exam?.moduleId,
       );
-      if (
-        !exam ||
-        !module ||
-        exam.status !== "registered" ||
-        !exam.withdrawalDeadline ||
-        new Date(exam.withdrawalDeadline) <= DEMO_NOW
-      )
-        return [];
+      if (!exam || !module || !canWithdraw(exam, DEMO_NOW)) return [];
       try {
-        if (!hasSpecialRuleImpact(compareDecision(academic, exam.id)))
+        if (!hasSpecialRuleImpact(compareDecision(academic, exam.id, DEMO_NOW)))
           return [];
       } catch {
         return [];
@@ -401,7 +395,7 @@ function decisionView(state: DemoState, examId: string): DecisionView {
     return { kind: "settled", exam, module };
   let outcomes: DecisionOutcome[];
   try {
-    outcomes = compareDecision(academic, exam.id);
+    outcomes = compareDecision(academic, exam.id, DEMO_NOW);
   } catch (error) {
     return {
       kind: "blocked",

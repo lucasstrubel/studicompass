@@ -1,6 +1,6 @@
 # ADR 0001: Ein Service-Interface je Kanal, Mocks mit Latenz und Fehler
 
-**Status:** angenommen (25.10.2026, Konzeptstand [`m0`](https://github.com/lucasstrubel/studicompass/tree/m0); umgesetzt 27.10.2026, [`m2`](https://github.com/lucasstrubel/studicompass/tree/m2)). Nachträglich dokumentiert am 12.12.2026.
+**Status:** angenommen (25.10.2026, Konzeptstand [`m0`](https://github.com/lucasstrubel/studicompass/tree/m0); umgesetzt 27.10.2026, [`m2`](https://github.com/lucasstrubel/studicompass/tree/m2)). Nachträglich dokumentiert am 12.12.2026, am 22.12.2026 nach dem Moodle-Versuch überprüft: Die Entscheidung gilt weiter, für den Verbindungsaufbau echter Kanäle reicht sie nicht. Diese Lücke behandelt [ADR 0011](0011-verbindungsaufbau-je-kanal.md) (vorgeschlagen).
 
 Studienleistung Software Engineering 2, Teil 2, **Teil 2: ADR zu einer echten Entscheidung.**
 
@@ -22,13 +22,14 @@ Gegenläufig wirken: Der Prototyp wird in wenigen Tagen gebaut, jede Abstraktion
 
 ## Entscheidung
 
-Wir legen für jeden Kanal (POS, Moodle, Mail, Website) sowie für Regelwerk und Assistent ein eigenes Service-Interface mit einer asynchronen Methode `load()` an und lassen den Store nur von diesen Interfaces abhängen. Die Implementierungen im Prototyp sind Mocks, die die Beispieldaten nach einer einstellbaren Latenz (500 ms) als frische Kopie liefern und auf Wunsch je Service einen Fehler werfen; der Store bekommt die Services bei seiner Erzeugung übergeben.
+Wir legen für jeden Kanal (POS, Moodle, Mail, Website) sowie für Regelwerk und Assistent ein eigenes Service-Interface mit einer asynchronen Methode `load()` an und lassen den Store nur von diesen Interfaces abhängen. Die Implementierungen im Prototyp sind Mocks, die die Beispieldaten nach einer einstellbaren Latenz (500 ms) als frische Kopie liefern und auf Wunsch je Service einen Fehler werfen; der Store bekommt die Services bei seiner Erzeugung übergeben. Welche das sind, legt allein `src/composition.ts` fest.
 
 Einzelheiten:
 
 - `src/services/types.ts` definiert `PosService`, `MoodleService`, `MailService`, `WebsiteService`, `RulesService`, `AssistantService` und das Bündel `Services`.
 - `src/services/mock/index.ts` implementiert alle mit `createMockServices({ latencyMs, shouldFail })`; ohne Optionen gelten `LATENCY_MS` und `FLAGS.simulateErrors` aus `src/config/demo.ts`.
-- `createDemoStore(services = createMockServices(), storage)` lädt jeden Service unabhängig und führt je Service einen eigenen Ladezustand (`idle`, `loading`, `ready`, `error`).
+- `createDemoStore(services, storage)` hat für die Services keine Voreinstellung (bis zum 22.12.2026 waren es die Mocks, der Store hing damit doch von ihnen ab). `src/composition.ts` setzt Store und Mocks zusammen; der Architekturtest lässt keine andere Datei `src/services/mock` importieren.
+- Der Store lädt jeden Service unabhängig und führt je Service einen eigenen Ladezustand (`idle`, `loading`, `ready`, `error`).
 - Die Oberfläche importiert nie aus `src/data` und nie aus `src/services/mock`.
 
 ![Services und Store](../diagramme/adr/0001-services.svg)
@@ -48,7 +49,7 @@ Quelle: [`0001-services.puml`](../diagramme/adr/0001-services.puml)
 **Negativ**
 
 - Mehr Code als ein direkter Import: sechs Interfaces, Daten-Typen je Service, eine Mock-Fabrik.
-- Die Liste der Kanäle steht an mehreren Stellen (Typ `Channel`, `Services`, `ServiceData`, Store, Selektoren, Beschriftungen); ein neuer Kanal erfordert Änderungen an zehn Stellen in acht Dateien (siehe [Architektur-Übung 2.3](../uebungen/architektur.md#23-frage-2-was-muss-sich-ändern-wenn-ein-kanal-hinzukommt-und-wenn-ein-kanal-ein-anderes-format-liefert)).
+- Ein neuer Kanal ist teurer als ein umgestellter: Er erfordert Änderungen an fünf Stellen, die der Compiler oder ein Test meldet ([Architektur-Übung 2.7](../uebungen/architektur.md#27-umsetzung-am-12122026)). Bis zum Umbau vom 12.12.2026 waren es zehn Stellen in acht Dateien.
 - Das Interface `load(): Promise<Daten>` kennt nur „geladen“ oder „Fehler“. Echte Kanäle haben feinere Fälle (Anmeldung abgelaufen, Teilergebnis, Zeitüberschreitung); dafür muss das Interface erweitert werden.
 - Mocks können ein falsches Bild der echten Systeme erzeugen: Sie liefern immer vollständige, gültige Daten im erwarteten Format.
 - Die künstliche Latenz verlangsamt die Demo und die Tests, die mit Standardwerten laufen.
@@ -59,14 +60,15 @@ Quelle: [`0001-services.puml`](../diagramme/adr/0001-services.puml)
 
 ## Erfahrungen
 
-- **Teil 1:** Ausfall und Wiederholung je Kanal sind auf Store- und Seitenebene getestet, ohne Netz und ohne Abfangen von Requests: `demo-store.test.ts` („isolates a channel failure and supports a successful retry“) übergibt Mocks, bei denen genau ein Kanal fehlschlägt; `DashboardPage.test.tsx` prüft Skelett und Fehler mit Wiederholung je Kanal, `DecisionPage.test.tsx` und `PlannerPage.test.tsx` die Fehlerzustände ihrer Seiten.
-- **Nach der Präsentation** (Branch `archive/v1.1.0`, nicht Teil von `v1.0.0`) wurde Moodle tatsächlich angebunden (PR #53). Geändert wurden nur der neue Adapter `src/services/moodle`, die Auswahl der Implementierung im Store, ein Abschnitt in den Einstellungen und eine Statusanzeige, keine Datei der Fachlogik und keine andere Seite. Die Entscheidung hat ihr Qualitätsziel damit belegt. Die feineren Fehlerfälle (siehe Konsequenzen) wurden im Adapter als eigene Fehlerklasse mit deutschen Texten gelöst.
+- **Teil 1:** Ausfall und Wiederholung je Kanal sind auf Store- und Seitenebene getestet, auf Store-Ebene seit dem 22.12.2026 für alle vier Kanäle, ohne Netz und ohne Abfangen von Requests: `demo-store.test.ts` („isolates a failure of … and supports a successful retry“) übergibt Mocks, bei denen genau ein Kanal fehlschlägt; `DashboardPage.test.tsx` prüft Skelett und Fehler mit Wiederholung je Kanal, `DecisionPage.test.tsx` und `PlannerPage.test.tsx` die Fehlerzustände ihrer Seiten.
+- **Nach der Präsentation** (Branch `archive/v1.1.0`, nicht Teil von `v1.0.0`) wurde Moodle tatsächlich angebunden (PR #53). Neben dem neuen Adapter `src/services/moodle` änderten sich ein Abschnitt in den Einstellungen und eine Statusanzeige, keine Datei der Fachlogik und keine andere Seite. Das Qualitätsziel ist damit nur teilweise belegt: Auch der Store wuchs um rund 100 geänderte Zeilen (Quelle wählen, verbinden, Sitzungsstatus) und importierte die Fehlerklasse des Adapters. Der Grund ist das Interface: `load()` kennt keinen Verbindungsaufbau, deshalb landete er im Store. Folge: [ADR 0011](0011-verbindungsaufbau-je-kanal.md).
 
 ## Überprüfen, wenn
 
+- der erste echte Kanal angebunden wird: Dann braucht es neben `load()` ein Interface für den Verbindungsaufbau. Beim Moodle-Versuch ist dieser Fall schon eingetreten (ADR 0011);
 - ein Kanal Daten nicht als Ganzes, sondern schrittweise oder als Strom liefert (dann passt `load()` nicht mehr);
 - Kanäle schreibend angebunden werden (echte Abmeldung statt Simulation);
-- die Zahl der Kanäle wächst; dann zuerst die Kanalliste an eine Stelle bringen.
+- die Zahl der Kanäle wächst.
 
 ## Bezug
 

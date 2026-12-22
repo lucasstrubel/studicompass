@@ -15,7 +15,7 @@ import { NavigationMenu } from "@/components/layout/NavigationMenu";
 import { TOP_NAV_ITEMS } from "@/components/layout/navigation";
 import { APP_NAME } from "@/config/demo";
 import { NotificationsButton } from "@/features/notifications/NotificationsButton";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { selectProfileName } from "@/store/selectors";
 
 /** Avatar menu with the student's initials; the icon stands in while the POS data loads. */

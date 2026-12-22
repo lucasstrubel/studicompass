@@ -43,10 +43,11 @@ src/
     layout/     AppShell, NavigationMenu, Topbar, RightRail
     common/     StatusBadge, ChannelBadge, Countdown, EctsProgress, ConsequenceItem,
                 CitationList, DemoBadge, EmptyState, ErrorState, PageHeader, BrandMark, CourseDot, Segmented
-  domain/       reines TypeScript: types, channels, terms, progress, rules, load, projection, decision, grades,
+  domain/       reines TypeScript: types, channels, terms, progress, rules, load, projection, decision, withdrawal, grades,
                 assistant-matching (+ Tests daneben)
   services/     Interfaces je Kanal und Regelwerk; mock/ mit Latenz und optionalem Fehler
   data/         Dummy-Daten
+  composition.ts  setzt Store und Mocks zusammen (`demoStore`, `useDemoStore`); einzige Datei, die services/mock importiert
   store/        demo-store.ts (setzt die Slices zusammen), slices/, state.ts (DemoState), persistence.ts,
                 validation.ts, Selektoren
   config/       demo.ts (APP_NAME, DEMO_NOW, LATENCY_MS, FLAGS)
@@ -71,7 +72,8 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 - UI importiert **nie** direkt aus `src/data`; Daten kommen über Services in den Store.
 - Zahlen einer Regel (Schwellen, Höchstwerte) stehen einmal als Konstante in `src/domain` (`TRAFFIC_LIGHT_RULE`, `FOUNDATION_RULE`, `ATTEMPT_RULE`, `LOAD_RULE`); `src/data/rules.ts` bildet Parameter und Text daraus (ADR 0007). Ungültige Eingaben weist die Fachlogik mit `RangeError` und deutscher Meldung ab (ADR 0008).
 - Die Kanalliste ist `CHANNELS` in `src/domain/channels.ts`; Service-Schlüssel, leere Ressourcen und Kanalaufzählungen leiten sich daraus ab.
-- Jeder Kanal (POS, Moodle, Mail, Website) und das Regelwerk haben ein eigenes Service-Interface. Mocks simulieren Latenz und optional Fehler (`FLAGS.simulateErrors`).
+- Jeder Kanal (POS, Moodle, Mail, Website) und das Regelwerk haben ein eigenes Service-Interface. Der Store bekommt die Services übergeben und kennt keine Voreinstellung; die Auswahl trifft nur `src/composition.ts` (ADR 0001). Mocks simulieren Latenz und optional Fehler (`FLAGS.simulateErrors`).
+- Ob eine Abmeldung noch möglich ist, entscheidet nur `canWithdraw(exam, now)` in `src/domain/withdrawal.ts`.
 - „Jetzt“ ist ausschließlich `DEMO_NOW` – nie `new Date()` oder `Date.now()` in Komponenten oder Domäne.
 - Simulierte Aktionen (z. B. Abmeldung) ändern nur den Store, speichern vorher einen Snapshot (Rückgängig) und sind im UI als Simulation erkennbar.
 - Persistenz über Zustand `persist` mit `version`. Ändern sich Dummy-Daten: Version erhöhen, damit alte Demo-Stände verworfen werden. „Demo zurücksetzen“ in den Einstellungen.

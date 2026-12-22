@@ -15,7 +15,7 @@ import { ChannelBadge } from "@/components/common/ChannelBadge";
 import { ChannelStatus } from "@/components/common/ChannelStatus";
 import { CHANNEL_LABELS } from "@/components/common/labels";
 import { EmptyState } from "@/components/common/EmptyState";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { selectInbox } from "@/store/selectors";
 import { selectInboxReason } from "@/store/inbox-selectors";
 import type { Channel, InboxItem } from "@/domain/types";

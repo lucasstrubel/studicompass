@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEMO_NOW } from "@/config/demo";
 import { rules } from "@/data/rules";
 import { academicFixture } from "@/test/academic-fixture";
 import { compareDecision } from "./decision";
@@ -155,7 +156,7 @@ describe("rule parameters come from the domain (finding A-1, ADR 0007)", () => {
         grade: 5,
         attempt,
       });
-    expect(() => compareDecision(exhausted, "e-bwl2-ws26")).toThrow(
+    expect(() => compareDecision(exhausted, "e-bwl2-ws26", DEMO_NOW)).toThrow(
       `bereits ${word[ATTEMPT_RULE.maxAttempts]} Prüfungsversuche`,
     );
     const capitalised = word[ATTEMPT_RULE.maxAttempts].replace(/^./, (first) =>
@@ -203,9 +204,13 @@ describe("rule parameters come from the domain (finding A-1, ADR 0007)", () => {
     });
     const lastAllowed = structuredClone(state);
     lastAllowed.exams.push(failed(maxAttempts - 1));
-    expect(() => compareDecision(lastAllowed, "e-bwl2-ws26")).not.toThrow();
+    expect(() =>
+      compareDecision(lastAllowed, "e-bwl2-ws26", DEMO_NOW),
+    ).not.toThrow();
     const exhausted = structuredClone(state);
     exhausted.exams.push(failed(maxAttempts));
-    expect(() => compareDecision(exhausted, "e-bwl2-ws26")).toThrow(RangeError);
+    expect(() => compareDecision(exhausted, "e-bwl2-ws26", DEMO_NOW)).toThrow(
+      RangeError,
+    );
   });
 });

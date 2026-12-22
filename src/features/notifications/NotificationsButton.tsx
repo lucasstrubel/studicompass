@@ -13,7 +13,7 @@ import { ResourceBoundary } from "@/components/common/ResourceBoundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/EmptyState";
 import { CitationList } from "@/components/common/CitationList";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { selectNotifications, selectRulesById } from "@/store/selectors";
 import { formatDateTime } from "@/lib/format";
 

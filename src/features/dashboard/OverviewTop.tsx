@@ -5,7 +5,7 @@ import { DEMO_NOW } from "@/config/demo";
 import { format, semesterNumber } from "@/domain/terms";
 import { greeting } from "@/lib/format";
 import { selectAcademicState, selectProfileName } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 /**
  * Greeting and simulation notice above both columns of the overview, so the first card of each column

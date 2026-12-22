@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEMO_NOW } from "@/config/demo";
 import { academicFixture } from "@/test/academic-fixture";
 import { compareDecision } from "./decision";
 import { allowedMoveTerms, projectPlan } from "./projection";
@@ -14,7 +15,7 @@ describe("projection safety and curriculum behavior", () => {
     ];
     const savedOverrides = structuredClone(overrides);
     const plan = projectPlan(state, overrides);
-    compareDecision(state, "e-pr2-ws26");
+    compareDecision(state, "e-pr2-ws26", DEMO_NOW);
     expect(state).toEqual(original);
     expect(overrides).toEqual(savedOverrides);
     for (const exam of state.exams.filter((exam) => exam.status === "passed")) {
@@ -199,7 +200,7 @@ describe("projection safety and curriculum behavior", () => {
         attempt: 2,
       },
     );
-    const outcomes = compareDecision(state, "e-pr2-ws26");
+    const outcomes = compareDecision(state, "e-pr2-ws26", DEMO_NOW);
     expect(outcomes.find((item) => item.option === "attendFail")).toMatchObject(
       {
         attemptsUsed: 3,
@@ -217,8 +218,12 @@ describe("projection safety and curriculum behavior", () => {
       attemptsUsed: 2,
       nextAttemptTerm: { season: "SS", year: 2027 },
     });
-    expect(() => compareDecision(state, "e-ei-ws25")).toThrow(RangeError);
-    expect(() => compareDecision(state, "unknown")).toThrow(RangeError);
+    expect(() => compareDecision(state, "e-ei-ws25", DEMO_NOW)).toThrow(
+      RangeError,
+    );
+    expect(() => compareDecision(state, "unknown", DEMO_NOW)).toThrow(
+      RangeError,
+    );
   });
 });
 
@@ -235,7 +240,7 @@ describe("validation fixes", () => {
   });
 
   it("every decision option lists only differences from the baseline", () => {
-    const outcomes = compareDecision(academicFixture(), "e-pr2-ws26");
+    const outcomes = compareDecision(academicFixture(), "e-pr2-ws26", DEMO_NOW);
     expect(
       outcomes.find((item) => item.option === "attendPass")?.consequences,
     ).toEqual([]);

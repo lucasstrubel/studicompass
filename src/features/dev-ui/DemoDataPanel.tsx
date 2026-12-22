@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SERVICE_LABELS as labels } from "@/components/common/labels";
 import type { ServiceKey } from "@/services/types";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 // SERVICE_LABELS is a Record<ServiceKey, …>, so its keys list every service in loading order.
 const keys = Object.keys(labels) as ServiceKey[];

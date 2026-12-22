@@ -5,7 +5,7 @@ import { DESKTOP_QUERY } from "@/components/layout/navigation";
 import { DEMO_NOW } from "@/config/demo";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { selectImportantDecisions } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 import { NextDeadline } from "./DashboardRail";
 import { ImportantCard } from "./ImportantCard";
 import { SemesterModules } from "./SemesterModules";

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeAll, expect, it, vi } from "vitest";
-import { demoStore } from "@/store/demo-store";
+import { demoStore } from "@/composition";
 import { LATENCY_MS } from "@/config/demo";
 import { AssistantPage } from "./AssistantPage";
 import { preloadAssistantChat } from "./assistant-chat-module";

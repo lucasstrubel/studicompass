@@ -9,7 +9,7 @@ import { DEMO_DAY } from "@/lib/demo-day";
 import { formatDate } from "@/lib/format";
 import { ENTRY_TITLE_MAX_LENGTH } from "@/store/validation";
 import { selectRulesById } from "@/store/selectors";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useDemoStore } from "@/composition";
 
 const FIELD =
   "h-9 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-body placeholder:text-muted-foreground aria-invalid:border-status-critical";
