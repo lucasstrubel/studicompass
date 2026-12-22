@@ -97,13 +97,13 @@ Fünf Qualitätsziele mit Vorrang, formuliert als prüfbare Szenarien nach Bass/
 
 ### 2.2 Organisatorische Randbedingungen
 
-| Randbedingung            | Erläuterung                                                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Lehrprojekt              | Teil 1 als Vierergruppe bis zur Präsentation am 13.11.2026; Teil 2 in Einzelarbeit, ausgehend von `v1.0.0`                     |
-| KI-gestützte Entwicklung | Code entsteht überwiegend mit Claude Code; Abnahme und Verantwortung beim Menschen                                             |
-| Kosten                   | keine laufenden Kosten: kostenloses Hosting, keine bezahlten Dienste                                                           |
-| Öffentliches Repository  | MIT-Lizenz für den Code; keine fremden Designs, keine echten Nutzerdaten, keine Geheimnisse im Repository                      |
-| Prozess                  | Branch und PR je Änderung, Prüf-Gate `npm run check`, CI mit `check` und `e2e`, [Definition of Done](../definition-of-done.md) |
+| Randbedingung            | Erläuterung                                                                                                                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lehrprojekt              | Teil 1 als Vierergruppe bis zur Präsentation am 13.11.2026; in Teil 2 Übungen, Code und Dokumentation in Einzelarbeit, ausgehend von `v1.0.0`; das abgegebene PDF gemeinsam als Gruppe |
+| KI-gestützte Entwicklung | Code entsteht überwiegend mit Claude Code; Abnahme und Verantwortung beim Menschen                                                                                                     |
+| Kosten                   | keine laufenden Kosten: kostenloses Hosting, keine bezahlten Dienste                                                                                                                   |
+| Öffentliches Repository  | MIT-Lizenz für den Code; keine fremden Designs, keine echten Nutzerdaten, keine Geheimnisse im Repository                                                                              |
+| Prozess                  | Branch und PR je Änderung, Prüf-Gate `npm run check`, CI mit `check` und `e2e`, [Definition of Done](../definition-of-done.md)                                                         |
 
 ### 2.3 Konventionen
 
