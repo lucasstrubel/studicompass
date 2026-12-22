@@ -66,7 +66,7 @@ Vertraut wird nur der geöffneten Seite selbst. Ihre Grenze wird an vier Stellen
 | **G3** | Auslieferung → App                      | F10    | Der Code stammt von 151 fremden Laufzeit-Paketen, einem Build und einem Hoster. Er läuft mit allen Rechten der Seite.                    |
 | **G4** | App ↔ dauerhafter Speicher des Browsers | F9     | `localStorage` überlebt die Sitzung. Jede Person mit Zugriff auf das Gerät und jedes Skript derselben Herkunft kann es lesen und ändern. |
 
-**Was hier fehlt: ein eigener Server.** Bei Karteo gilt „Jede Prüfung, die zählt, gehört auf den Server“ (Security I, Folie 17). StudiCompass hat keinen ([ADR 0004](../adr/0004-kein-eigenes-backend.md)), und das ändert die Rollen: Über Zugriffsrechte entscheidet allein Moodle. Die App gehört der Person, die sie bedient; gegen diese Person muss sie nichts schützen. Sie muss die Person vor Dritten schützen. Es gibt auch keinen gemeinsamen Datenbestand, über den jemand an fremde Daten käme. Die Kehrseite: Der Schlüssel muss in den Browser.
+**Was hier fehlt: ein eigener Server.** Verbindliche Prüfungen gehören normalerweise auf einen Server (Security I, Folie 17). StudiCompass hat keinen ([ADR 0004](../adr/0004-kein-eigenes-backend.md)), und das ändert die Rollen: Über Zugriffsrechte entscheidet allein Moodle. Die App gehört der Person, die sie bedient; gegen diese Person muss sie nichts schützen. Sie muss die Person vor Dritten schützen. Es gibt auch keinen gemeinsamen Datenbestand, über den jemand an fremde Daten käme. Die Kehrseite: Der Schlüssel muss in den Browser.
 
 ### 1.4 Werte und Schutzziele
 
@@ -89,7 +89,7 @@ Vertraut wird nur der geöffneten Seite selbst. Ihre Grenze wird an vier Stellen
 
 ### 1.6 Wer angreifen könnte
 
-Die Frage von Folie 4 („Wer könnte das System angreifen, und was hätte er davon?“) für diesen Ausschnitt:
+Mögliche Angreifer und ihr Nutzen für diesen Ausschnitt (Security I, Folie 4):
 
 | Wer                                                                          | Was er davon hätte                                                                                     | Mittel                                                         |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
@@ -157,7 +157,7 @@ Die Flüsse F2, F3, F6 und F7 überqueren keine Vertrauensgrenze. Wer sie verän
 | B-14 | D    | **Moodle antwortet nicht, endlos oder riesig.** Die Übersicht lädt ewig oder die Seite friert ein, ausgerechnet am Abend vor der Abgabe.                                                                                                                                                                        | W2        | Verfügbarkeit                  |
 | B-15 | E, I | **Skript in einer Ankündigung.** Moodle liefert Ankündigungen als HTML. Wird der Text ungeprüft als HTML eingesetzt, läuft fremder Code mit den Rechten der App: Er liest den Schlüssel. Dasselbe gilt für einen Link mit `javascript:` als Kursadresse.                                                        | W1–W3     | Autorisierung, Vertraulichkeit |
 | B-16 | E    | **Der Schlüssel darf mehr als lesen.** Der Dienst der Moodle-App umfasst auch schreibende Funktionen und das Hochladen von Dateien. Ein Fehler in der App oder ein gestohlener Schlüssel kann deshalb Abgaben, Nachrichten und Dateien verändern.                                                               | W1, W2    | Autorisierung, Integrität      |
-| B-17 | S    | **Inhalt gibt sich als Hinweis der App aus.** Eine Ankündigung lautet „Dein Zugang läuft ab. Neu anmelden unter …“ und erscheint zwischen echten Hinweisen von StudiCompass. Dasselbe Muster wie die Karte im Beispiel zur Prompt Injection (Security II, Folie 27), hier ohne Sprachmodell.                    | W1        | Authentizität                  |
+| B-17 | S    | **Inhalt gibt sich als Hinweis der App aus.** Eine Ankündigung lautet „Dein Zugang läuft ab. Neu anmelden unter …“ und erscheint zwischen echten Hinweisen von StudiCompass. Das Muster ist von der Prompt Injection bekannt (Security II, Folie 27), hier ohne Sprachmodell.                                   | W1        | Authentizität                  |
 
 ### 2.3 Missbrauchsfälle
 
@@ -223,7 +223,7 @@ Die Matrix ordnet, sie rechnet nicht. Maßstab für „hoch“ ist hier: Jemand 
 
 Quelle: [`missbrauch-moodle.puml`](../diagramme/sicherheit/missbrauch-moodle.puml)
 
-**Ablauf.** Ein Beispiel, das nach dem Muster der „fünf harmlosen Auskünfte“ (Security I, Folie 15) funktioniert:
+**Ablauf.** Ein Beispiel für eine Täuschung, die nur öffentliche Angaben nutzt (Security I, Folie 15):
 
 1. Der Angreifer liest im öffentlichen Repository nach, wie die App sich verbindet, und setzt einen Server auf, der auf `core_webservice_get_site_info` passend antwortet. Das sind wenige Zeilen.
 2. Er schreibt in die Chatgruppe eines Kurses: „Falls StudiCompass bei euch keine Fristen mehr lädt: Moodle hat eine neue Adresse, tragt `https://moodle-mannheim.example` ein.“ Kurs, Dozent und App stimmen, weil das alles öffentlich ist.
@@ -276,14 +276,14 @@ Für SA-4 genügen sechs Funktionen, weil `MoodleData` nur Fristen, Postfach und
 
 ### 4.1 Prüfung des Modells
 
-| Frage                                                 | Ergebnis                                                                                                                                                                                                                                                                                                            |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Beschreibt das Diagramm das System, das gebaut würde? | Ja, abgeglichen mit den Schnittstellen auf `main` (`MoodleService`) und dem Adapter im Archiv (Client, Schemas, Mapping, Store).                                                                                                                                                                                    |
-| Ist jede Zelle der Matrix bearbeitet?                 | Ja: 56 Zellen sind nach Folie 23 zu prüfen; 43 nennen eine Bedrohung, 13 eine Begründung. R ist auch für die Datenspeicher ausgefüllt, obwohl die Folie es einklammert.                                                                                                                                             |
-| Ist jede Kategorie vertreten?                         | S: 4, T: 4, R: 2, I: 7, D: 3, E: 3 (Bedrohungen mit zwei Kategorien zählen doppelt). Dass I vorn liegt, passt zum Ausschnitt: Er liest nur.                                                                                                                                                                         |
-| Ist jede Bedrohung behandelt?                         | Ja, jede hat eine Entscheidung und einen Rest. Drei Restrisiken liegen bei der Hochschule oder beim Verfahren mit Schlüssel (B-02, B-07, B-16), zwei in der Sache (B-04, B-06).                                                                                                                                     |
-| Sind die Aussagen über Moodle belegt?                 | Laufzeit, Wiederverwendung, Protokollierung, Rechte und CORS sind im Quellcode von Moodle 4.5 nachgelesen (Annahme A2). Wie die Hochschule ihr Moodle eingestellt hat, ist unbekannt (A1).                                                                                                                          |
-| Was hat STRIDE nicht gefunden?                        | B-17. Die Frage „Was passiert, wenn der Inhalt stimmt, aber täuscht?“ kam aus dem Beispiel zur Prompt Injection in Security II. Ebenso fällt durch das Raster, ob die Verarbeitung **erlaubt** ist: Datenschutz behandelt das [Sicherheitskonzept, Abschnitt 11](sicherheitskonzept.md#11-datenschutz-und-grenzen). |
+| Frage                                                 | Ergebnis                                                                                                                                                                                                                                                                                                                |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Beschreibt das Diagramm das System, das gebaut würde? | Ja, abgeglichen mit den Schnittstellen auf `main` (`MoodleService`) und dem Adapter im Archiv (Client, Schemas, Mapping, Store).                                                                                                                                                                                        |
+| Ist jede Zelle der Matrix bearbeitet?                 | Ja: 56 Zellen sind nach Folie 23 zu prüfen; 43 nennen eine Bedrohung, 13 eine Begründung. R ist auch für die Datenspeicher ausgefüllt, obwohl die Folie es einklammert.                                                                                                                                                 |
+| Ist jede Kategorie vertreten?                         | S: 4, T: 4, R: 2, I: 7, D: 3, E: 3 (Bedrohungen mit zwei Kategorien zählen doppelt). Dass I vorn liegt, passt zum Ausschnitt: Er liest nur.                                                                                                                                                                             |
+| Ist jede Bedrohung behandelt?                         | Ja, jede hat eine Entscheidung und einen Rest. Drei Restrisiken liegen bei der Hochschule oder beim Verfahren mit Schlüssel (B-02, B-07, B-16), zwei in der Sache (B-04, B-06).                                                                                                                                         |
+| Sind die Aussagen über Moodle belegt?                 | Laufzeit, Wiederverwendung, Protokollierung, Rechte und CORS sind im Quellcode von Moodle 4.5 nachgelesen (Annahme A2). Wie die Hochschule ihr Moodle eingestellt hat, ist unbekannt (A1).                                                                                                                              |
+| Was hat STRIDE nicht gefunden?                        | B-17. Die Frage „Was passiert, wenn der Inhalt stimmt, aber täuscht?“ kam aus der Beschäftigung mit Prompt Injection (Security II). Ebenso fällt durch das Raster, ob die Verarbeitung **erlaubt** ist: Datenschutz behandelt das [Sicherheitskonzept, Abschnitt 11](sicherheitskonzept.md#11-datenschutz-und-grenzen). |
 
 ### 4.2 Abgleich mit dem früheren Adapter
 
@@ -312,7 +312,7 @@ Vier erfüllt, drei teilweise, drei nicht. Die Lücken haben ein gemeinsames Mus
 
 ### 4.4 Wann das Modell neu angesehen wird
 
-Bei jeder Änderung, die eine Vertrauensgrenze, einen Datenfluss oder einen fremden Dienst betrifft (Security I, Folie 26). Das prüft der Review nach [Definition of Done D14](../definition-of-done.md). Konkret:
+Sobald sich Vertrauensgrenzen, Datenflüsse oder angebundene Dienste ändern (Security I, Folie 26). Das prüft der Review nach [Definition of Done D14](../definition-of-done.md). Konkret:
 
 - bevor die Anbindung begonnen wird: Annahmen A1 bis A3 mit der Hochschule klären
 - wenn die App etwas in Moodle schreiben soll: B-16 neu bewerten, SA-4 fällt

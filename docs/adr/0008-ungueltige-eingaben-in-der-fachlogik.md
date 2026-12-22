@@ -4,7 +4,7 @@
 
 ## Kontext
 
-Die Übung Qualität I fragt: „Steht irgendwo, was bei ungültigen Eingaben passieren soll?“ Für StudiCompass war die Antwort uneinheitlich:
+Beim Ableiten der Testfälle (Qualität I) fiel auf, dass das Verhalten bei ungültigen Eingaben in StudiCompass uneinheitlich war:
 
 - `compareDecision` warf bei einer nicht angemeldeten Prüfung einen `RangeError` mit deutscher Meldung, die der Folgen-Check anzeigt; ein fehlendes Modul meldete es aber ebenfalls als „nicht angemeldet“ (T-5).
 - `trafficLight` prüfte nichts. NaN ergab „Knapp“, negative ECTS wirkten wie ein großer Rückstand, eine negative Zahl offener Prüfungen wie null (T-3). Ein Test für diese Fälle hatte kein Orakel und stand als `it.todo` im Code.

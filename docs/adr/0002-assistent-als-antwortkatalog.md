@@ -64,4 +64,4 @@ Einzelheiten:
 - Code: [`src/domain/assistant-matching.ts`](../../src/domain/assistant-matching.ts), [`src/data/assistant-catalog.ts`](../../src/data/assistant-catalog.ts), [`src/store/assistant-selectors.ts`](../../src/store/assistant-selectors.ts), `src/features/assistant/`
 - Tests: [`assistant-matching.test.ts`](../../src/domain/assistant-matching.test.ts), [`assistant-selectors.test.ts`](../../src/store/assistant-selectors.test.ts), `e2e/phase4.e2e.ts` („alle Katalogfragen und der Sonderfall per Klick“, Freitext und Rückfall)
 - Dokumentation: [arc42, Abschnitt 4](../architektur/arc42.md#4-lösungsstrategie), [PROZESS.md](../PROZESS.md) (Ideenparkplatz „echtes Sprachmodell“)
-- Vorlesung: Architektur III (Übung ADR 6 zu Karteo), Qualität II (Testen nicht deterministischer Komponenten), Ethik und Verantwortung
+- Vorlesung: Architektur III (Architecture Decision Records), Qualität II (Testen nicht deterministischer Komponenten), Ethik und Verantwortung

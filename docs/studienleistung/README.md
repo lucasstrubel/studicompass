@@ -28,22 +28,22 @@ Das abgegebene PDF verdichtet die Dokumente dieses Verzeichnisses und nummeriert
 | 4    | B1, B2, B3, B4, B5                               | [B-01; B-04 und B-11; B-06; B-07 und B-16; B-03 und B-10](../sicherheit/bedrohungsanalyse.md#22-bedrohungen)                                                                                                                                                                           |
 | 4    | B6, B7, B8, B9, B10                              | B-14; B-15; B-09 und B-11; B-05; B-02                                                                                                                                                                                                                                                  |
 
-## Übungen „Und dann Ihr eigenes Projekt“
+## Aufträge für das eigene Projekt
 
-Jede Vorlesung endet mit einer Übung zu Karteo und einem Auftrag für das eigene Projekt. Die Antworten für StudiCompass:
+Zu jedem Block gehört ein Auftrag für das eigene Projekt. Die Ergebnisse für StudiCompass:
 
-| Block           | Auftrag (gekürzt)                                                                     | Antwort                                                                                                                           |
-| --------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Prozesse I      | Vorhaben aus Teil 1 in die Reihe der Vorgehensmodelle einordnen                       | [Prozesse, Abschnitt 1](../uebungen/prozesse.md#1-prozesse-i-welches-vorgehen-passt)                                              |
-| Prozesse II     | Anforderung als Story schreiben und schätzen                                          | [Prozesse, Abschnitt 2](../uebungen/prozesse.md#2-prozesse-ii-backlog-werkstatt)                                                  |
-| Prozesse III    | Prüffragen an einen PR; was steht in der Definition of Done, was fehlt                | [Prozesse, Abschnitt 3](../uebungen/prozesse.md#3-prozesse-iii-mergen-oder-nicht), [Definition of Done](../definition-of-done.md) |
-| Architektur I   | Welche Entscheidung ändert sich am wahrscheinlichsten, welcher Baustein verbirgt sie? | [Architektur, Abschnitt 1](../uebungen/architektur.md#1-architektur-i-in-bausteine-schneiden)                                     |
-| Architektur II  | Eine Klasse mit vielen Abhängigkeiten prüfen                                          | [Architektur, Abschnitt 2](../uebungen/architektur.md#2-architektur-ii-einen-entwurf-prüfen)                                      |
-| Architektur III | Welche Entscheidung würde ein neues Teammitglied infrage stellen? Titel und Kontext   | [Architektur, Abschnitt 3](../uebungen/architektur.md#3-architektur-iii-einen-adr-schreiben)                                      |
-| Qualität I      | Äquivalenzklassen einer Funktion, die Eingaben prüft                                  | [Qualität, Abschnitt 1](../uebungen/qualitaet.md#1-qualität-i-testfälle-aus-der-spezifikation)                                    |
-| Qualität II     | Woher käme das erwartete Ergebnis eines Tests?                                        | [Qualität, Abschnitt 2](../uebungen/qualitaet.md#2-qualität-ii-generierte-tests-prüfen)                                           |
-| Security I      | Ausschnitt für die Bedrohungsanalyse wählen; wo liegen seine Vertrauensgrenzen?       | [Security, Abschnitt 1](../uebungen/security.md#1-security-i-bedrohungen-am-entwurf-finden)                                       |
-| Security II     | Wo liegen Schlüssel und Passwörter? Wie viele Abhängigkeiten, direkt und indirekt?    | [Security, Abschnitt 2](../uebungen/security.md#2-security-ii-schwachstellen-im-code-und-in-abhängigkeiten)                       |
+| Block           | Thema                                                                  | Antwort                                                                                                                           |
+| --------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Prozesse I      | Vorhaben aus Teil 1 in die Reihe der Vorgehensmodelle einordnen        | [Prozesse, Abschnitt 1](../uebungen/prozesse.md#1-prozesse-i-welches-vorgehen-passt)                                              |
+| Prozesse II     | Anforderung als Story schreiben und schätzen                           | [Prozesse, Abschnitt 2](../uebungen/prozesse.md#2-prozesse-ii-backlog-werkstatt)                                                  |
+| Prozesse III    | Prüffragen an einen PR; was steht in der Definition of Done, was fehlt | [Prozesse, Abschnitt 3](../uebungen/prozesse.md#3-prozesse-iii-mergen-oder-nicht), [Definition of Done](../definition-of-done.md) |
+| Architektur I   | Bausteine und die Entscheidungen, die sie verbergen                    | [Architektur, Abschnitt 1](../uebungen/architektur.md#1-architektur-i-in-bausteine-schneiden)                                     |
+| Architektur II  | Eine Klasse mit vielen Abhängigkeiten prüfen                           | [Architektur, Abschnitt 2](../uebungen/architektur.md#2-architektur-ii-einen-entwurf-prüfen)                                      |
+| Architektur III | Eine erklärungsbedürftige Entscheidung als ADR                         | [Architektur, Abschnitt 3](../uebungen/architektur.md#3-architektur-iii-einen-adr-schreiben)                                      |
+| Qualität I      | Äquivalenzklassen einer Funktion, die Eingaben prüft                   | [Qualität, Abschnitt 1](../uebungen/qualitaet.md#1-qualität-i-testfälle-aus-der-spezifikation)                                    |
+| Qualität II     | Herkunft der erwarteten Testergebnisse                                 | [Qualität, Abschnitt 2](../uebungen/qualitaet.md#2-qualität-ii-generierte-tests-prüfen)                                           |
+| Security I      | Ausschnitt der Bedrohungsanalyse und seine Vertrauensgrenzen           | [Security, Abschnitt 1](../uebungen/security.md#1-security-i-bedrohungen-am-entwurf-finden)                                       |
+| Security II     | Schlüssel, Passwörter und Abhängigkeiten                               | [Security, Abschnitt 2](../uebungen/security.md#2-security-ii-schwachstellen-im-code-und-in-abhängigkeiten)                       |
 
 ## Dokumente im Überblick
 

@@ -1,6 +1,6 @@
 # Übungen zu den Architektur-Blöcken (Architektur I–III)
 
-Software Engineering 2, Teil 2, Prof. Dr. Kai Eckert. Antworten auf die Aufträge „Und dann Ihr eigenes Projekt“ für StudiCompass im Stand [`v1.0.0`](https://github.com/lucasstrubel/studicompass/tree/v1.0.0), jeweils mit einer kurzen Lösung der Karteo-Übung als Bezug. Die Ergebnisse fließen in die [Architekturdokumentation](../architektur/arc42.md) und die [ADRs](../adr/README.md) ein.
+Software Engineering 2, Teil 2. Ergebnisse der Aufträge für das eigene Projekt, bezogen auf StudiCompass im Stand [`v1.0.0`](https://github.com/lucasstrubel/studicompass/tree/v1.0.0). Die Ergebnisse fließen in die [Architekturdokumentation](../architektur/arc42.md) und die [ADRs](../adr/README.md) ein.
 
 Bearbeitung: Einzelarbeit.
 
@@ -15,11 +15,11 @@ Bearbeitung: Einzelarbeit.
 
 ## 1 Architektur I: In Bausteine schneiden
 
-> Welche Entscheidung aus Teil 1 wird sich am wahrscheinlichsten ändern? Welcher Baustein verbirgt sie, oder verbirgt sie keiner?
+**Worum es geht.** Die Bausteine von StudiCompass und die Entscheidungen, die sie verbergen.
 
 ### 1.1 Der Schnitt von StudiCompass
 
-Wie in der Karteo-Übung: Bausteine mit Verantwortung in einem Satz und ihrem Geheimnis. Die vollständige Blackbox-Tabelle steht in [arc42, Abschnitt 5.1](../architektur/arc42.md#51-ebene-1-whitebox-studicompass).
+Jeder Baustein mit seiner Verantwortung in einem Satz und seinem Geheimnis. Die vollständige Blackbox-Tabelle steht in [arc42, Abschnitt 5.1](../architektur/arc42.md#51-ebene-1-whitebox-studicompass).
 
 | Baustein                                     | Verantwortung                             | Geheimnis                                                        |
 | -------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------- |
@@ -34,7 +34,7 @@ Wie in der Karteo-Übung: Bausteine mit Verantwortung in einem Satz und ihrem Ge
 
 ### 1.2 Den Schnitt an zwei Änderungen prüfen
 
-Wie bei Karteo („anderer Anbieter des Sprachmodells“, „anderes Verfahren für den Wiederholungsplan“) zwei Änderungen, eine an der Datenherkunft und eine an der Fachlogik:
+Zwei Änderungen, eine an der Datenherkunft und eine an der Fachlogik:
 
 ![Änderungsszenarien](../diagramme/architektur/aenderungsszenarien.svg)
 
@@ -69,19 +69,19 @@ Die Parameter in den Daten werden im Code nirgends gelesen. Ändert jemand nur e
 
 **Folge.** Die Parameter der Regeln aus `src/data/rules.ts` und die Konstanten der Fachlogik bekommen eine gemeinsame Quelle oder werden mindestens durch Tests verbunden, wie bei DR-10. Die Tests sind Teil des [Testkonzepts](../testkonzept.md); die Zusammenführung steht als technische Schuld in [arc42, Abschnitt 11](../architektur/arc42.md#112-technische-schulden).
 
-### 1.4 Die Prüffragen der Vorlesung
+### 1.4 Ergebnis der Prüfung
 
-| Frage (Architektur I)                                                                 | StudiCompass                                                                |
-| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Hat jeder Baustein ein Geheimnis, und ist es eine Entscheidung, die sich ändern kann? | ja; Ausnahme: die StuPO-Auslegung ist auf Fachlogik und Daten verteilt      |
-| Sind die Abhängigkeiten frei von Zyklen?                                              | zwischen Bausteinen ja; innerhalb des Stores ein Zyklus auf Typebene        |
-| Bleiben die beiden Änderungen lokal?                                                  | A ja (drei Bausteine am Rand); B nein (zwei Stellen derselben Entscheidung) |
+| Kriterium                                               | StudiCompass                                                                |
+| ------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Jeder Baustein verbirgt eine veränderliche Entscheidung | ja; Ausnahme: die StuPO-Auslegung ist auf Fachlogik und Daten verteilt      |
+| Keine zyklischen Abhängigkeiten                         | zwischen Bausteinen ja; innerhalb des Stores ein Zyklus auf Typebene        |
+| Die zwei Änderungen aus 1.2 bleiben lokal               | A ja (drei Bausteine am Rand); B nein (zwei Stellen derselben Entscheidung) |
 
 ---
 
 ## 2 Architektur II: Einen Entwurf prüfen
 
-> Prüfen Sie eine Klasse mit vielen Abhängigkeiten aus Ihrem Projekt aus Teil 1 mit denselben drei Fragen.
+**Worum es geht.** Die Einheit mit den meisten Abhängigkeiten, geprüft auf Verantwortungen, Erweiterbarkeit und Testbarkeit.
 
 ### 2.1 Auswahl
 
@@ -93,7 +93,7 @@ Die Abschnitte 2.1 bis 2.5 prüfen diesen Stand. Der Umbau nach dem Entwurf aus 
 
 Quelle: [`demo-store-ist.puml`](../diagramme/architektur/demo-store-ist.puml)
 
-### 2.2 Frage 1: Welche Verantwortungen hat die Fabrik? Wer verlangt jeweils Änderungen?
+### 2.2 Verantwortungen der Fabrik
 
 | Verantwortung                                                                               | Wer verlangt Änderungen (Grund zur Änderung nach Martin)                        |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -106,9 +106,7 @@ Quelle: [`demo-store-ist.puml`](../diagramme/architektur/demo-store-ist.puml)
 
 **Befund (SRP).** Sechs Gründe zur Änderung in einer Einheit. Kohäsion ist gering: Eine Änderung am Assistenten berührt dieselbe Datei wie eine an der Migration. Das zeigt sich auch an der Testdatei: `demo-store.test.ts` hat 435 Zeilen und prüft alle sechs Bereiche.
 
-### 2.3 Frage 2: Was muss sich ändern, wenn ein Kanal hinzukommt? Und wenn ein Kanal ein anderes Format liefert?
-
-Analog zu Karteo („dritter Anbieter“, „Antwort als JSON“):
+### 2.3 Ein neuer Kanal oder ein anderes Format
 
 **Ein fünfter Kanal** (z. B. ein Stundenplan-System) erfordert Änderungen an zehn Stellen in acht Dateien:
 
@@ -124,9 +122,9 @@ Analog zu Karteo („dritter Anbieter“, „Antwort als JSON“):
 
 **Befund (OCP).** Der Store ist für neue Kanäle nicht offen: Die Liste der Kanäle steht an mehreren Stellen. TypeScript findet die meisten Stellen (fehlende Schlüssel in `Record<ServiceKey, …>`), aber nicht die Aufzählungen in `selectors.ts`.
 
-**Ein anderes Format** eines bestehenden Kanals (z. B. Moodle liefert JSON aus Webservices): Nur der Adapter ändert sich, er bildet auf `MoodleData` ab. Store und Fachlogik bleiben unverändert. Hier wirkt die Schnittstelle wie bei Karteo.
+**Ein anderes Format** eines bestehenden Kanals (z. B. Moodle liefert JSON aus Webservices): Nur der Adapter ändert sich, er bildet auf `MoodleData` ab. Store und Fachlogik bleiben unverändert.
 
-### 2.4 Frage 3: Wovon hängt die Fabrik ab? Lässt sie sich ohne Netz, Datenbank und Mailserver testen?
+### 2.4 Abhängigkeiten und Testbarkeit ohne Infrastruktur
 
 | Abhängigkeit                                                     | Art                                                  | testbar ohne Infrastruktur?                                                                                                             |
 | ---------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,9 +152,9 @@ Quelle: [`demo-store-soll.puml`](../diagramme/architektur/demo-store-soll.puml)
 
 Der Entwurf ändert kein Verhalten; die bestehenden Tests (`demo-store.test.ts`, `selectors.test.ts`, End-to-End) sichern einen Umbau ab. Er ist am 12.12.2026 umgesetzt, mit einer bewussten Abweichung bei der Zeit ([2.7](#27-umsetzung-am-12122026)).
 
-### 2.6 Karteo-Übung zum Vergleich
+### 2.6 Einordnung
 
-`KartenService` vereint Prompt, Anbieterwahl, Parsen, Speichern und Benachrichtigen (SRP), unterscheidet Anbieter per Fallunterscheidung (OCP) und erzeugt Verbindung und Mailer selbst (DIP, DI). Abhilfe: Schnittstelle Sprachmodell mit Adapter je Anbieter, Schnittstellen für Ablage und Benachrichtigung, Übergabe im Konstruktor, Nachbedingung des Parsers festlegen. Der Vergleich zeigt: StudiCompass hatte das DIP-Problem an der Datenherkunft bereits gelöst (ADR 0001), das SRP-Problem im Store in `v1.0.0` aber nicht.
+Das Problem der Dependency Inversion hatte StudiCompass an der Datenherkunft schon in Teil 1 gelöst ([ADR 0001](../adr/0001-service-interface-je-kanal.md)): Die Kanäle sind Interfaces und werden übergeben. Offen war in `v1.0.0` die Trennung der Verantwortungen im Store.
 
 ### 2.7 Umsetzung am 12.12.2026
 
@@ -191,7 +189,7 @@ Quelle: [`store-slices.puml`](../diagramme/architektur/store-slices.puml)
 
 ## 3 Architektur III: Einen ADR schreiben
 
-> Welche Entscheidung aus Teil 1 würde ein neues Teammitglied am ehesten infrage stellen? Schreiben Sie Titel und Kontext dazu.
+**Worum es geht.** Eine Entscheidung aus Teil 1, die ohne Begründung leicht infrage gestellt würde.
 
 ### 3.1 Antwort
 
@@ -206,14 +204,6 @@ Der vollständige ADR mit Entscheidung und Konsequenzen: [ADR 0002](../adr/0002-
 ### 3.2 Zweiter Kandidat
 
 **„Warum ist ‚jetzt‘ der 25.01.2027?“** Wer den Code zum ersten Mal liest, hält `DEMO_NOW` leicht für einen Rest aus der Entwicklung. Ausgearbeitet als [ADR 0003](../adr/0003-jetzt-nur-ueber-demo-now.md).
-
-### 3.3 Karteo-Übung zum Vergleich: ADR 6 „Sprachmodell eines Anbieters oder selbst betrieben?“
-
-- **Kontext:** Kartengenerierung braucht ein Sprachmodell. Änderbarkeit (Anbieter in höchstens zwei Personentagen tauschbar, ADR 3), Zuverlässigkeit (Lernen bleibt ohne Sprachmodell möglich), Performance (erste Karten nach höchstens 30 s), Sicherheit und Datenschutz (Skripte enthalten urheberrechtlich geschützte und teils personenbezogene Inhalte). Ergänzt: Kosten je Skript, Betriebsaufwand und Erfahrung im Team, Lizenz des Modells.
-- **Entscheidung:** Wir nutzen zum Start das Sprachmodell eines Anbieters mit Auftragsverarbeitung in der EU über die Schnittstelle aus ADR 3 und prüfen nach drei Monaten anhand von Kosten und Qualität am Referenzsatz, ob ein selbst betriebenes Modell trägt.
-- **Konsequenzen:** positiv: kein Betrieb von GPU-Servern, schneller Start, Qualität messbar; negativ: laufende Kosten je Skript, Abhängigkeit von Preisen und Verfügbarkeit, Skripte verlassen die Hochschule (Einwilligung nötig).
-
-Der Unterschied zu StudiCompass: Bei Karteo _ist_ das Sprachmodell der Kern des Nutzens, bei StudiCompass wäre es nur eine bequemere Eingabe, und die Kosten an Verlässlichkeit überwiegen.
 
 ---
 
