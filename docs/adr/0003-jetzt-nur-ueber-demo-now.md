@@ -6,7 +6,7 @@
 
 Fast alles, was StudiCompass zeigt, hängt vom aktuellen Zeitpunkt ab: das laufende Semester, ob eine Abmeldefrist noch läuft, wie viele Tage bis zur nächsten Frist bleiben, welche Mitteilungen neu sind, welches Semester als Soll gilt. Der Kernablauf der Präsentation braucht eine bestimmte Lage: Niklas ist im 3. Semester, die Abmeldefrist für Programmierung 2 läuft noch, die Prüfung liegt in der Zukunft.
 
-Die Beispieldaten sind auf einen Zeitpunkt hin erfunden. Mit der Systemzeit würde sich die Lage täglich verschieben: Fristen liefen ab, Semester wechselten, die Demo zeigte an jedem Tag etwas anderes. Tests mit der Systemzeit wären flaky (Qualität II: „Ursachen sind meist Zeit, Reihenfolge, Netz oder Zufall“) und müssten Zeit simulieren (QZ-5, QS-3).
+Die Beispieldaten sind auf einen Zeitpunkt hin erfunden. Mit der Systemzeit würde sich die Lage täglich verschieben: Fristen liefen ab, Semester wechselten, die Demo zeigte an jedem Tag etwas anderes. Tests mit der Systemzeit wären flaky (Qualität II) und müssten Zeit simulieren (QZ-5, QS-3).
 
 Die Hochschule liegt in Deutschland; Nutzende in anderen Zeitzonen oder Testläufe auf Servern in UTC sollen dieselben Daten und Uhrzeiten sehen.
 

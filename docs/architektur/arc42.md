@@ -2,7 +2,7 @@
 
 Studienleistung Software Engineering 2, Teil 2, **Teil 1: Architekturüberblick** mit Kontext, Bausteinen und einer Sicht. Gliederung nach [arc42](https://docs.arc42.org) (Starke/Hruschka), Diagramme im Stil des [C4-Modells](https://c4model.com) (Brown) als PlantUML. Gegenstand ist der Stand [`v1.0.0`](https://github.com/lucasstrubel/studicompass/tree/v1.0.0), also der Prototyp der Präsentation am 13.11.2026.
 
-**Für wen.** Wer neu am Projekt arbeitet (Mensch oder KI-Werkzeug), wer den Entwurf prüft und wer die Weiterentwicklung zu einem echten Betrieb bewertet. Was keiner dieser Leser braucht, steht nicht hier (Architektur III: „Dokumentiert wird für bestimmte Leser“). Konventionen für die tägliche Arbeit stehen in [CLAUDE.md](../../CLAUDE.md), technische Einzelheiten in [TECHNIK.md](../TECHNIK.md).
+**Für wen.** Wer neu am Projekt arbeitet (Mensch oder KI-Werkzeug), wer den Entwurf prüft und wer die Weiterentwicklung zu einem echten Betrieb bewertet. Was keiner dieser Leser braucht, steht nicht hier. Konventionen für die tägliche Arbeit stehen in [CLAUDE.md](../../CLAUDE.md), technische Einzelheiten in [TECHNIK.md](../TECHNIK.md).
 
 **Umfang.** Die geforderte „eine Sicht“ ist die [Laufzeitsicht des Folgen-Checks](#61-folgen-check-und-simulierte-abmeldung-die-geforderte-sicht). Darüber hinaus sind alle zwölf Abschnitte von arc42 ausgefüllt, mit dem Mindestumfang der arc42-Autoren als Kern: Qualitätsziele als Szenarien (1.2), Kontext (3), Lösungsstrategie (4), Bausteinsicht Ebene 1 (5.1), querschnittliche Konzepte (8).
 
@@ -207,7 +207,7 @@ Quelle: [`bausteine-ebene1.puml`](../diagramme/architektur/bausteine-ebene1.puml
 
 ### 5.2 Ebene 2: Whitebox domain
 
-Die Fachlogik ist der riskanteste und am häufigsten geänderte Baustein (drei Überarbeitungen der Regeln in Teil 1). Deshalb, und nur deshalb, wird er eine Ebene tiefer gezeigt (Architektur III: „Tiefer geht man nur bei Bausteinen, die riskant, ungewöhnlich oder häufig geändert sind“).
+Die Fachlogik ist der riskanteste und am häufigsten geänderte Baustein (drei Überarbeitungen der Regeln in Teil 1). Deshalb, und nur deshalb, wird er eine Ebene tiefer gezeigt (Architektur III).
 
 ![Bausteinsicht Ebene 2 domain](../diagramme/architektur/bausteine-ebene2-domain.svg)
 

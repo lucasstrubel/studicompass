@@ -1,6 +1,6 @@
 # Testkonzept StudiCompass
 
-Studienleistung Software Engineering 2, Teil 3: was auf welcher Stufe womit geprüft wird. Die Gliederung folgt der Vorlesung Qualität II (Gegenstand, Vorgehen, Risiken, Endekriterien, Umgebung und Testdaten). Abschnitt 2 ist die Übersicht als Tabelle nach dem Vorbild Karteo; alles danach begründet und vertieft sie.
+Studienleistung Software Engineering 2, Teil 3: was auf welcher Stufe womit geprüft wird. Die Gliederung folgt der Vorlesung Qualität II (Gegenstand, Vorgehen, Risiken, Endekriterien, Umgebung und Testdaten). Abschnitt 2 ist die Übersicht als Tabelle; alles danach begründet und vertieft sie.
 
 Stand: 12.12.2026, nach den Entscheidungen zu den Befunden (Branch `fix/sl-befunde`), Ausgangspunkt `v1.0.0`. Alle Zahlen sind gemessen, nicht geschätzt (Abschnitte 9.2 und 11).
 

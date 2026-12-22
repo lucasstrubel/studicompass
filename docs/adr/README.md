@@ -45,6 +45,6 @@ Vorlage: [0000-vorlage.md](0000-vorlage.md).
 ## Regeln
 
 - Nummern werden fortlaufend vergeben und nie neu vergeben.
-- Eine überholte Entscheidung wird nicht gelöscht, sondern als „abgelöst durch ADR n“ markiert; der neue ADR verweist mit „löst ab“ zurück.
+- Überholte ADRs bleiben erhalten und bekommen den Status „abgelöst durch ADR n“; der neue ADR verweist mit „löst ab“ zurück.
 - ADRs ändern sich über dieselben Pull Requests wie der Code. Eine Architekturentscheidung ohne ADR erfüllt die [Definition of Done](../definition-of-done.md) nicht (D9).
-- Entscheidungen, die Struktur, Qualitätseigenschaften, Abhängigkeiten, Schnittstellen oder Bauweise betreffen, bekommen einen ADR (Nygard 2011).
+- Einen ADR bekommt, was den Aufbau, ein Qualitätsziel oder eine Schnittstelle prägt und später schwer zu ändern ist (nach Nygard 2011).

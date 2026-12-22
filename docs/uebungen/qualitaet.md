@@ -1,6 +1,6 @@
 # Übungen zu den Qualitäts-Blöcken (Qualität I und II)
 
-Software Engineering 2, Teil 2, Prof. Dr. Kai Eckert. Antworten auf die Aufträge „Und dann Ihr eigenes Projekt“ für StudiCompass, jeweils mit einer kurzen Lösung der Karteo-Übung als Bezug. Die Ergebnisse sind als Tests im Code umgesetzt und fließen in das [Testkonzept](../testkonzept.md) ein.
+Software Engineering 2, Teil 2. Ergebnisse der Aufträge für das eigene Projekt, bezogen auf StudiCompass. Die Ergebnisse sind als Tests im Code umgesetzt und fließen in das [Testkonzept](../testkonzept.md) ein.
 
 Bearbeitung: Einzelarbeit.
 
@@ -14,27 +14,11 @@ Bearbeitung: Einzelarbeit.
 
 ## 1 Qualität I: Testfälle aus der Spezifikation
 
-> Wählen Sie eine Funktion aus Ihrem Projekt aus Teil 1, die Eingaben prüft. Welche Äquivalenzklassen hat sie? Steht irgendwo, was bei ungültigen Eingaben passieren soll?
-> (Qualität I, Folie 37)
+**Worum es geht.** Funktionen von StudiCompass, die Eingaben prüfen: ihre Äquivalenzklassen und Grenzwerte, und ob ihr Verhalten bei ungültigen Eingaben festgelegt ist.
 
-### 1.1 Bezug: Karteo `kartenLimit`
+### 1.1 Vorgehen
 
-`int kartenLimit(int seiten, Detailgrad grad)`: 1 bis 300 Seiten, sonst `IllegalArgumentException`, ebenso bei `grad == null`; Grundlimit 3 Karten je Seite für die ersten 20 Seiten, danach 1 Karte je Seite; `KNAPP` halbiert (abgerundet), `AUSFUEHRLICH` verdoppelt, höchstens 500.
-
-| Parameter | Klasse            | Werte und Grenzwerte              |
-| --------- | ----------------- | --------------------------------- |
-| `seiten`  | g1 gültig         | 1 bis 20: 1, 20                   |
-|           | g2 gültig         | 21 bis 300: 21, 300               |
-|           | u1 ungültig       | < 1: 0                            |
-|           | u2 ungültig       | > 300: 301                        |
-| `grad`    | g3, g4, g5 gültig | `KNAPP`, `NORMAL`, `AUSFUEHRLICH` |
-|           | u3 ungültig       | `null`                            |
-
-Minimale Testmenge: gültige Klassen kombinieren, ungültige einzeln. 1/`NORMAL` → 3; 20/`KNAPP` → 30; 21/`AUSFUEHRLICH` → 122; 300/`NORMAL` → 340; 0, 301 und `null` je mit Exception; dazu 210 und 211 mit `AUSFUEHRLICH` → 500 und 500.
-
-Die Grenzen, die nicht in den Eingaben stehen: Der Übergang von g1 zu g2 ist eine Grenze der **Berechnung** (ab Seite 21 gilt eine andere Regel), und die Obergrenze 500 betrifft die **Ausgabe** (210 Seiten ergeben genau 500, ab 211 greift die Begrenzung). Das Abrunden bei `KNAPP` prüft erst ein ungerades Grundlimit (21 Seiten: 61 / 2 = 30).
-
-Genau diese zwei Lehren tragen auch bei StudiCompass: Die wichtigsten Grenzen liegen in abgeleiteten Größen, und eine Testmenge ist erst minimal, wenn sie jede Grenze trifft.
+Gültige Klassen werden kombiniert, ungültige einzeln getestet, und jede Grenze wird mindestens einmal getroffen. Zwei Dinge sind bei StudiCompass wichtig: Die entscheidenden Grenzen liegen oft in abgeleiteten Größen wie dem Rückstand, nicht in einem einzelnen Parameter. Und erwartete Werte kommen aus StuPO oder Regeltext, nicht aus dem Code.
 
 ### 1.2 Auswahl der Funktionen
 
@@ -66,7 +50,7 @@ StudiCompass hat mehrere Funktionen, die Eingaben prüfen. Bearbeitet sind vier,
 
 Gültige Klassen hängen hier nicht von mehreren Parametern ab, die man kombinieren müsste; jede gültige Klasse ist ein eigener Testfall. Ungültige Klassen werden einzeln getestet, damit eine Prüfung nicht eine andere verdeckt.
 
-**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** In v1.0.0 nur im Code und im Kommentar über der Funktion („Requires a registered current-term exam; rejects unknown or already settled exams“). Die StuPO sagt nichts dazu, weil die Frage dort nicht entsteht. Die Tests für u1 bis u5 hielten deshalb das damalige Verhalten fest; ihr Orakel war der Code. Zwei Beobachtungen:
+**Ist das Verhalten bei ungültigen Eingaben festgelegt?** In v1.0.0 nur im Code und im Kommentar über der Funktion („Requires a registered current-term exam; rejects unknown or already settled exams“). Die StuPO sagt nichts dazu, weil die Frage dort nicht entsteht. Die Tests für u1 bis u5 hielten deshalb das damalige Verhalten fest; ihr Orakel war der Code. Zwei Beobachtungen:
 
 - u1, u2, u3 und u5 hatten dieselbe Meldung. Für u5 war sie irreführend: Die Prüfung ist angemeldet, nur ihr Modul fehlt (Befund T-5). In der App kann u5 nicht auftreten, weil die Beispieldaten konsistent sind (`data.test.ts`).
 - Die Zahl 3 in `attemptsBefore >= 3` stand auch als Parameter `maxAttempts` bei DR-8. Ein Parametertest verband zuerst beide Stellen (Befund A-1 aus der [Architektur-Übung](architektur.md)).
@@ -77,7 +61,7 @@ Gültige Klassen hängen hier nicht von mehreren Parametern ab, die man kombinie
 
 **Spezifikation.** DR-3 (eigene Rechenregel, „Beispiel“): „Bis 6 ECTS Rückstand im Plan, mehr als 6 und weniger als 24 knapp, ab 24 kritisch; verschobene Meilensteine sind kritisch.“ DR-7 (§ 24 Abs. 1): Prüfungen des Hauptstudiums nur, wenn höchstens drei Prüfungsleistungen der Vorprüfung fehlen; mehr als drei offene Grundlagenprüfungen machen den Status kritisch.
 
-**Eingabe.** `trafficLight(earned, target, milestoneShift = 0, openFoundation = 0)`. Die Regel spricht über den **Rückstand** `target − earned`, eine abgeleitete Größe. Wie bei Karteo liegt die wichtigste Grenze also nicht in einem Parameter.
+**Eingabe.** `trafficLight(earned, target, milestoneShift = 0, openFoundation = 0)`. Die Regel spricht über den **Rückstand** `target − earned`, eine abgeleitete Größe. Die wichtigste Grenze liegt also nicht in einem Parameter.
 
 | Größe            | Klasse     | Werte und Grenzwerte                                    | Erwartet                                                                |
 | ---------------- | ---------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -113,7 +97,7 @@ Die Klasse g1 steht nicht ausdrücklich in DR-3. „Bis 6 ECTS“ schließt aber
 
 Die Tests in `rules.boundaries.test.ts` decken diese Fälle ab, teils mit weiteren Repräsentanten (−30, 210). Zusätzlich prüfen zwei **Eigenschaften** jeden ganzzahligen Rückstand von 60 vor bis 210 hinter dem Plan: Mehr Rückstand ergibt nie einen besseren Status, und eine Verschiebung oder vier offene Prüfungen sind immer kritisch (Qualität II, eigenschaftsbasiertes Testen; der Bereich ist klein genug, um ihn vollständig statt zufällig zu prüfen). Das Soll in diesen Tests ist 210 ECTS, damit auch 210 ECTS Rückstand noch zu gültigen, nicht negativen ECTS führen; ein Grenztest prüft den kleinsten gültigen Fall 0 von 0 ECTS.
 
-**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** In v1.0.0 nicht. `trafficLight` prüfte nichts. NaN ergab „Knapp“, weil jeder Vergleich mit NaN falsch ist; negative ECTS wirkten wie ein großer Rückstand; eine negative Zahl offener Prüfungen wie null. Die Funktion bekommt ihre Werte nur aus `progress.ts` und `projection.ts`, die aus geprüften Daten rechnen, deshalb war das kein Fehler im Betrieb. Es war aber eine Lücke der Spezifikation: Ein Test für die ungültige Klasse hatte kein Orakel. Er stand deshalb als `it.todo` im Code (Befund T-3).
+**Ist das Verhalten bei ungültigen Eingaben festgelegt?** In v1.0.0 nicht. `trafficLight` prüfte nichts. NaN ergab „Knapp“, weil jeder Vergleich mit NaN falsch ist; negative ECTS wirkten wie ein großer Rückstand; eine negative Zahl offener Prüfungen wie null. Die Funktion bekommt ihre Werte nur aus `progress.ts` und `projection.ts`, die aus geprüften Daten rechnen, deshalb war das kein Fehler im Betrieb. Es war aber eine Lücke der Spezifikation: Ein Test für die ungültige Klasse hatte kein Orakel. Er stand deshalb als `it.todo` im Code (Befund T-3).
 
 **Entscheidung (12.12.2026, [ADR 0008](../adr/0008-ungueltige-eingaben-in-der-fachlogik.md)):** `trafficLight` weist ungültige Eingaben mit `RangeError` ab. Damit hat die ungültige Klasse ein Orakel und zerfällt in vier Klassen, je eine pro Bedingung, jede einzeln getestet:
 
@@ -142,7 +126,7 @@ Gültig bleiben ein negativer Rückstand (vor dem Plan, g1) und eine negative Ve
 
 Der Grenzwert liegt auf der Minute: „bis zum“ heißt einschließlich, deshalb ist eine Frist genau zum aktuellen Zeitpunkt noch offen (`deadline < DEMO_NOW` lehnt ab, nicht `<=`). Die Testfälle verändern nicht die Beispieldaten, sondern ersetzen den POS-Service im Test durch einen Stub, der die Frist je Fall setzt. Das ist nur möglich, weil der Store seine Services als Parameter bekommt ([ADR 0001](../adr/0001-service-interface-je-kanal.md)).
 
-**Steht irgendwo, was bei ungültigen Eingaben passieren soll?** Im Code: Rückgabe `false`, kein Snapshot. Die Oberfläche bietet die Abmeldung nur an, wenn sie möglich ist; der Rückgabewert schützt gegen Aufrufe aus veralteten Ansichten (etwa ein zweites Fenster). In v1.0.0 fehlte ein Kommentar am Interface `withdrawExam: (id: string) => boolean`, anders als bei `saveCourseLink` und `saveCoursework` (Befund T-6). Seit dem 12.12.2026 beschreibt ein Kommentar am Interface `DemoState` (`src/store/state.ts`) alle Fälle aus der Tabelle, auch die Grenze „eine Frist genau zu `DEMO_NOW` ist noch offen“; ebenso bei `confirmAttend` und `undo`.
+**Ist das Verhalten bei ungültigen Eingaben festgelegt?** Im Code: Rückgabe `false`, kein Snapshot. Die Oberfläche bietet die Abmeldung nur an, wenn sie möglich ist; der Rückgabewert schützt gegen Aufrufe aus veralteten Ansichten (etwa ein zweites Fenster). In v1.0.0 fehlte ein Kommentar am Interface `withdrawExam: (id: string) => boolean`, anders als bei `saveCourseLink` und `saveCoursework` (Befund T-6). Seit dem 12.12.2026 beschreibt ein Kommentar am Interface `DemoState` (`src/store/state.ts`) alle Fälle aus der Tabelle, auch die Grenze „eine Frist genau zu `DEMO_NOW` ist noch offen“; ebenso bei `confirmAttend` und `undo`.
 
 ### 1.6 `matchAssistant`: Frage einer Antwort zuordnen
 
@@ -164,21 +148,13 @@ Wiederholte Schlüsselwörter zählen einmal (u2'); sonst könnte ein einzelnes 
 
 ## 2 Qualität II: Generierte Tests prüfen
 
-> Nehmen Sie eine Anforderung aus Teil 1. Woher käme das erwartete Ergebnis eines Tests dazu? Stünde es im Code, in der Anforderung oder nirgends?
-> (Qualität II, Folie 17)
+**Worum es geht.** Wie viel vorhandene, auch generierte Tests beweisen, und woher ihre erwarteten Ergebnisse stammen.
 
-### 2.1 Bezug: Karteo, generierte Tests für `kartenLimit`
+### 2.1 Woran generierte Tests scheitern
 
-Sechs grüne Tests mit 100 % Zeilen- und Zweigüberdeckung, aber:
+Grüne Tests mit voller Überdeckung beweisen wenig, wenn ihre erwarteten Werte aus dem Code stammen. Dann bestätigen sie auch Fehler, und fehlende Klassen fallen nicht auf. Gegenprobe ist die Frage, welche Änderung am Code kein Test bemerkt.
 
-- **Abweichungen von der Spezifikation:** `seiten >= 300` weist das gültige 300 ab; `grad == null` wirft eine `NullPointerException` statt der `IllegalArgumentException`. Kein Test prüft 300 oder `null`.
-- **Fehlende Klassen:** Grenzwerte 1, 20, 21, 300; `AUSFUEHRLICH` mit geprüftem Wert (der Test prüft nur `> 0`); Ausgabegrenze 500; `null`.
-- **Unbemerkte Änderungen:** `Math.min(2 * grund, 600)` oder `2 * grund` ohne Obergrenze bleiben grün. `seiten < 20` statt `<= 20` ist äquivalent und von keinem Test zu finden.
-- **Bessere Tests:** `assertEquals(340, kartenLimit(300, NORMAL))` findet die erste Abweichung; `assertEquals(500, kartenLimit(211, AUSFUEHRLICH))` bemerkt beide Änderungen an der Obergrenze.
-
-Die Ursache: Die erwarteten Werte stammen aus dem Code, nicht aus der Spezifikation.
-
-### 2.2 Dieselbe Prüfung an StudiCompass
+### 2.2 Die Prüfung an StudiCompass
 
 Die bisherigen direkten Tests der Ampel (`rules.spec.ts`) sind gut gewählt: Sie treffen die Grenzen 6/7 und 23/24, die Verschiebung 1 und die offenen Prüfungen 3/4. Gemessen an der Tabelle in 1.4 fehlen aber:
 
@@ -189,18 +165,18 @@ Die bisherigen direkten Tests der Ampel (`rules.spec.ts`) sind gut gewählt: Sie
 | Verschiebung 0 und −1              | ein Fehler, der jeden Wert ungleich 0 als Verschiebung wertet, bleibt unbemerkt |
 | ungültige Eingabe                  | nicht testbar ohne Spezifikation (T-3); seit ADR 0008 getestet als u1–u4        |
 
-Die Überdeckung von `rules.ts` war trotzdem vollständig. Wie bei Karteo führen die Tests jede Zeile aus, prüfen aber nicht jede Klasse.
+Die Überdeckung von `rules.ts` war trotzdem vollständig. Die Tests führten jede Zeile aus, prüften aber nicht jede Klasse.
 
 ### 2.3 Zwei Änderungen, die alle bisherigen Tests überleben
 
-Wie in Aufgabe 3 der Karteo-Übung, aber nicht nur gedanklich: Die Mutanten wurden am 12.12.2026 in `src/domain/rules.ts` eingebaut und die Domain-Tests gestartet.
+Nicht nur gedanklich: Die Mutanten wurden am 12.12.2026 in `src/domain/rules.ts` eingebaut und die Domain-Tests gestartet.
 
 | Mutant | Änderung                                                  | Wirkung                                                            | 77 bisherige Domain-Tests | mit `rules.boundaries.test.ts` |
 | ------ | --------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------- | ------------------------------ |
 | A      | `milestoneShift > 0` → `milestoneShift !== 0`             | ein negativer Wert gilt als Verschiebung                           | alle grün: **überlebt**   | getötet (1 Test rot)           |
 | B      | `target - earned <= 6` → `Math.abs(target - earned) <= 6` | wer mehr als 6 ECTS vor dem Plan liegt, wird als „Knapp“ angezeigt | alle grün: **überlebt**   | getötet (2 Tests rot)          |
 
-Die zwei Tests, die das verhindern (Aufgabe 4), stehen in `rules.boundaries.test.ts`:
+Die zwei Tests, die das verhindern, stehen in `rules.boundaries.test.ts`:
 
 ```ts
 it("g1: being far ahead of plan never counts as tight (kills the mutant |target − earned| ≤ 6)", () => {
@@ -234,7 +210,7 @@ Die Spalte zeigt das Muster aus Qualität II: Wo das Erwartete nur im Code steht
 
 ### 2.5 Nicht deterministische Komponenten
 
-Karteo erzeugt Karten mit einem Sprachmodell und hat deshalb ein Orakelproblem. StudiCompass hat keines, und das ist eine Folge von Entscheidungen:
+Komponenten wie Sprachmodelle liefern nicht jedes Mal dasselbe Ergebnis und haben deshalb ein Orakelproblem. StudiCompass hat keines, und das ist eine Folge von Entscheidungen:
 
 - Der Assistent ist ein **Antwortkatalog** mit Schlüsselwort-Zuordnung, kein Sprachmodell ([ADR 0002](../adr/0002-assistent-als-antwortkatalog.md)). Gleiche Frage, gleiche Antwort.
 - „Jetzt“ ist fest (`DEMO_NOW`, [ADR 0003](../adr/0003-jetzt-nur-ueber-demo-now.md)); Fristen und Countdowns sind vorab bekannt.

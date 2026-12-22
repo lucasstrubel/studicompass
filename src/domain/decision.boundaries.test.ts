@@ -5,8 +5,8 @@ import { compareDecision, hasSpecialRuleImpact } from "./decision";
 import type { AcademicState, ExamRecord } from "./types";
 
 /**
- * compareDecision checks its input: equivalence classes of the exam (exercise Qualität I, „a function
- * from your project that checks its input“). Class names refer to docs/uebungen/qualitaet.md.
+ * compareDecision checks its input: equivalence classes of the exam.
+ * Class names refer to docs/uebungen/qualitaet.md.
  * Valid: g1 first attempt with withdrawal deadline, g2 retake without deadline, g3 last attempt.
  * Invalid: u1 unknown exam, u2 not registered, u3 other term, u4 attempts exhausted, u5 module missing.
  */

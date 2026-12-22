@@ -6,7 +6,7 @@
 
 Der Nutzen von StudiCompass steht und fällt mit der Richtigkeit der Berechnungen: erreichte ECTS, Status, Prognose bis zum Abschluss, Folgen einer Abmeldung. Diese Berechnungen legen Regeln der StuPO aus (QZ-1). Die Regeln haben sich in Teil 1 grundlegend geändert (von erfundenen zu echten Regeln) und ändern sich mit jeder neuen Fassung der Prüfungsordnung.
 
-Der Code entsteht überwiegend mit KI-Assistenz. Ob er stimmt, muss sich unabhängig vom erzeugten Code prüfen lassen, mit Testfällen, deren erwartete Ergebnisse aus der StuPO stammen (QZ-5; Prozesse III: „ein Kriterium, das nicht aus derselben Quelle stammt wie das Ergebnis“).
+Der Code entsteht überwiegend mit KI-Assistenz. Ob er stimmt, muss sich unabhängig vom erzeugten Code prüfen lassen, mit Testfällen, deren erwartete Ergebnisse aus der StuPO stammen (QZ-5; Prozesse III).
 
 Dieselben Berechnungen werden an mehreren Stellen gebraucht: Übersicht, Folgen-Check, Studienverlauf, Assistent, „Jetzt wichtig“. Sie müssen überall dasselbe Ergebnis liefern (QS-7).
 
@@ -59,4 +59,4 @@ Wir legen die gesamte Fachlogik als reine TypeScript-Funktionen in `src/domain` 
 - Code: [`src/domain/`](../../src/domain/), [`src/store/selectors.ts`](../../src/store/selectors.ts)
 - Tests: `src/domain/*.test.ts`, `src/domain/*.spec.ts`, `src/architecture.test.ts`
 - Dokumentation: [arc42, Abschnitte 4 und 5](../architektur/arc42.md), CLAUDE.md („Architektur“)
-- Vorlesung: Architektur I (Geheimnisprinzip, Kopplung und Kohäsion), Architektur II (Schichten, MVC: „Die Fachlogik hängt nicht von der Oberfläche ab“, Architekturregeln als Tests)
+- Vorlesung: Architektur I (Geheimnisprinzip, Kopplung und Kohäsion), Architektur II (Schichten, MVC, Architekturregeln als Tests)
