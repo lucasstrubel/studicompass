@@ -119,7 +119,9 @@ function Answer({
   const summary = entry.resolver === "progressSummary";
   return (
     <article className="min-w-0 space-y-3 text-body">
-      <p className="text-meta font-medium text-muted-foreground">KI-Antwort</p>
+      <p className="text-meta font-medium text-muted-foreground">
+        Vorbereitete Antwort
+      </p>
       <p>
         <AnswerText text={summary ? personal : entry.shortAnswer} />
       </p>
@@ -202,7 +204,9 @@ function FallbackAnswer({
 }) {
   return (
     <article className="min-w-0 space-y-3 text-body">
-      <p className="text-meta font-medium text-muted-foreground">KI-Antwort</p>
+      <p className="text-meta font-medium text-muted-foreground">
+        {answer ? "Vorbereitete Antwort" : "Keine passende Antwort"}
+      </p>
       {answer ? (
         <>
           <p>{answer}</p>

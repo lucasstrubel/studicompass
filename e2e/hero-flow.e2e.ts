@@ -149,6 +149,6 @@ test("stays on its own origin, also with the chat loaded", async ({ page }) => {
     .getByRole("textbox", { name: "Deine Frage" })
     .fill("Wann wird Programmierung 2 angeboten?");
   await chat.getByRole("button", { name: "Frage stellen" }).click();
-  await expect(chat.getByRole("article")).toContainText("KI-Antwort");
+  await expect(chat.getByRole("article")).toContainText("Vorbereitete Antwort");
   expect(foreign).toEqual([]);
 });

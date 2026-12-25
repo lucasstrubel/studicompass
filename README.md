@@ -44,8 +44,8 @@ Dazu kommen der Studienverlauf mit Was-wäre-wenn (auch per Drag & Drop), Friste
 
 ## Wer was gemacht hat
 
-- **Nutzerforschung, Konzept und Teamtest** sind in einer Vierergruppe entstanden.
-- **Dieses Repository** führt Lucas Strubel. Die ausführliche Dokumentation zum zweiten Teil der Vorlesung (Architektur, Testkonzept, Sicherheit, Übungen) ist Einzelarbeit.
+- **Ideenfindung und Interviews** waren Arbeit einer Vierergruppe.
+- **Alles Weitere** hat Lucas Strubel gemacht, von der Ausarbeitung und Gestaltung des Prototyps über die Umsetzung bis zu Tests und Dokumentation.
 - **Den Code hat überwiegend Claude Code geschrieben.** Konzept, Entscheidungen und Abnahme lagen beim Menschen. Die Vorgaben dafür stehen offen in [CLAUDE.md](CLAUDE.md), die Prüfkriterien in der [Definition of Done](docs/definition-of-done.md).
 
 ## Was echt ist und was nicht
@@ -63,7 +63,7 @@ Es gibt kein Backend, keine Anmeldung und keine Requests an fremde Server. Eigen
 
 Vite · React · TypeScript (strict) · React Router · Tailwind CSS · shadcn/ui · Zustand · Recharts · Vitest und Testing Library · Playwright · Deployment auf Vercel.
 
-Die Fachlogik liegt als reines TypeScript in `src/domain/`. Die Oberfläche liest nur über Store-Selektoren; jeder Kanal hat ein eigenes Service-Interface mit Mock. Ein Architekturtest prüft diese Abhängigkeiten bei jedem Lauf. 600 Unit- und Integrationstests decken 99 % der Anweisungen in der Fachlogik ab (Stand 25.12.2026), dazu kommen Systemtests des Kernablaufs in Chrome, auch nur per Tastatur, und ein Mutationstest der Fachlogik. Mehr dazu in der [technischen Dokumentation](docs/TECHNIK.md).
+Die Fachlogik liegt als reines TypeScript in `src/domain/`. Die Oberfläche liest nur über Store-Selektoren; jeder Kanal hat ein eigenes Service-Interface mit Mock. Ein Architekturtest prüft diese Abhängigkeiten bei jedem Lauf. 602 Unit- und Integrationstests decken 99 % der Anweisungen in der Fachlogik ab (Stand 25.12.2026), dazu kommen Systemtests des Kernablaufs in Chrome, auch nur per Tastatur, und ein Mutationstest der Fachlogik. Mehr dazu in der [technischen Dokumentation](docs/TECHNIK.md).
 
 ### Starten
 
@@ -128,7 +128,7 @@ StudiCompass is a clickable web prototype for students at TH Mannheim, a German 
 - **Problem:** Niklas withdraws from one exam the evening before the deadline. No system tells him that this blocks a required project that only runs in summer, which delays his graduation by a semester.
 - **Solution:** a side-by-side comparison of taking the exam and withdrawing, calculated from the real examination regulations, with the source shown for every rule. A few thresholds are our own and labelled as examples (“Beispiel”).
 - **Real and simulated:** the regulations and modules are real. All student data is invented, and the university systems and the withdrawal are simulated. The assistant uses prepared answers, not a language model.
-- **Contributions:** user research, concept and team testing were done by a group of four. Lucas Strubel maintains this repository. Most of the code was written with Claude Code; people made the design decisions and approved the results.
+- **Contributions:** ideation and interviews were done by a group of four. Lucas Strubel did the rest, from the design and implementation of the prototype to tests and documentation. Most of the code was written by Claude Code; the design decisions and the approval of the results were human.
 - **Limits:** only the project team has tested it. A usability test with outside students was prepared but not carried out.
 - **Stack:** React, TypeScript, Vite, Tailwind CSS, Zustand, Vitest and Playwright, with no backend.
 
