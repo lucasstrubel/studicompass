@@ -261,6 +261,28 @@ describe("projectPlan: what a plan records", () => {
     ).toEqual([]);
   });
 
+  it.each([
+    ["m-up", "projectTerm", "projectShift"],
+    ["m-ps", "internshipTerm", "internshipShift"],
+  ] as const)(
+    "%s passed ahead of the curriculum stays in its term, although the foundation phase is still open",
+    (moduleId, term, shift) => {
+      const state = academicFixture();
+      const early: Term = { season: "SS", year: 2026 };
+      state.exams.push({
+        id: `e-${moduleId}-early`,
+        moduleId,
+        term: early,
+        status: "passed",
+        grade: 2,
+        attempt: 1,
+      });
+      const plan = projectPlan(state);
+      expect(plan[term]).toEqual(early);
+      expect(plan[shift]).toBe(0);
+    },
+  );
+
   it("DR-8 (boundary): the last attempt blocks nothing until it is used; moving it uses none", () => {
     expect(projectPlan(lastAttemptOfBwl2()).status).toBe("projected");
     expect(
