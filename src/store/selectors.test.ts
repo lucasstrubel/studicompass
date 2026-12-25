@@ -2,18 +2,21 @@ import { describe, expect, it } from "vitest";
 import { createMockServices } from "@/services/mock";
 import { createDemoStore } from "./demo-store";
 import {
-  selectAcademicState,
-  selectBasePlan,
-  selectCurrentExams,
-  selectImportantDecisions,
-  selectAdmission,
   selectAgenda,
   selectNextDeadline,
   selectOverviewDeadline,
-  selectUndoableExamId,
   selectDeadlines,
-  selectInbox,
-  selectNotifications,
+} from "./deadline-selectors";
+import {
+  selectImportantDecisions,
+  selectUndoableExamId,
+} from "./decision-selectors";
+import { selectInbox } from "./inbox-selectors";
+import { selectCurrentExams, selectAdmission } from "./module-selectors";
+import { selectNotifications } from "./notification-selectors";
+import {
+  selectAcademicState,
+  selectBasePlan,
   selectPlan,
   selectProgress,
 } from "./selectors";

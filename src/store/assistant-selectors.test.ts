@@ -2,7 +2,8 @@ import { expect, it } from "vitest";
 import { createDemoStore } from "./demo-store";
 import { createMockServices } from "@/services/mock";
 import { selectAssistantPersonal } from "./assistant-selectors";
-import { selectActionableDeadlines, selectNotifications } from "./selectors";
+import { selectActionableDeadlines } from "./deadline-selectors";
+import { selectNotifications } from "./notification-selectors";
 
 it("P4-01: Resolver berücksichtigen Abmeldung und Rückgängig, aber keine Was-wäre-wenn-Daten", async () => {
   const store = createDemoStore(createMockServices({ latencyMs: 0 }));

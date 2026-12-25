@@ -11,12 +11,10 @@ import { createMockServices } from "@/services/mock";
 import { SERVICE_KEYS } from "@/services/types";
 import { createDemoStore } from "./demo-store";
 import { ASSISTANT_DELAY_MS } from "./slices/assistant";
-import {
-  selectAcademicState,
-  selectDeadlines,
-  selectInbox,
-  selectNotifications,
-} from "./selectors";
+import { selectDeadlines } from "./deadline-selectors";
+import { selectInbox } from "./inbox-selectors";
+import { selectNotifications } from "./notification-selectors";
+import { selectAcademicState } from "./selectors";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -6,7 +6,8 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { Button } from "@/components/ui/button";
 import { DEMO_NOW } from "@/config/demo";
 import { formatRelativeDay, formatTime } from "@/lib/format";
-import { selectImportantDecisions, selectRulesById } from "@/store/selectors";
+import { selectImportantDecisions } from "@/store/decision-selectors";
+import { selectRulesById } from "@/store/selectors";
 import { useDemoStore } from "@/composition";
 
 /**

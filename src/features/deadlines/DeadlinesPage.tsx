@@ -8,11 +8,8 @@ import { SegmentedButton, SegmentedGroup } from "@/components/common/Segmented";
 import { ChannelStatus } from "@/components/common/ChannelStatus";
 import { EmptyState } from "@/components/common/EmptyState";
 import { useDemoStore } from "@/composition";
-import {
-  selectAcademicState,
-  selectAgenda,
-  selectRulesById,
-} from "@/store/selectors";
+import { selectAgenda } from "@/store/deadline-selectors";
+import { selectAcademicState, selectRulesById } from "@/store/selectors";
 import { DEMO_NOW } from "@/config/demo";
 import type { PersonalDeadline } from "@/domain/types";
 import { downloadDeadlines } from "@/lib/ics";

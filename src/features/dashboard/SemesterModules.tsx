@@ -13,9 +13,9 @@ import { formatDateTime } from "@/lib/format";
 import {
   selectAdmission,
   selectCurrentExams,
-  selectRulesById,
   type CurrentExam,
-} from "@/store/selectors";
+} from "@/store/module-selectors";
+import { selectRulesById } from "@/store/selectors";
 import { useDemoStore } from "@/composition";
 import { moduleArt, moduleToneStyle } from "./module-art";
 import { ModuleIllustration } from "./ModuleIllustration";

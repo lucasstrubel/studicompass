@@ -4,7 +4,7 @@ import { DATA_VERSION, DEMO_STORAGE_KEY } from "@/config/demo";
 import { deadlinesToIcs } from "@/lib/ics";
 import { createMockServices } from "@/services/mock";
 import { createDemoStore } from "./demo-store";
-import { selectAgenda } from "./selectors";
+import { selectAgenda } from "./deadline-selectors";
 
 /**
  * An edited own date must reach the calendar as newer than the version imported before. The oracle is

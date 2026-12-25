@@ -35,13 +35,13 @@ import type { Consequence, ExamRecord, Module, Rule } from "@/domain/types";
 import { format } from "@/domain/terms";
 import { formatDate, formatShortDateTime } from "@/lib/format";
 import {
-  selectAdmission,
   selectDecision,
-  selectInbox,
-  selectRulesById,
   selectUndoableExamId,
   type DecisionView,
-} from "@/store/selectors";
+} from "@/store/decision-selectors";
+import { selectInbox } from "@/store/inbox-selectors";
+import { selectAdmission } from "@/store/module-selectors";
+import { selectRulesById } from "@/store/selectors";
 import { demoStore, useDemoStore } from "@/composition";
 import { ComparisonTable } from "./ComparisonTable";
 import { focusMainContent } from "@/lib/focus";

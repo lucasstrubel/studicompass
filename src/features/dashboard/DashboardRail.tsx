@@ -10,11 +10,9 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { ResourceBoundary } from "@/components/common/ResourceBoundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate, formatDateTime } from "@/lib/format";
-import {
-  selectInbox,
-  selectOverviewDeadline,
-  selectRulesById,
-} from "@/store/selectors";
+import { selectOverviewDeadline } from "@/store/deadline-selectors";
+import { selectInbox } from "@/store/inbox-selectors";
+import { selectRulesById } from "@/store/selectors";
 import { useDemoStore } from "@/composition";
 import { cn } from "@/lib/utils";
 import { CHANNELS } from "@/domain/channels";

@@ -2,7 +2,8 @@ import { Undo2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { focusMainContent } from "@/lib/focus";
-import { selectCurrentExams, selectUndoableExamId } from "@/store/selectors";
+import { selectUndoableExamId } from "@/store/decision-selectors";
+import { selectCurrentExams } from "@/store/module-selectors";
 import { useDemoStore } from "@/composition";
 import { DemoBadge } from "./DemoBadge";
 

@@ -11,7 +11,8 @@ import {
 import { DEMO_NOW } from "@/config/demo";
 import type { PersonalDeadline, PersonalDeadlineKind } from "@/domain/types";
 import { DEMO_DAY } from "@/lib/demo-day";
-import { PERSONAL_KIND_LABELS, selectAcademicState } from "@/store/selectors";
+import { PERSONAL_KIND_LABELS } from "@/store/deadline-selectors";
+import { selectAcademicState } from "@/store/selectors";
 import { useDemoStore } from "@/composition";
 import {
   fromDueAt,
