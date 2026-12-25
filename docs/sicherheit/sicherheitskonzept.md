@@ -295,9 +295,9 @@ Für einen echten Betrieb gälten die Grundsätze der DSGVO (Art. 5), allen vora
 - Kein Schutz auf einem kompromittierten Gerät.
 - Keine Freigabe für echte Daten. Vorher wären mindestens zu klären: die Fragen an die Hochschule in [ADR 0010](../adr/0010-moodle-schluessel.md), Datenschutz, eine Anmeldung über die Hochschule und ein eigenes Bedrohungsmodell je Kanal.
 
-**Offene Entscheidungen** (Einstellungen des Repositorys, nicht im Code zu lösen):
+**Entscheidungen zum Repository** (Einstellungen des Repositorys, nicht im Code zu lösen):
 
-| Punkt                                 | Stand                                                                          | Empfehlung                                                                                                                     |
-| ------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Schutz von `main` (S-7)               | nicht geschützt. „Nie direkt auf `main`“ ist eine Vereinbarung, kein Hindernis | Regel auf GitHub: Pull Request nötig, Prüfungen `check`, `e2e`, `secrets` und `dependencies` müssen grün sein, kein Force-Push |
-| selbsttätige Updates durch Dependabot | nur Alerts. Sicherheits-Updates und Versions-Updates sind aus                  | Sicherheits-Updates einschalten; Versions-Updates höchstens für Actions, weil deren feste Commits sonst veralten               |
+| Punkt                                 | Stand                                                                                                                  | Empfehlung                                                                                                                                                  |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schutz von `main` (S-7)               | nicht geschützt. „Nie direkt auf `main`“ ist eine Vereinbarung, kein Hindernis. Entscheidung vom 25.12.2026: bleibt so | Bei einer Weiterentwicklung: Regel auf GitHub, Pull Request nötig, Prüfungen `check`, `e2e`, `secrets` und `dependencies` müssen grün sein, kein Force-Push |
+| selbsttätige Updates durch Dependabot | nur Alerts. Sicherheits-Updates und Versions-Updates sind aus                                                          | Sicherheits-Updates einschalten; Versions-Updates höchstens für Actions, weil deren feste Commits sonst veralten                                            |
