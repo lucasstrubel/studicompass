@@ -23,7 +23,7 @@ group #FFFFFF Adresse frei wählbar (Adapter in archive/v1.1.0)
   A -> M : liest Kurse, Noten und Nachrichten, lädt Dateien hoch,\nalles im Namen der Person, bis der Schlüssel zurückgesetzt wird oder abläuft
 end
 
-group #FFFFFF Adresse fest im Code (ADR 0010, vorgeschlagen)
+group #FFFFFF Adresse fest im Code (ADR 0010, abgelehnt)
   A -> P : dieselbe Nachricht
   P -> S : öffnet „Mit Moodle verbinden“
   S --> P : zeigt die feste Adresse, kein Eingabefeld dafür

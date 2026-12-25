@@ -1,6 +1,6 @@
 # ADR 0001: Ein Service-Interface je Kanal, Mocks mit Latenz und Fehler
 
-**Status:** angenommen (25.10.2026, Konzeptstand [`m0`](https://github.com/lucasstrubel/studicompass/tree/m0); umgesetzt 27.10.2026, [`m2`](https://github.com/lucasstrubel/studicompass/tree/m2)). Nachträglich dokumentiert am 12.12.2026, am 22.12.2026 nach dem Moodle-Versuch überprüft: Die Entscheidung gilt weiter, für den Verbindungsaufbau echter Kanäle reicht sie nicht. Diese Lücke behandelt [ADR 0011](0011-verbindungsaufbau-je-kanal.md) (vorgeschlagen).
+**Status:** angenommen (25.10.2026, Konzeptstand [`m0`](https://github.com/lucasstrubel/studicompass/tree/m0); umgesetzt 27.10.2026, [`m2`](https://github.com/lucasstrubel/studicompass/tree/m2)). Nachträglich dokumentiert am 12.12.2026, am 22.12.2026 nach dem Moodle-Versuch überprüft: Die Entscheidung gilt weiter, für den Verbindungsaufbau echter Kanäle reicht sie nicht. Diese Lücke behandelt [ADR 0011](0011-verbindungsaufbau-je-kanal.md) (abgelehnt am 25.12.2026, weil kein echter Kanal angebunden wird).
 
 Studienleistung Software Engineering 2, Teil 2, **Teil 2: ADR zu einer echten Entscheidung.**
 
