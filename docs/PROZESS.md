@@ -1,6 +1,6 @@
 # Wie StudiCompass entstanden ist
 
-StudiCompass ist im Wintersemester 2026/27 im Modul Software Engineering 2 an der TH Mannheim entstanden, als Projekt einer Vierergruppe. Ideenfindung, Interviews und der Teamtest waren Gruppenarbeit, alles Weitere hat Lucas Strubel gemacht. Diese Seite zeichnet den Weg nach: von der Frage, was Studierenden bei der Organisation ihres Studiums fehlt, bis zum klickbaren Prototyp und seinen Überarbeitungen.
+StudiCompass ist im Wintersemester 2026/27 im Modul Software Engineering 2 an der TH Mannheim entstanden, als Projekt einer Vierergruppe. Ideenfindung, Interviews, Umfrage, Persona, Konzept und der Teamtest waren Gruppenarbeit, alles Weitere hat Lucas Strubel gemacht. Diese Seite zeichnet den Weg nach: von der Frage, was Studierenden bei der Organisation ihres Studiums fehlt, bis zum klickbaren Prototyp und seinen Überarbeitungen.
 
 Der Aufbau folgt dem Double Diamond: Entdecken, Definieren, Lösen, Prototyping. Jede Phase beantwortet dieselben vier Punkte: die Frage, die Methode, das Ergebnis und die Entscheidung, die daraus folgte.
 
