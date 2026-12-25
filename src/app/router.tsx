@@ -7,16 +7,53 @@ import { OverviewEntry } from "@/features/onboarding/OverviewEntry";
 import { DashboardRail } from "@/features/dashboard/DashboardRail";
 import { OverviewTop } from "@/features/dashboard/OverviewTop";
 import { DecisionPage } from "@/features/decision/DecisionPage";
-import { PlannerRoute, PlannerRouteError } from "@/app/PlannerRoute";
+import { lazyPage } from "@/app/lazy-page";
 import { OnboardingPage } from "@/features/onboarding/OnboardingPage";
 import { AssistantPage } from "@/features/assistant/AssistantPage";
-import { InboxPage } from "@/features/inbox/InboxPage";
-import { ModulesPage } from "@/features/modules/ModulesPage";
-import { DeadlinesPage } from "@/features/deadlines/DeadlinesPage";
-import { SettingsPage } from "@/features/settings/SettingsPage";
-import { OfficesPage } from "@/features/offices/OfficesPage";
 
 type PageRoute = RouteObject & { handle: RouteHandle };
+
+// The overview, the Folgen-Check and the onboarding stay in the main bundle: the core flow starts at once.
+// Every other page loads on its first visit.
+const plannerPage = lazyPage(
+  () =>
+    import("@/features/planner/PlannerPage").then(
+      (module) => module.PlannerPage,
+    ),
+  { title: "Studienverlauf", ownHeader: true },
+);
+const modulesPage = lazyPage(
+  () =>
+    import("@/features/modules/ModulesPage").then(
+      (module) => module.ModulesPage,
+    ),
+  { title: "Module & Noten", plural: true },
+);
+const inboxPage = lazyPage(
+  () => import("@/features/inbox/InboxPage").then((module) => module.InboxPage),
+  { title: "Postfach" },
+);
+const deadlinesPage = lazyPage(
+  () =>
+    import("@/features/deadlines/DeadlinesPage").then(
+      (module) => module.DeadlinesPage,
+    ),
+  { title: "Fristen", plural: true },
+);
+const officesPage = lazyPage(
+  () =>
+    import("@/features/offices/OfficesPage").then(
+      (module) => module.OfficesPage,
+    ),
+  { title: "Anlaufstellen", plural: true },
+);
+const settingsPage = lazyPage(
+  () =>
+    import("@/features/settings/SettingsPage").then(
+      (module) => module.SettingsPage,
+    ),
+  { title: "Einstellungen", plural: true },
+);
 
 /** Pages inside the app shell. */
 const shellRoutes: PageRoute[] = [
@@ -32,30 +69,29 @@ const shellRoutes: PageRoute[] = [
   },
   {
     path: "verlauf",
-    Component: PlannerRoute,
-    ErrorBoundary: PlannerRouteError,
+    ...plannerPage,
     handle: { title: "Studienverlauf", ownHeader: true },
   },
   {
     path: "module",
-    Component: ModulesPage,
+    ...modulesPage,
     handle: { title: "Module & Noten" },
   },
   {
     path: "module/:moduleId",
-    Component: ModulesPage,
+    ...modulesPage,
     handle: { title: "Module & Noten" },
   },
-  { path: "postfach", Component: InboxPage, handle: { title: "Postfach" } },
+  { path: "postfach", ...inboxPage, handle: { title: "Postfach" } },
   {
     path: "assistent",
     Component: AssistantPage,
     handle: { title: "Assistent" },
   },
-  { path: "fristen", Component: DeadlinesPage, handle: { title: "Fristen" } },
+  { path: "fristen", ...deadlinesPage, handle: { title: "Fristen" } },
   {
     path: "anlaufstellen",
-    Component: OfficesPage,
+    ...officesPage,
     handle: { title: "Anlaufstellen" },
   },
   {
@@ -65,7 +101,7 @@ const shellRoutes: PageRoute[] = [
   },
   {
     path: "einstellungen",
-    Component: SettingsPage,
+    ...settingsPage,
     handle: { title: "Einstellungen" },
   },
   {
