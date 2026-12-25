@@ -34,7 +34,7 @@ npm run docs:pdf       # jedes Markdown-Dokument unter docs/ als PDF daneben abl
 ## Ordnerstruktur
 ```
 src/
-  app/          App.tsx, router.tsx, providers.tsx (Motion, Toaster, Tooltip)
+  app/          App.tsx, router.tsx, lazy-page.tsx (Seiten als eigene Chunks), providers.tsx (Motion, Toaster, Tooltip)
   features/     je Bereich Seite + Teilkomponenten:
                 dashboard/ planner/ modules/ decision/ assistant/ inbox/ deadlines/ settings/ onboarding/
                 dev-ui/ (Entwickler-Route /_ui, nur im Dev-Build)
@@ -43,13 +43,14 @@ src/
     layout/     AppShell, NavigationMenu, Topbar, RightRail
     common/     StatusBadge, ChannelBadge, Countdown, EctsProgress, ConsequenceItem,
                 CitationList, DemoBadge, EmptyState, ErrorState, PageHeader, BrandMark, CourseDot, Segmented
-  domain/       reines TypeScript: types, channels, terms, progress, rules, load, projection, decision, withdrawal, grades,
+  domain/       reines TypeScript: types, channels, terms, progress, rules, load, projection
+                (Teilberechnungen: plan-placement, plan-milestones, plan-consequences, plan-terms), decision, withdrawal, grades,
                 assistant-matching (+ Tests daneben)
   services/     Interfaces je Kanal und Regelwerk; mock/ mit Latenz und optionalem Fehler
   data/         Dummy-Daten
   composition.ts  setzt Store und Mocks zusammen (`demoStore`, `useDemoStore`); einzige Datei, die services/mock importiert
   store/        demo-store.ts (setzt die Slices zusammen), slices/, state.ts (DemoState), persistence.ts,
-                validation.ts, Selektoren
+                validation.ts, Selektoren je Bereich (selectors.ts = Studienstand und Prognose, sonst *-selectors.ts)
   config/       demo.ts (APP_NAME, DEMO_NOW, LATENCY_MS, FLAGS)
   lib/          cn, Formatierung (Datum, Countdown, ECTS, Noten), ics
   styles/       globals.css (Tailwind, Design-Tokens)
@@ -71,6 +72,7 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 - `src/architecture.test.ts` prüft diese Richtungen, die `DEMO_NOW`-Regel, dass die UI aus `src/services` nur Typen importiert, und dass es keine Importzyklen gibt (auch nicht über Typ-Importe); bekannte Ausnahmen nur über `KNOWN_VIOLATIONS`, die Liste darf nur schrumpfen (derzeit leer). Er verbietet außerdem, Text zu Markup oder Code zu machen (`dangerouslySetInnerHTML`, `innerHTML`, `eval`; Ausnahme nur `components/ui/chart.tsx`), und Netzwerkaufrufe. Neue Regeln oder Rechnungen bekommen Tests aus Äquivalenzklassen und Grenzwerten mit Orakel aus StuPO oder Regeltext (`docs/testkonzept.md`).
 - UI importiert **nie** direkt aus `src/data`; Daten kommen über Services in den Store.
 - Zahlen einer Regel (Schwellen, Höchstwerte) stehen einmal als Konstante in `src/domain` (`TRAFFIC_LIGHT_RULE`, `FOUNDATION_RULE`, `ATTEMPT_RULE`, `LOAD_RULE`); `src/data/rules.ts` bildet Parameter und Text daraus (ADR 0007). Ungültige Eingaben weist die Fachlogik mit `RangeError` und deutscher Meldung ab (ADR 0008).
+- Übersicht, Folgen-Check, Onboarding und die Assistent-Seite liegen im Haupt-Bundle; jede andere Seite lädt über `lazyPage()` (`src/app/lazy-page.tsx`) beim ersten Öffnen.
 - Die Kanalliste ist `CHANNELS` in `src/domain/channels.ts`; Service-Schlüssel, leere Ressourcen und Kanalaufzählungen leiten sich daraus ab.
 - Jeder Kanal (POS, Moodle, Mail, Website) und das Regelwerk haben ein eigenes Service-Interface. Der Store bekommt die Services übergeben und kennt keine Voreinstellung; die Auswahl trifft nur `src/composition.ts` (ADR 0001). Mocks simulieren Latenz und optional Fehler (`FLAGS.simulateErrors`).
 - Ob eine Abmeldung noch möglich ist, entscheidet nur `canWithdraw(exam, now)` in `src/domain/withdrawal.ts`.
@@ -85,7 +87,7 @@ Abhängigkeiten nur in diese Richtung: UI → Store/Selektoren → Domain; Store
 
 ## UI und Inhalte
 - Topnavigation und helles Menü-Panel unter dem Hamburger statt permanenter Sidebar und mobiler Tab-Leiste; ab 1280 px stehen alle Bereiche in der Topbar (Übersicht, Studienverlauf, Fristen, Assistent, Postfach, Module & Noten), den Hamburger gibt es nur darunter. Anlaufstellen hat keinen eigenen Eintrag in der Navigation; der Weg führt über den Assistenten und das Profilmenü. Assistent-Button mit Sprechblase und Fenster unten rechts.
-- Die Übersicht liest alle Werte über Store-Selektoren (`src/store/selectors.ts`); Lade- und Fehlerzustände je Kanal über `ResourceBoundary`.
+- Die Übersicht liest alle Werte über Store-Selektoren (`src/store/*selectors.ts`, je Bereich eine Datei); Lade- und Fehlerzustände je Kanal über `ResourceBoundary`.
 - UI auf Deutsch mit Du-Ansprache; Code, Bezeichner und Commits auf Englisch; README auf Deutsch. **Quelle** (Beleg) ≠ **Kanal** (Herkunftssystem).
 - Farben **nur über Tokens** aus `src/styles/globals.css`. Keine Hex-Werte in Komponenten.
 - Identität „Kurs“: Graphit und Mandarine. Mandarine (`--accent`) ist Markenfarbe, **nie** Statusfarbe und nie Text auf hellem Grund (dort `--accent-strong`). Text auf Mandarine-Flächen in `--accent-foreground` (Graphit). Neutrale Hover- und Auswahlflächen (Menüs, Listen) sind `bg-muted`, nicht `bg-accent`. Bringt eine neue shadcn-Komponente `bg-accent` als Hover mit, beim Hinzufügen umstellen.

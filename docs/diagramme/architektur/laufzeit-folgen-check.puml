@@ -6,7 +6,7 @@ autonumber "<b>0."
 actor "Studierende" as user
 participant "Übersicht\n(DashboardPage,\nImportantCard)" as dash
 participant "Folgen-Check\n(DecisionPage,\nComparisonTable)" as page
-participant "Selektoren\n(selectors.ts)" as sel
+participant "Selektoren\n(decision-selectors.ts)" as sel
 participant "Fachlogik\n(decision.ts,\nprojection.ts)" as domain
 participant "Store\n(slices/simulation.ts)" as store
 database "localStorage" as ls

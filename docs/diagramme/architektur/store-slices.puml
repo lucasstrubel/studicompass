@@ -48,7 +48,7 @@ package "src/store" {
     Grenzen, validTitle(), validDueAt()
     validJobHours()
   }
-  class "selectors.ts, assistant-selectors.ts,\ninbox-selectors.ts, module-selectors.ts" as Selectors
+  class "selectors.ts (Studienstand, Prognose)\n*-selectors.ts je Bereich: deadline, decision,\nnotification, timeline, inbox, module, assistant" as Selectors
 }
 
 interface "Services\n(services/types.ts)" as Services
