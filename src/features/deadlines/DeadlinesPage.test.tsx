@@ -167,3 +167,58 @@ it("P5-13: legt einen eigenen Termin an, prüft das Datum und löscht ihn mit R�
   await user.click(await screen.findByRole("button", { name: "Rückgängig" }));
   expect(demoStore.getState().personalDeadlines).toHaveLength(1);
 });
+
+it.each(["/", "/?ansicht=kalender"])(
+  "nennt bei Abmeldefristen neben POS die StuPO, bei anderen Fristen nur den Kanal (%s)",
+  async (path) => {
+    vi.useFakeTimers();
+    const ready = demoStore.getState().resetDemo();
+    await vi.advanceTimersByTimeAsync(LATENCY_MS);
+    await ready;
+    vi.useRealTimers();
+    render(
+      <RouterProvider
+        router={createMemoryRouter([{ path: "/", Component: DeadlinesPage }], {
+          initialEntries: [path],
+        })}
+      />,
+    );
+    const row = (name: string) =>
+      screen.getByRole("heading", { name }).closest("li");
+    if (path !== "/")
+      await userEvent.click(
+        screen.getByRole("button", { name: /Di, 26.01.2027/ }),
+      );
+    expect(row("Abmeldung Programmierung 2")).toHaveTextContent(
+      "Quellen: POS (Demodaten)Beispiel · StuPO Bachelor (ab 01.09.2026), § 7 Abs. 2, § 12 Abs. 1",
+    );
+    if (path !== "/") return;
+    const submission = row("Abgabe Pflichtübung 5 Wirtschaftsinformatik 3");
+    expect(submission).toHaveTextContent("Quelle: Moodle (Demodaten)");
+    expect(submission).not.toHaveTextContent("StuPO");
+  },
+);
+
+it("nennt bei Abmeldefristen nur POS, solange das Regelwerk fehlt", async () => {
+  vi.useFakeTimers();
+  const ready = demoStore.getState().resetDemo();
+  await vi.advanceTimersByTimeAsync(LATENCY_MS);
+  await ready;
+  const { resources } = demoStore.getState();
+  demoStore.setState({
+    resources: {
+      ...resources,
+      rules: { ...resources.rules, status: "error", data: null },
+    },
+  });
+  render(
+    <RouterProvider
+      router={createMemoryRouter([{ path: "/", Component: DeadlinesPage }])}
+    />,
+  );
+  const entry = screen
+    .getByRole("heading", { name: "Abmeldung Programmierung 2" })
+    .closest("li");
+  expect(entry).toHaveTextContent("Quelle: POS (Demodaten)");
+  expect(entry).not.toHaveTextContent("StuPO");
+});

@@ -192,25 +192,32 @@ Meldet sich die Person in Aufgabe 2 schon (simuliert) ab, zählt die Aufgabe tro
 
 > **Aufgabenkarte:** Bis wann kannst du dich von Programmierung 2 abmelden? Und woher weißt du, dass das stimmt?
 
-| Punkt                  | Inhalt                                                                                                                                                                                                                                                                      |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| erwartete Lösung       | **morgen, Dienstag 26.01.2027, 23:59 Uhr**; Quelle: StuPO § 7 Abs. 2 (Abmeldung bis zum Tag vor der Prüfung), angezeigt in der Zeile „Quellen“ unter „Jetzt wichtig“ als „StuPO Bachelor (ab 01.09.2026), § 7 Abs. 2, § 12 Abs. 1“, neben dem Modulhandbuch und § 56 Abs. 2 |
-| gelöst, wenn           | Datum oder „morgen 23:59“ **und** die StuPO als Quelle genannt werden (der Paragraph ist nicht nötig); nur das Datum, auch mit „POS“ als Quelle, gilt als **teilweise**. Donnerstag, 28.01. ist falsch: Das ist die Frist für Datenmanagement („Nächste Frist danach“).     |
-| Höchstzeit             | 3 Minuten                                                                                                                                                                                                                                                                   |
-| Quelle                 | Regel DR-5 (`src/data/rules.ts`), Frist `d-pr2-abm` (`src/data/deadlines.ts`)                                                                                                                                                                                               |
-| automatisch geprüft in | `src/features/dashboard/DashboardPage.test.tsx` (Frist, Countdown und Quellen unter „Jetzt wichtig“)                                                                                                                                                                        |
-| beobachten             | wird die Quellenzeile als Beleg wahrgenommen oder überlesen; wird der Bereich „Fristen“ genutzt (dort steht bei dieser Frist nur „Quelle: POS (Demodaten)“, nicht die StuPO); wird der Unterschied zwischen Quelle (StuPO) und Kanal (POS) verstanden                       |
+| Punkt                  | Inhalt                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| erwartete Lösung       | **morgen, Dienstag 26.01.2027, 23:59 Uhr**; Quelle: StuPO § 7 Abs. 2 (Abmeldung bis zum Tag vor der Prüfung), angezeigt in der Zeile „Quellen“ unter „Jetzt wichtig“ als „StuPO Bachelor (ab 01.09.2026), § 7 Abs. 2, § 12 Abs. 1“, neben dem Modulhandbuch und § 56 Abs. 2; dieselbe StuPO-Stelle steht unter „Fristen“ bei der Abmeldefrist |
+| gelöst, wenn           | Datum oder „morgen 23:59“ **und** die StuPO als Quelle genannt werden (der Paragraph ist nicht nötig); nur das Datum, auch mit „POS“ als Quelle, gilt als **teilweise**. Donnerstag, 28.01. ist falsch: Das ist die Frist für Datenmanagement („Nächste Frist danach“).                                                                       |
+| Höchstzeit             | 3 Minuten                                                                                                                                                                                                                                                                                                                                     |
+| Quelle                 | Regel DR-5 (`src/data/rules.ts`), Frist `d-pr2-abm` (`src/data/deadlines.ts`)                                                                                                                                                                                                                                                                 |
+| automatisch geprüft in | `src/features/dashboard/DashboardPage.test.tsx` (Frist, Countdown und Quellen unter „Jetzt wichtig“), `src/features/deadlines/DeadlinesPage.test.tsx` (StuPO bei Abmeldefristen)                                                                                                                                                              |
+| beobachten             | wird die Quellenzeile als Beleg wahrgenommen oder überlesen; wird der Bereich „Fristen“ genutzt (dort stehen bei dieser Frist POS als Herkunft des Datums und die StuPO als Regel); wird der Unterschied zwischen Quelle (StuPO) und Kanal (POS) verstanden                                                                                   |
 
 ### 6.6 Hilfestufen
 
-Nur wenn die Person nicht weiterkommt und das ausdrücklich sagt oder mehr als zwei Minuten ohne Fortschritt sucht.
+Nur wenn die Person nicht weiterkommt: Sie sagt es ausdrücklich, oder sie sucht bis zum Zeitpunkt in der Tabelle ohne Fortschritt. Zuerst H1, H2 frühestens zu diesem Zeitpunkt (halbe Höchstzeit). So bleibt nach der Hilfe noch die andere Hälfte der Zeit.
+
+| Aufgabe | H2 frühestens nach | Ende der Aufgabe (Höchstzeit) |
+| ------- | -----------------: | ----------------------------: |
+| 1       |           1:00 min |                      2:00 min |
+| 2       |           2:00 min |                      4:00 min |
+| 3       |           1:30 min |                      3:00 min |
+| 4       |           1:30 min |                      3:00 min |
 
 | Stufe | Wortlaut                                                                                                                                                                                                                                                                                          | Wirkung auf die Bewertung             |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | H1    | „Was würdest du als Nächstes versuchen?“                                                                                                                                                                                                                                                          | keine: gibt keine Information         |
 | H2    | Aufgabe 2 und 3: „Schau dir den Bereich ‚Jetzt wichtig‘ an.“ Aufgabe 3 nach der Abmeldung (der Bereich ist dann leer): „Schau dir den Anfang der Übersicht an.“ Aufgabe 1: „Schau dir die Karte ‚Dein Studienstand‘ an.“ Aufgabe 4: „Schau dir im Bereich ‚Jetzt wichtig‘ die unterste Zeile an.“ | Aufgabe gilt als **mit Hilfe** gelöst |
 
-Nach H2 und weiteren zwei Minuten ohne Lösung: Aufgabe abbrechen, als **nicht gelöst** werten und freundlich zur nächsten übergehen („Danke, das hilft mir schon sehr. Machen wir mit der nächsten weiter.“).
+Die Höchstzeit gilt immer, auch nach einer Hilfe. Ist die Aufgabe dann nicht gelöst: abbrechen, als **nicht gelöst** werten und freundlich zur nächsten übergehen („Danke, das hilft mir schon sehr. Machen wir mit der nächsten weiter.“).
 
 ### 6.7 Einschätzung nach jeder Aufgabe
 
