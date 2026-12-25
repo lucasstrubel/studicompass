@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import ICAL from "ical.js";
 import { expect, test } from "@playwright/test";
 
 test("P4: Tastatur-Onboarding, Tour und Überspringen", async ({ page }) => {
@@ -113,7 +115,20 @@ test("P4/P5-15: alle neun Fragen, Fallback, Kontext und ICS-Download", async ({
   await page
     .getByRole("button", { name: "Alle Fristen zum Kalender hinzufügen" })
     .click();
-  expect((await download).suggestedFilename()).toBe("studienfristen.ics");
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("studienfristen.ics");
+  // The downloaded bytes, read by an independent parser as a calendar app would.
+  const events = ICAL.Component.fromString(
+    await readFile(await file.path(), "utf8"),
+  )
+    .getAllSubcomponents("vevent")
+    .map((component) => new ICAL.Event(component));
+  const due = (title: string) =>
+    events.find((event) => event.summary === title)?.startDate;
+  expect(due("Abmeldung Programmierung 2")?.toJSDate()).toEqual(
+    new Date("2027-01-26T23:59:00+01:00"),
+  );
+  expect(due("Rückmeldung zum SS 2027")?.toString()).toBe("2027-02-15");
 });
 
 test("P4: Screens ohne Überlauf von 360 bis 1920 px", async ({ page }) => {

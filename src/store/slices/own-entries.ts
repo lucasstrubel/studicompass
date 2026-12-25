@@ -5,6 +5,7 @@ import {
   LINK_LABEL_MAX_LENGTH,
   NOTE_MAX_LENGTH,
   validDueAt,
+  validRevision,
   validTitle,
 } from "../validation";
 
@@ -19,6 +20,27 @@ type OwnEntriesSlice = Pick<
   | "removePersonalDeadline"
   | "setMoodleUrl"
 >;
+
+type Revised = Pick<PersonalDeadline, "title" | "revision"> & {
+  dueAt?: string;
+};
+/**
+ * Counts a change of title or date, the parts a calendar shows, so that a calendar app recognises a repeated
+ * export as newer. An entry that comes back after deleting (undo) keeps the count it brings along.
+ */
+function withRevision<T extends Revised>(
+  saved: T,
+  previous: Revised | undefined,
+  restored: number | undefined,
+): T {
+  const changed =
+    previous !== undefined &&
+    (previous.title !== saved.title || previous.dueAt !== saved.dueAt);
+  const revision = previous
+    ? (previous.revision ?? 0) + (changed ? 1 : 0)
+    : restored;
+  return validRevision(revision) ? { ...saved, revision } : saved;
+}
 
 /** Entries the student makes: notes, course links, Moodle addresses, Prüfungsvorleistungen and own dates. */
 export function createOwnEntriesSlice({ set, get }: SliceApi): OwnEntriesSlice {
@@ -59,18 +81,20 @@ export function createOwnEntriesSlice({ set, get }: SliceApi): OwnEntriesSlice {
         (item.dueAt !== undefined && !validDueAt(item.dueAt, true))
       )
         return false;
-      const saved: Coursework = {
+      const list = get().coursework;
+      const entry: Coursework = {
         id: item.id ?? crypto.randomUUID(),
         moduleId: item.moduleId,
         title: item.title.trim(),
         status: item.status,
         ...(item.dueAt ? { dueAt: item.dueAt } : {}),
       };
+      const previous = list.find((other) => other.id === entry.id);
+      const saved = withRevision(entry, previous, item.revision);
       // An unknown id (e.g. undo after deleting) adds the entry again.
-      const list = get().coursework;
       set({
-        coursework: list.some((entry) => entry.id === saved.id)
-          ? list.map((entry) => (entry.id === saved.id ? saved : entry))
+        coursework: previous
+          ? list.map((other) => (other === previous ? saved : other))
           : [...list, saved],
       });
       return true;
@@ -81,18 +105,20 @@ export function createOwnEntriesSlice({ set, get }: SliceApi): OwnEntriesSlice {
       }),
     savePersonalDeadline(entry) {
       if (!validTitle(entry.title) || !validDueAt(entry.dueAt)) return false;
-      const saved: PersonalDeadline = {
+      const list = get().personalDeadlines;
+      const item: PersonalDeadline = {
         id: entry.id ?? crypto.randomUUID(),
         title: entry.title.trim(),
         dueAt: entry.dueAt,
         kind: entry.kind,
         ...(entry.moduleId ? { moduleId: entry.moduleId } : {}),
       };
+      const previous = list.find((other) => other.id === item.id);
+      const saved = withRevision(item, previous, entry.revision);
       // An unknown id (e.g. undo after deleting) adds the entry again.
-      const list = get().personalDeadlines;
       set({
-        personalDeadlines: list.some((item) => item.id === saved.id)
-          ? list.map((item) => (item.id === saved.id ? saved : item))
+        personalDeadlines: previous
+          ? list.map((other) => (other === previous ? saved : other))
           : [...list, saved],
       });
       return true;

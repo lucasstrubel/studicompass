@@ -38,6 +38,15 @@ export function validDueAt(value: unknown, dateOnly = false): value is string {
     isValid(parseISO(value))
   );
 }
+/** Revision of an own entry: a positive integer that fits the INTEGER of RFC 5545 (§3.3.8). */
+export function validRevision(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 1 &&
+    value <= 2_147_483_647
+  );
+}
 /** Weekly hours of a side job: a finite number from 0 to 168 (the hours of a week). */
 export function validJobHours(value: unknown): value is number {
   return (
