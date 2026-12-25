@@ -4,7 +4,7 @@
 
 [![Check](https://github.com/lucasstrubel/studicompass/actions/workflows/check.yml/badge.svg)](https://github.com/lucasstrubel/studicompass/actions/workflows/check.yml)
 
-**[Live-Demo öffnen](https://studicompass-six.vercel.app)** · [Folien vom 13.11.2026](https://studicompass-six.vercel.app/praesentation/) · [Wie es entstanden ist](docs/PROZESS.md) · [English summary](#english-summary)
+**[Live-Demo öffnen](https://studicompass-six.vercel.app)** · [Wie es entstanden ist](docs/PROZESS.md)
 
 ![Übersicht: Studienstand mit 45 von 210 ECTS, Status „Knapp“, ECTS-Verlauf als Kurslinie und der Hinweis „Jetzt wichtig“ zur Abmeldefrist](docs/img/uebersicht.jpg)
 
@@ -106,7 +106,6 @@ Die App läuft dann unter http://localhost:5173. Beim ersten Aufruf öffnet sich
 - [Technische Dokumentation](docs/TECHNIK.md): Daten und Berechnungen, Design-Tokens, App-Shell, Tests, Deployment
 - [CLAUDE.md](CLAUDE.md): Architektur- und Gestaltungskonventionen, an die sich auch die KI-gestützte Entwicklung hält
 - [Leitfaden für einen Usability-Test](docs/usability-test.md): vorbereitet, nicht durchgeführt
-- [Präsentationskonzept](docs/praesentation/konzept.md) zu den [Folien](https://studicompass-six.vercel.app/praesentation/)
 
 Eine Schwachstelle gefunden? [SECURITY.md](SECURITY.md) beschreibt, wie du sie vertraulich meldest.
 
@@ -120,19 +119,6 @@ Das Projekt ist mit Stand Dezember 2026 abgeschlossen. Seit der Präsentation am
 - **Keine echten Schnittstellen.** Die Demo läuft mit Beispieldaten und einem festen Datum (25.01.2027), damit das Szenario immer gleich bleibt.
 - **Ein Studiengang.** Regeln und Module sind für Unternehmens- und Wirtschaftsinformatik hinterlegt.
 - **Kalenderexport nicht in Kalender-Apps geprüft.** Die ICS-Dateien sind automatisiert getestet, aber nicht in echten Kalender-Apps.
-
-## English summary
-
-StudiCompass is a clickable web prototype for students at TH Mannheim, a German university of applied sciences. It shows where you stand in your degree and what a decision, such as withdrawing from an exam, does to the following semesters. The interface and the documentation are in German.
-
-- **Problem:** Niklas withdraws from one exam the evening before the deadline. No system tells him that this blocks a required project that only runs in summer, which delays his graduation by a semester.
-- **Solution:** a side-by-side comparison of taking the exam and withdrawing, calculated from the real examination regulations, with the source shown for every rule. A few thresholds are our own and labelled as examples (“Beispiel”).
-- **Real and simulated:** the regulations and modules are real. All student data is invented, and the university systems and the withdrawal are simulated. The assistant uses prepared answers, not a language model.
-- **Contributions:** ideation, interviews, survey, persona, concept and a hands-on team test of the prototype were done by a group of four. Lucas Strubel did the rest, from the design and implementation of the prototype to automated tests and documentation. Most of the code was written by Claude Code; the design decisions and the approval of the results were human.
-- **Limits:** only the project team has tested it. A usability test with outside students was prepared but not carried out.
-- **Stack:** React, TypeScript, Vite, Tailwind CSS, Zustand, Vitest and Playwright, with no backend.
-
-[Open the live demo](https://studicompass-six.vercel.app) and choose “Demo ohne Einrichtung starten” to skip the setup.
 
 ## Lizenz und Fremdinhalte
 
