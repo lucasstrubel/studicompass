@@ -6,7 +6,7 @@ import { CitationList } from "@/components/common/CitationList";
 import { Countdown } from "@/components/common/Countdown";
 import { OwnEntryBadge } from "@/components/common/OwnEntryBadge";
 import { CHANNEL_LABELS } from "@/components/common/labels";
-import type { Citation, PersonalDeadline } from "@/domain/types";
+import type { Citation, PersonalDeadline, Rule } from "@/domain/types";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { deadlineInstant } from "@/lib/zoned-time";
 import { downloadDeadlines } from "@/lib/ics";
@@ -21,6 +21,7 @@ export function DeadlineItem({
   moduleTitle,
   moduleId,
   own,
+  rules,
   onEdit,
   onRemove,
 }: {
@@ -28,6 +29,8 @@ export function DeadlineItem({
   moduleTitle?: string;
   moduleId?: string;
   own?: PersonalDeadline;
+  /** Rules by ID; without them (loading, error) only the origin of the date is cited. */
+  rules: Record<string, Rule>;
   onEdit: (entry: PersonalDeadline, button: HTMLElement) => void;
   onRemove: (entry: PersonalDeadline) => void;
 }) {
@@ -43,6 +46,11 @@ export function DeadlineItem({
         summary: "Eigener Eintrag",
         verified: true,
       };
+  // The date comes from POS, but that withdrawing is possible until then is a rule (DR-5, StuPO § 7 Abs. 2).
+  const rule =
+    item.channel && item.examId && item.type === "Abmeldung"
+      ? rules["DR-5"]
+      : undefined;
   return (
     <li className="min-w-0 p-4">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-1">
@@ -123,7 +131,7 @@ export function DeadlineItem({
       <CitationList
         variant="footer"
         className="mt-1.5"
-        citations={[citation]}
+        citations={rule ? [citation, rule.citation] : [citation]}
       />
     </li>
   );

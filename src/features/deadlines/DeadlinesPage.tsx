@@ -8,7 +8,11 @@ import { SegmentedButton, SegmentedGroup } from "@/components/common/Segmented";
 import { ChannelStatus } from "@/components/common/ChannelStatus";
 import { EmptyState } from "@/components/common/EmptyState";
 import { useDemoStore } from "@/composition";
-import { selectAcademicState, selectAgenda } from "@/store/selectors";
+import {
+  selectAcademicState,
+  selectAgenda,
+  selectRulesById,
+} from "@/store/selectors";
 import { DEMO_NOW } from "@/config/demo";
 import type { PersonalDeadline } from "@/domain/types";
 import { downloadDeadlines } from "@/lib/ics";
@@ -23,6 +27,7 @@ import { calendarItems, type CalendarItem } from "./calendar-model";
 export function DeadlinesPage() {
   const agenda = useDemoStore(selectAgenda);
   const academic = useDemoStore(selectAcademicState);
+  const rules = useDemoStore(selectRulesById);
   const [params, setParams] = useSearchParams();
   const calendar = params.get("ansicht") === "kalender";
   const setView = (value: "liste" | "kalender") => {
@@ -86,6 +91,7 @@ export function DeadlinesPage() {
         moduleTitle={module?.title}
         moduleId={moduleId}
         own={own}
+        rules={rules}
         onEdit={openDialog}
         onRemove={remove}
       />

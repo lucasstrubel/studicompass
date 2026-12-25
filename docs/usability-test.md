@@ -2,7 +2,7 @@
 
 Anleitung für den Usability-Test aus dem [Testkonzept, Abschnitt 12](testkonzept.md#12-validierung-usability-test). Sie ist so geschrieben, dass eine Person den Test ohne weitere Vorbereitung durchführen kann: Vorbereitung, Text zum Vorlesen, Aufgaben mit erwarteter Lösung, Bogen zum Mitschreiben und Auswertung.
 
-Stand: 12.12.2026. Der Test ist vorbereitet, aber **noch nicht durchgeführt** (Befund T-2). Ergebnisse trägt die durchführende Person in Abschnitt 10 ein.
+Stand: 25.12.2026. Der Test ist vorbereitet, aber **noch nicht durchgeführt** (Befund T-2). Ergebnisse trägt die durchführende Person in Abschnitt 10 ein.
 
 ## Inhalt
 
@@ -44,7 +44,7 @@ Der Test beantwortet eine Frage: **Erkennt jemand, der StudiCompass nicht kennt,
 | Dauer        | 20 bis 25 Minuten je Person, davon etwa 12 Minuten Aufgaben                                                                                                                                                 |
 | Ort          | ruhiger Raum an der Hochschule oder Videokonferenz mit geteiltem Bildschirm der teilnehmenden Person                                                                                                        |
 | Gerät        | Laptop mit Google Chrome, Fensterbreite mindestens 1280 px (Desktop-Ansicht mit allen Bereichen in der Kopfzeile). Wer das Smartphone-Format testen will, macht eine eigene Runde, nicht gemischt.          |
-| Version      | Produktions-URL https://studicompass-six.vercel.app (Stand `main`); die Version (Commit) im Bogen notieren                                                                                                  |
+| Version      | Produktions-URL https://studicompass-six.vercel.app (Stand `main`); die Version im Bogen notieren: letzter Commit von `main` auf GitHub, die Website selbst zeigt keinen an                                 |
 | Rollen       | eine Person moderiert und schreibt mit. Mit zwei Personen: eine moderiert, eine schreibt mit und spricht nicht.                                                                                             |
 | Aufzeichnung | keine Ton- oder Bildaufzeichnung; nur handschriftliche oder getippte Notizen im Bogen (Abschnitt 11)                                                                                                        |
 | Vergütung    | keine; ein Dank am Ende                                                                                                                                                                                     |
@@ -71,10 +71,15 @@ Der Test beantwortet eine Frage: **Erkennt jemand, der StudiCompass nicht kennt,
 
 StudiCompass rechnet mit einem festen „Jetzt“: **Montag, 25.01.2027, 19:30 Uhr**. Die Persona ist Niklas Brandt, 3. Semester Unternehmens- und Wirtschaftsinformatik. Alle Werte stammen aus Beispieldaten und sind an jedem Tag gleich.
 
-| Wo                         | Was zu sehen ist                                                                          |
-| -------------------------- | ----------------------------------------------------------------------------------------- |
-| Übersicht, Studienstand    | 75 von 90 ECTS, 15 ECTS hinter dem Soll, Status „Knapp“; Abschluss WS 2028/29             |
-| Übersicht, „Jetzt wichtig“ | Abmeldefrist Programmierung 2 endet morgen, Di 26.01., 23:59 Uhr; Verweis „Folgen prüfen“ |
+| Wo                                                                      | Was zu sehen ist                                                                                                                               |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Übersicht, „Dein Studienstand“                                          | **45** ECTS von 210, „15 ECTS hinter dem Soll von 60“, Status „Knapp“                                                                          |
+| gleiche Karte, Prognosen                                                | Semesterende (Prognose): **75 von 90**; Abschluss (Prognose): „WS 2028/29 – in Regelstudienzeit“                                               |
+| Übersicht, „Jetzt wichtig“ (unter dem ECTS-Verlauf, eventuell scrollen) | „Programmierung 2: Abmeldung nur noch bis morgen, 23:59 Uhr“, „noch 1 Tag, 4 Std.“, Schaltfläche „Folgen prüfen“; darunter die Zeile „Quellen“ |
+| rechte Spalte, „Nächste Frist danach“                                   | Abmeldung **Datenmanagement**, Do, 28.01.2027, 23:59 (nicht die Frist aus Aufgabe 4)                                                           |
+| unten rechts                                                            | Assistent-Button, beim ersten Aufruf mit der Sprechblase „Hallo Niklas!“                                                                       |
+
+**Ist und Prognose nicht verwechseln:** Erreicht sind 45 ECTS, das Soll nach zwei abgeschlossenen Semestern ist 60. Die 75 ECTS sind eine Prognose für das Ende des laufenden Semesters (Soll dann 90). Sie gilt nur, wenn Niklas alle fünf angemeldeten Prüfungen (30 ECTS) besteht. Der Rückstand beträgt in beiden Fällen 15 ECTS.
 
 Weicht etwas davon ab, ist der Demo-Stand nicht frisch: zurücksetzen und neu beginnen.
 
@@ -127,7 +132,7 @@ Erst jetzt dürfen Fragen zur Website beantwortet und Missverständnisse aufgekl
 
 Die Aufgabenkarte wird vorgelesen und auf den Tisch gelegt. Die Person beginnt jede Aufgabe auf der Übersicht, außer Aufgabe 3 (sie schließt an Aufgabe 2 an). Wenn nötig, vor der Aufgabe über das Logo zur Übersicht zurückkehren; der Demo-Stand bleibt dabei erhalten.
 
-Die erwarteten Lösungen sind das Testorakel. Sie stammen aus den Beispieldaten und den Regeln (Spalte „Quelle“) und sind in den Systemtests abgesichert (Spalte „automatisch geprüft in“). Die Person sieht sie nie.
+Die erwarteten Lösungen sind das Testorakel. Sie stammen aus den Beispieldaten und den Regeln (Zeile „Quelle“) und sind in den Systemtests abgesichert (Zeile „automatisch geprüft in“). Die Person sieht sie nie.
 
 ### 6.1 Aufgabe 0: erster Eindruck
 
@@ -142,30 +147,30 @@ Die erwarteten Lösungen sind das Testorakel. Sie stammen aus den Beispieldaten 
 
 ### 6.2 Aufgabe 1: Studienstand
 
-> **Aufgabenkarte:** Wie viele ECTS fehlen dir gerade zum Soll für dein Semester?
+> **Aufgabenkarte:** Wie viele ECTS fehlen dir gerade zum Soll?
 
-| Punkt                  | Inhalt                                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| erwartete Lösung       | **15 ECTS** (75 von 90 ECTS erreicht); wer zusätzlich „Knapp“ nennt, hat den Status verstanden                |
-| gelöst, wenn           | die Zahl 15 genannt wird oder die Rechnung 90 − 75                                                            |
-| Höchstzeit             | 2 Minuten                                                                                                     |
-| Quelle                 | Regelstudienplan 30 ECTS pro Semester (DR-2, StuPO § 3 Abs. 5, § 56); Ampel nach DR-3 (Beispielregel der App) |
-| automatisch geprüft in | `e2e/phase5.e2e.ts` („15 ECTS hinter dem Soll“, „75 von 90“)                                                  |
-| beobachten             | wird die Karte „Dein Studienstand“ gefunden; wird „Soll“ verstanden; wird „Knapp“ als Warnung gelesen         |
+| Punkt                  | Inhalt                                                                                                                                                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| erwartete Lösung       | **15 ECTS** (45 ECTS erreicht, Soll 60); wer zusätzlich „Knapp“ nennt, hat den Status verstanden                                                                                                                                                       |
+| gelöst, wenn           | die Zahl 15 genannt wird oder die Rechnung 60 − 45. Auch 90 − 75 zählt, weil der Rückstand der Prognose gleich groß ist; im Bogen vermerken, dass Ist und Prognose verwechselt wurden. 45 (als 90 − 45) und 165 (bis zum Abschluss) sind nicht gelöst. |
+| Höchstzeit             | 2 Minuten                                                                                                                                                                                                                                              |
+| Quelle                 | Regelstudienplan 30 ECTS pro Semester (DR-2, StuPO § 3 Abs. 5, § 56); Ampel nach DR-3 (Beispielregel der App)                                                                                                                                          |
+| automatisch geprüft in | `src/features/dashboard/DashboardPage.test.tsx` („45“, „ECTS von 210“, „15 ECTS hinter dem Soll von 60“, „75 von 90“), `e2e/phase5.e2e.ts` („15 ECTS hinter dem Soll“, „75 von 90“)                                                                    |
+| beobachten             | wird die Karte „Dein Studienstand“ gefunden; wird „Soll“ verstanden; werden die erreichten 45 ECTS von der Prognose „75 von 90“ unterschieden; wird „Knapp“ als Warnung gelesen                                                                        |
 
 ### 6.3 Aufgabe 2: Folge einer Abmeldung (Kernaufgabe für QZ-2)
 
 > **Aufgabenkarte:** Du überlegst, dich von der Klausur in Programmierung 2 abzumelden. Was würde das für dein weiteres Studium bedeuten? Melde dich noch nicht ab, sondern finde es nur heraus.
 
-| Punkt                  | Inhalt                                                                                                                                                                                                    |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| erwartete Lösung       | **Das Unternehmensinformatikprojekt verschiebt sich vom SS 2027 ins SS 2028** (ein Jahr), weil die Bachelorvorprüfung fehlt. Dazu: Abschluss voraussichtlich SS 2029 statt WS 2028/29, Status „Kritisch“. |
-| gelöst, wenn           | der verschobene Meilenstein genannt wird: das Projekt (oder „Praxisprojekt“, „Projekt im 4. Semester“) kommt später. „Das Studium dauert länger“ ohne Meilenstein gilt als **teilweise**.                 |
-| Höchstzeit             | 4 Minuten                                                                                                                                                                                                 |
-| Weg (nicht verraten)   | Übersicht → „Jetzt wichtig“ → „Folgen prüfen“ → Folgen-Check „Programmierung 2 – antreten oder abmelden?“; alternativ Assistent: „Was passiert, wenn ich Programmierung 2 schiebe?“                       |
-| Quelle                 | Bachelorvorprüfung als Voraussetzung des Projekts und Angebot nur im Sommer (Regeln im Folgen-Check mit StuPO-Paragraph); Szenario A der Präsentation                                                     |
-| automatisch geprüft in | `src/domain/projection.spec.ts` (Szenario A), `e2e/hero-flow.e2e.ts` („SS 2028“, „SS 2029“)                                                                                                               |
-| beobachten             | welcher Weg gewählt wird; ob der Hinweis „Für dich heißt das“ gelesen wird; ob „Warum?“ geöffnet wird; ob die Person versehentlich schon abmeldet; ob „antreten“ und „abmelden“ als gleichwertig wirken   |
+| Punkt                  | Inhalt                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| erwartete Lösung       | **Das Unternehmensinformatikprojekt verschiebt sich vom SS 2027 ins SS 2028** (ein Jahr), weil die Bachelorvorprüfung fehlt. Dazu: Bachelorarbeit und Abschluss voraussichtlich SS 2029 statt WS 2028/29, Status „Kritisch“. Das Praxissemester bleibt im WS 2027/28.                                                                                                               |
+| gelöst, wenn           | der verschobene Meilenstein genannt wird: das Projekt (oder „Praxisprojekt“, „Projekt im 4. Semester“) kommt später. „Das Studium dauert länger“ oder nur die spätere Bachelorarbeit, ohne das Projekt, gilt als **teilweise**. Meint die Person das Praxissemester, ist das falsch: Es verschiebt sich nicht. Bei „Praxisprojekt“ deshalb nachfragen: „Was genau meinst du damit?“ |
+| Höchstzeit             | 4 Minuten                                                                                                                                                                                                                                                                                                                                                                           |
+| Weg (nicht verraten)   | Übersicht → „Jetzt wichtig“: Der Hinweistext nennt die Folge bereits. Ausführlich über „Folgen prüfen“ → Folgen-Check „Programmierung 2 – antreten oder abmelden?“; alternativ Assistent: „Was passiert, wenn ich Programmierung 2 schiebe?“                                                                                                                                        |
+| Quelle                 | Bachelorvorprüfung als Voraussetzung des Projekts: StuPO § 56 Abs. 2 (DR-11); Angebot nur im Sommer: Modulhandbuch UIB (DR-4); Szenario A der Präsentation                                                                                                                                                                                                                          |
+| automatisch geprüft in | `src/domain/projection.spec.ts` (Szenario A), `e2e/hero-flow.e2e.ts` („SS 2028“, „SS 2029“)                                                                                                                                                                                                                                                                                         |
+| beobachten             | welcher Weg gewählt wird; ob der Hinweistext („Morgen um 23:59 ist Schluss. …“, unter „Jetzt wichtig“ und oben im Folgen-Check) gelesen wird; ob der Folgen-Check überhaupt geöffnet wird; ob „Warum?“ geöffnet wird; ob die Person versehentlich schon abmeldet; ob „Ich trete an“ und „Abmeldung vornehmen“ als gleichwertig wirken                                               |
 
 Meldet sich die Person in Aufgabe 2 schon (simuliert) ab, zählt die Aufgabe trotzdem, wenn die Folge genannt wird. Den Umstand im Bogen notieren; Aufgabe 3 beginnt dann direkt mit dem Rückgängigmachen.
 
@@ -173,37 +178,46 @@ Meldet sich die Person in Aufgabe 2 schon (simuliert) ab, zählt die Aufgabe tro
 
 > **Aufgabenkarte:** Du entscheidest dich, dich von Programmierung 2 abzumelden. Mach das in der Website. Danach überlegst du es dir anders: Nimm die Abmeldung wieder zurück.
 
-| Punkt                  | Inhalt                                                                                                                                                                                                                              |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| erwartete Lösung       | „Abmeldung vornehmen“ → Bestätigung „Abmeldung simulieren“ → Übersicht zeigt „Kritisch“; dann „Rückgängig“ (Meldung unten, Hinweis auf der Übersicht oder im Studienverlauf, Folgen-Check) → wieder „Knapp“, 75 von 90              |
-| gelöst, wenn           | am Ende die Übersicht wieder „Knapp“ zeigt                                                                                                                                                                                          |
-| Höchstzeit             | 3 Minuten                                                                                                                                                                                                                           |
-| automatisch geprüft in | `e2e/hero-flow.e2e.ts` (mit Maus und nur per Tastatur)                                                                                                                                                                              |
-| beobachten             | wird erkannt, dass die Abmeldung nur simuliert ist (Dialog „Im Prototyp wird sie simuliert.“, Kennzeichnung „Simulation“); welcher der drei Wege zum Rückgängigmachen genutzt wird; verschwindet die Meldung, bevor sie gelesen ist |
+| Punkt                  | Inhalt                                                                                                                                                                                                                                                                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| erwartete Lösung       | „Abmeldung vornehmen“ → Bestätigung „Abmeldung simulieren“ → Übersicht zeigt „Kritisch“ und die Prognose 65 von 90; dann „Rückgängig“ (Meldung unten rechts, etwa 8 Sekunden sichtbar; Hinweis oben auf der Übersicht oder im Studienverlauf; Folgen-Check) → wieder „Knapp“, Prognose 75 von 90. Die erreichten 45 ECTS ändern sich dabei nicht. |
+| gelöst, wenn           | die Abmeldung simuliert wurde und die Übersicht am Ende wieder „Knapp“ zeigt                                                                                                                                                                                                                                                                      |
+| Höchstzeit             | 3 Minuten                                                                                                                                                                                                                                                                                                                                         |
+| automatisch geprüft in | `e2e/hero-flow.e2e.ts` (mit Maus und nur per Tastatur)                                                                                                                                                                                                                                                                                            |
+| beobachten             | wird erkannt, dass die Abmeldung nur simuliert ist (Dialog „Im Prototyp wird sie simuliert.“, Kennzeichnung „Simulation“); welcher der drei Wege zum Rückgängigmachen genutzt wird; verschwindet die Meldung, bevor sie gelesen ist                                                                                                               |
+
+**Vor Aufgabe 4** muss die Abmeldung zurückgenommen sein, sonst fehlt Programmierung 2 unter „Jetzt wichtig“ und damit die erwartete Quellenzeile. Hat die Person Aufgabe 3 nicht gelöst, nimmt die moderierende Person die Abmeldung über „Rückgängig“ auf der Übersicht selbst zurück.
 
 ### 6.5 Aufgabe 4: Frist und Quelle
 
 > **Aufgabenkarte:** Bis wann kannst du dich von Programmierung 2 abmelden? Und woher weißt du, dass das stimmt?
 
-| Punkt                  | Inhalt                                                                                                                                                                                                           |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| erwartete Lösung       | **morgen, Dienstag 26.01.2027, 23:59 Uhr**; Quelle: StuPO § 7 Abs. 2 (Abmeldung bis zum Tag vor der Prüfung), angezeigt in der Quellenzeile unter „Jetzt wichtig“ („StuPO Bachelor (ab 01.09.2026), § 7 Abs. 2“) |
-| gelöst, wenn           | Datum oder „morgen 23:59“ **und** die StuPO als Quelle genannt werden; nur das Datum gilt als **teilweise**                                                                                                      |
-| Höchstzeit             | 3 Minuten                                                                                                                                                                                                        |
-| Quelle                 | Regel DR-5 (`src/data/rules.ts`), Frist `d-pr2-abm` (`src/data/deadlines.ts`)                                                                                                                                    |
-| automatisch geprüft in | `src/features/dashboard/DashboardPage.test.tsx` (Frist, Countdown und Quellen unter „Jetzt wichtig“)                                                                                                             |
-| beobachten             | wird die Quellenzeile als Beleg wahrgenommen oder überlesen; wird der Bereich „Fristen“ genutzt; wird der Unterschied zwischen Quelle (StuPO) und Kanal (POS) verstanden                                         |
+| Punkt                  | Inhalt                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| erwartete Lösung       | **morgen, Dienstag 26.01.2027, 23:59 Uhr**; Quelle: StuPO § 7 Abs. 2 (Abmeldung bis zum Tag vor der Prüfung), angezeigt in der Zeile „Quellen“ unter „Jetzt wichtig“ als „StuPO Bachelor (ab 01.09.2026), § 7 Abs. 2, § 12 Abs. 1“, neben dem Modulhandbuch und § 56 Abs. 2; dieselbe StuPO-Stelle steht unter „Fristen“ bei der Abmeldefrist |
+| gelöst, wenn           | Datum oder „morgen 23:59“ **und** die StuPO als Quelle genannt werden (der Paragraph ist nicht nötig); nur das Datum, auch mit „POS“ als Quelle, gilt als **teilweise**. Donnerstag, 28.01. ist falsch: Das ist die Frist für Datenmanagement („Nächste Frist danach“).                                                                       |
+| Höchstzeit             | 3 Minuten                                                                                                                                                                                                                                                                                                                                     |
+| Quelle                 | Regel DR-5 (`src/data/rules.ts`), Frist `d-pr2-abm` (`src/data/deadlines.ts`)                                                                                                                                                                                                                                                                 |
+| automatisch geprüft in | `src/features/dashboard/DashboardPage.test.tsx` (Frist, Countdown und Quellen unter „Jetzt wichtig“), `src/features/deadlines/DeadlinesPage.test.tsx` (StuPO bei Abmeldefristen)                                                                                                                                                              |
+| beobachten             | wird die Quellenzeile als Beleg wahrgenommen oder überlesen; wird der Bereich „Fristen“ genutzt (dort stehen bei dieser Frist POS als Herkunft des Datums und die StuPO als Regel); wird der Unterschied zwischen Quelle (StuPO) und Kanal (POS) verstanden                                                                                   |
 
 ### 6.6 Hilfestufen
 
-Nur wenn die Person nicht weiterkommt und das ausdrücklich sagt oder mehr als zwei Minuten ohne Fortschritt sucht.
+Nur wenn die Person nicht weiterkommt: Sie sagt es ausdrücklich, oder sie sucht bis zum Zeitpunkt in der Tabelle ohne Fortschritt. Zuerst H1, H2 frühestens zu diesem Zeitpunkt (halbe Höchstzeit). So bleibt nach der Hilfe noch die andere Hälfte der Zeit.
 
-| Stufe | Wortlaut                                                                                                                                                                   | Wirkung auf die Bewertung             |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| H1    | „Was würdest du als Nächstes versuchen?“                                                                                                                                   | keine: gibt keine Information         |
-| H2    | Aufgabe 2 und 3: „Schau dir den Bereich ‚Jetzt wichtig‘ an.“ Aufgabe 1: „Schau dir die Karte ‚Dein Studienstand‘ an.“ Aufgabe 4: „Schau dir die Zeile unter der Frist an.“ | Aufgabe gilt als **mit Hilfe** gelöst |
+| Aufgabe | H2 frühestens nach | Ende der Aufgabe (Höchstzeit) |
+| ------- | -----------------: | ----------------------------: |
+| 1       |           1:00 min |                      2:00 min |
+| 2       |           2:00 min |                      4:00 min |
+| 3       |           1:30 min |                      3:00 min |
+| 4       |           1:30 min |                      3:00 min |
 
-Nach H2 und weiteren zwei Minuten ohne Lösung: Aufgabe abbrechen, als **nicht gelöst** werten und freundlich zur nächsten übergehen („Danke, das hilft mir schon sehr. Machen wir mit der nächsten weiter.“).
+| Stufe | Wortlaut                                                                                                                                                                                                                                                                                          | Wirkung auf die Bewertung             |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| H1    | „Was würdest du als Nächstes versuchen?“                                                                                                                                                                                                                                                          | keine: gibt keine Information         |
+| H2    | Aufgabe 2 und 3: „Schau dir den Bereich ‚Jetzt wichtig‘ an.“ Aufgabe 3 nach der Abmeldung (der Bereich ist dann leer): „Schau dir den Anfang der Übersicht an.“ Aufgabe 1: „Schau dir die Karte ‚Dein Studienstand‘ an.“ Aufgabe 4: „Schau dir im Bereich ‚Jetzt wichtig‘ die unterste Zeile an.“ | Aufgabe gilt als **mit Hilfe** gelöst |
+
+Die Höchstzeit gilt immer, auch nach einer Hilfe. Ist die Aufgabe dann nicht gelöst: abbrechen, als **nicht gelöst** werten und freundlich zur nächsten übergehen („Danke, das hilft mir schon sehr. Machen wir mit der nächsten weiter.“).
 
 ### 6.7 Einschätzung nach jeder Aufgabe
 
@@ -236,7 +250,8 @@ AUFGABE 0  Erster Eindruck
 
 AUFGABE 1  ECTS zum Soll                                   Höchstzeit 2 min
   Ergebnis: [ ] gelöst  [ ] mit Hilfe (H2)  [ ] nicht gelöst   Zeit: ___ s
-  Genannte Zahl: ______   „Knapp“ verstanden: [ ] ja [ ] nein [ ] nicht erwähnt
+  Genannte Zahl: ______   Bezug: [ ] Ist (45 von 60)  [ ] Prognose (75 von 90)  [ ] unklar
+  „Knapp“ verstanden: [ ] ja [ ] nein [ ] nicht erwähnt
   SEQ (1–7): ___
   Beobachtungen / Zitate: ________________________________________________
 
@@ -244,9 +259,10 @@ AUFGABE 2  Folge einer Abmeldung (QZ-2)                    Höchstzeit 4 min
   Ergebnis: [ ] gelöst  [ ] teilweise  [ ] mit Hilfe (H2)  [ ] nicht gelöst
   Zeit: ___ s
   Genannte Folge (wörtlich): ____________________________________________
-  Meilenstein genannt: [ ] Projekt SS 2028  [ ] Abschluss später  [ ] keiner
+  Meilenstein genannt: [ ] Projekt SS 2028  [ ] Abschluss später  [ ] anderer: ____  [ ] keiner
   Weg: [ ] Jetzt wichtig  [ ] Studienverlauf  [ ] Assistent  [ ] Module  [ ] anderer: ____
-  „Warum?“ geöffnet: [ ] ja [ ] nein    Schon abgemeldet: [ ] ja [ ] nein
+  Folgen-Check geöffnet: [ ] ja [ ] nein   „Warum?“ geöffnet: [ ] ja [ ] nein
+    Schon abgemeldet: [ ] ja [ ] nein
   SEQ (1–7): ___
   Beobachtungen / Zitate: ________________________________________________
 
