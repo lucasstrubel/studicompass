@@ -164,6 +164,7 @@ it("answers an unknown question without the text of the prepared special case", 
   expect(
     answer.getByText(/Dazu habe ich keine belegte Antwort/),
   ).toBeInTheDocument();
+  expect(answer.getByText("Keine passende Antwort")).toBeVisible();
   // The special case is about the Praxissemester abroad; it must not answer an unrelated question.
   expect(answer.queryByText(/Auslandsaufenthalt/)).not.toBeInTheDocument();
   expect(answer.queryByText(/Meintest du/)).not.toBeInTheDocument();
@@ -183,4 +184,18 @@ it("offers the closest catalog questions when a question is unclear", async () =
   expect(screen.getByRole("log")).toHaveTextContent(
     "Bei Erstversuchen bis zum Tag vor der Prüfung",
   );
+});
+
+it("labels catalog answers as prepared, not as AI", async () => {
+  const answer = await askFreeText("Wie viele ECTS fehlen mir noch?");
+  expect(answer.getByText("Vorbereitete Antwort")).toBeVisible();
+  expect(answer.queryByText(/KI/)).not.toBeInTheDocument();
+});
+
+it("labels the prepared special case as prepared", async () => {
+  const answer = await askFreeText(
+    "Zählt mein Auslandssemester als Praxissemester?",
+  );
+  expect(answer.getByText(/Auslandsaufenthalt/)).toBeVisible();
+  expect(answer.getByText("Vorbereitete Antwort")).toBeVisible();
 });

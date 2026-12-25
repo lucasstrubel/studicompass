@@ -1,6 +1,6 @@
 # Wie StudiCompass entstanden ist
 
-StudiCompass ist im Wintersemester 2026/27 im Modul Software Engineering 2 an der TH Mannheim entstanden, als Projekt einer Vierergruppe. Diese Seite zeichnet den Weg nach: von der Frage, was Studierenden bei der Organisation ihres Studiums fehlt, bis zum klickbaren Prototyp und seinen Überarbeitungen.
+StudiCompass ist im Wintersemester 2026/27 im Modul Software Engineering 2 an der TH Mannheim entstanden, als Projekt einer Vierergruppe. Ideenfindung, Interviews und der Teamtest waren Gruppenarbeit, alles Weitere hat Lucas Strubel gemacht. Diese Seite zeichnet den Weg nach: von der Frage, was Studierenden bei der Organisation ihres Studiums fehlt, bis zum klickbaren Prototyp und seinen Überarbeitungen.
 
 Der Aufbau folgt dem Double Diamond: Entdecken, Definieren, Lösen, Prototyping. Jede Phase beantwortet dieselben vier Punkte: die Frage, die Methode, das Ergebnis und die Entscheidung, die daraus folgte.
 
@@ -119,9 +119,9 @@ Kurz vor der Präsentation am 13.11. folgte noch eine Durchsicht der Gestaltung 
 
 ## Grenzen
 
-- **Nur das Team hat getestet.** Wer ein System gebaut hat, stolpert anders als jemand aus der Zielgruppe. Ein Test mit unabhängigen Studierenden steht aus; die Aufgaben dafür liegen vor. Auch gemessen wurde nichts: Ob Aufgaben nach den Überarbeitungen schneller gelingen, ist nicht belegt.
+- **Nur das Team hat getestet.** Wer ein System gebaut hat, stolpert anders als jemand aus der Zielgruppe. Ein Test mit unabhängigen Studierenden wurde vorbereitet ([Leitfaden](usability-test.md)), aber nicht durchgeführt; das Projekt ist ohne ihn abgeschlossen. Auch gemessen wurde nichts: Ob Aufgaben nach den Überarbeitungen schneller gelingen, ist nicht belegt.
 - **Kleine Stichprobe.** Fünf Interviews und acht Umfrage-Antworten zeigen Tendenzen, keine repräsentativen Ergebnisse.
-- **Keine echten Schnittstellen.** Ob und wie sich POS, Moodle und Mail anbinden lassen, ist technisch und rechtlich offen.
+- **Keine echten Schnittstellen.** POS, Moodle und Mail sind simuliert. Gegen eine Anbindung von Moodle und Mail fiel am 25.12.2026 die Entscheidung ([ADR 0010](adr/0010-moodle-schluessel.md), [ADR 0011](adr/0011-verbindungsaufbau-je-kanal.md)).
 - **Der Assistent ist kein Sprachmodell.** Er ordnet Fragen einem vorbereiteten Katalog zu.
 
 Wer tiefer einsteigen will: Die ausführlichen Arbeitsdokumente (Konzept, Testplan, Befundliste) liegen in der Git-History bis zum Commit [`c0447ef`](https://github.com/lucasstrubel/studicompass/commit/c0447ef), das [Präsentationskonzept](praesentation/konzept.md) im Repository.

@@ -148,7 +148,7 @@ test("P4: Screens ohne Überlauf von 360 bis 1920 px", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("[data-slot=skeleton]")).toHaveCount(0);
     if (path.includes("frage="))
-      await expect(page.getByRole("log")).toContainText("KI-Antwort");
+      await expect(page.getByRole("log")).toContainText("Vorbereitete Antwort");
     for (const width of [360, 390, 834, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       expect(
@@ -187,7 +187,7 @@ test("P4: alle Katalogfragen und der Sonderfall per Klick", async ({
         .nth(index)
         .click();
     }
-    await expect(page.getByRole("log")).toContainText("KI-Antwort");
+    await expect(page.getByRole("log")).toContainText("Vorbereitete Antwort");
     if (index === 12)
       await expect(
         page.getByRole("button", { name: "Anfrage vorbereiten" }),
