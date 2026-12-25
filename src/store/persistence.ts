@@ -18,6 +18,7 @@ import {
   PERSONAL_KINDS,
   validDueAt,
   validJobHours,
+  validRevision,
   validTitle,
 } from "./validation";
 
@@ -165,7 +166,7 @@ function readOwnEntries(value: Record<string, unknown>) {
   const coursework = Array.isArray(value.coursework)
     ? value.coursework.flatMap((item: unknown): Coursework[] => {
         if (!isRecord(item)) return [];
-        const { id, moduleId, title, dueAt, status } = item;
+        const { id, moduleId, title, dueAt, status, revision } = item;
         if (
           typeof id !== "string" ||
           typeof moduleId !== "string" ||
@@ -181,6 +182,7 @@ function readOwnEntries(value: Record<string, unknown>) {
             title: title.trim(),
             status: status as CourseworkStatus,
             ...(dueAt ? { dueAt } : {}),
+            ...(validRevision(revision) ? { revision } : {}),
           },
         ];
       })
@@ -188,7 +190,7 @@ function readOwnEntries(value: Record<string, unknown>) {
   const personal = Array.isArray(value.personalDeadlines)
     ? value.personalDeadlines.flatMap((item: unknown): PersonalDeadline[] => {
         if (!isRecord(item)) return [];
-        const { id, title, dueAt, kind, moduleId } = item;
+        const { id, title, dueAt, kind, moduleId, revision } = item;
         if (
           typeof id !== "string" ||
           !validTitle(title) ||
@@ -203,6 +205,7 @@ function readOwnEntries(value: Record<string, unknown>) {
             dueAt,
             kind: kind as PersonalDeadlineKind,
             ...(typeof moduleId === "string" ? { moduleId } : {}),
+            ...(validRevision(revision) ? { revision } : {}),
           },
         ];
       })

@@ -198,6 +198,7 @@ function agenda(state: DemoState): AgendaItem[] {
     origin: "personal",
     moduleId: entry.moduleId,
     sourceId: entry.id,
+    revision: entry.revision,
   }));
   const coursework: AgendaItem[] = state.coursework.flatMap((item) =>
     item.dueAt && item.status === "open"
@@ -210,6 +211,7 @@ function agenda(state: DemoState): AgendaItem[] {
             origin: "coursework" as const,
             moduleId: item.moduleId,
             sourceId: item.id,
+            revision: item.revision,
           },
         ]
       : [],

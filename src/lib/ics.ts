@@ -68,6 +68,9 @@ export function deadlinesToIcs(deadlines: (Deadline | AgendaItem)[]): string {
       `UID:${encodeURIComponent(deadline.id)}@studicompass.example`,
       `DTSTAMP:${utc(DEMO_NOW)}`,
     );
+    // RFC 5546 §2.1.5: a higher SEQUENCE marks the newer version of the same UID; missing means 0.
+    if ("revision" in deadline && deadline.revision)
+      lines.push(`SEQUENCE:${deadline.revision}`);
     if (DATE_ONLY.test(deadline.dueAt)) {
       lines.push(
         `DTSTART;VALUE=DATE:${(deadline.startsAt ?? deadline.dueAt).slice(0, 10).replaceAll("-", "")}`,

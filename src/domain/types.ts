@@ -213,6 +213,8 @@ export interface Coursework {
   /** Date only ("2027-01-29"); optional. */
   dueAt?: string;
   status: CourseworkStatus;
+  /** How often title or date changed after creation; the calendar export writes it as SEQUENCE. Missing = 0. */
+  revision?: number;
 }
 /** Whether the exam may be taken (DR-13); "none" when no Prüfungsvorleistung is entered. */
 export type ExamAdmission = "none" | "open" | "admitted" | "notAdmitted";
@@ -227,6 +229,8 @@ export interface PersonalDeadline {
   dueAt: string;
   kind: PersonalDeadlineKind;
   moduleId?: string;
+  /** How often title or date changed after creation; the calendar export writes it as SEQUENCE. Missing = 0. */
+  revision?: number;
 }
 
 /** One entry of the deadline list: channel deadlines and own entries side by side (P5-13). */
@@ -243,6 +247,8 @@ export interface AgendaItem {
   examId?: string;
   /** Id of the own entry or Prüfungsvorleistung, for editing. */
   sourceId?: string;
+  /** Revision of the own entry, see PersonalDeadline. */
+  revision?: number;
 }
 
 /** A link to a course that Niklas adds himself (P5-12); only http(s) addresses. */
