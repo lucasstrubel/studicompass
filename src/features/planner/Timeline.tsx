@@ -49,7 +49,7 @@ import type {
   TimelineModule,
   TimelineStatus,
   TimelineTerm,
-} from "@/store/selectors";
+} from "@/store/timeline-selectors";
 
 const STATUS: Record<
   TimelineStatus,

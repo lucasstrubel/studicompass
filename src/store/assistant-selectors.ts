@@ -7,10 +7,10 @@ import { DEMO_NOW } from "@/config/demo";
 import { formatGrade, formatShortDateTime } from "@/lib/format";
 import type { AssistantEntry } from "@/domain/types";
 import type { DemoState } from "./state";
+import { selectDecision } from "./decision-selectors";
 import {
   selectAcademicState,
   selectBasePlan,
-  selectDecision,
   selectProgress,
 } from "./selectors";
 

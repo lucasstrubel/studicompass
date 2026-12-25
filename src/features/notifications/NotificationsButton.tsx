@@ -14,7 +14,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/EmptyState";
 import { CitationList } from "@/components/common/CitationList";
 import { useDemoStore } from "@/composition";
-import { selectNotifications, selectRulesById } from "@/store/selectors";
+import { selectNotifications } from "@/store/notification-selectors";
+import { selectRulesById } from "@/store/selectors";
 import { formatDateTime } from "@/lib/format";
 
 const ICONS = {

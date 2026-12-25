@@ -25,12 +25,14 @@ import type { Citation, PlanOverride, Term } from "@/domain/types";
 import { demoStore } from "@/composition";
 import {
   selectAcademicState,
-  selectCanMove,
-  selectMoveTargets,
   selectProgress,
   selectRulesById,
-  selectTimeline,
 } from "@/store/selectors";
+import {
+  selectCanMove,
+  selectMoveTargets,
+  selectTimeline,
+} from "@/store/timeline-selectors";
 import { useDemoStore } from "@/composition";
 import {
   SimulationResultDialog,

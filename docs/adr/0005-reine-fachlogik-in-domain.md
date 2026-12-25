@@ -39,7 +39,7 @@ Wir legen die gesamte Fachlogik als reine TypeScript-Funktionen in `src/domain` 
 - Mehr Struktur als nötig für einen kleinen Prototyp: Fachmodell (`types.ts`, 311 Zeilen), Selektoren, die Daten für die Fachlogik zusammensetzen.
 - Die Regel ist eine Konvention; ohne eigene Prüfung fällt ein Verstoß nicht auf.
 - Die Auslegung der StuPO ist dennoch auf zwei Orte verteilt: Zahlen im Code der Fachlogik, Texte und Parameter in `src/data/rules.ts` ([Architektur-Übung 1.2](../uebungen/architektur.md#12-den-schnitt-an-zwei-änderungen-prüfen)).
-- Einzelne Module wachsen groß (`projection.ts`, 530 Zeilen), weil die Prognose viele Regeln zusammenführt.
+- Einzelne Module wachsen groß (`projection.ts`, bis zum 25.12.2026 rund 530 Zeilen), weil die Prognose viele Regeln zusammenführt.
 
 ## Erfahrungen
 
@@ -48,6 +48,7 @@ Wir legen die gesamte Fachlogik als reine TypeScript-Funktionen in `src/domain` 
 - Am 12.12.2026 kamen zwei Regeln hinzu: Die Oberfläche nimmt aus `src/services` nur Typen, und kein Modul in `src` ist Teil eines Importzyklus, Typ-Importe eingeschlossen. Der Zyklustest ist grün, nachdem der bekannte Zyklus zwischen Store und Selektoren (Befund A-4) mit `src/store/state.ts` aufgelöst wurde. Die Liste der bekannten Verstöße ist leer, seit die Kanalbeschriftungen in `src/domain/channels.ts` liegen (Befund T-1).
 - Ebenfalls seit dem 12.12.2026 liegen Regelparameter als Konstanten in der Fachlogik ([ADR 0007](0007-regelparameter-in-der-fachlogik.md)); `src/data/rules.ts` importiert sie. Das ist die erlaubte Richtung Daten → Fachlogik.
 - Ein Mutationstest mit Stryker (`npm run mutation`) misst, wie viele eingebaute Fehler die Tests der Fachlogik finden ([Testkonzept, Abschnitt 11](../testkonzept.md#11-wirksamkeit-der-tests-mutationstest)). Das geht nur, weil die Fachlogik ohne Oberfläche und Store testbar ist: Ein Lauf über alle Mutanten dauert wenige Minuten.
+- Am 25.12.2026 wurde die Prognose in Teilberechnungen zerlegt (`plan-placement.ts`, `plan-milestones.ts`, `plan-consequences.ts`). Weil die Fachlogik rein ist, ließ sich das alte Modul direkt mit dem neuen vergleichen: 30.000 erzeugte Studienstände ergaben dieselben Pläne und Fehlermeldungen.
 
 ## Überprüfen, wenn
 

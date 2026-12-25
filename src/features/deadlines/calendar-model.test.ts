@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { AgendaItem } from "@/domain/types";
 import { createMockServices } from "@/services/mock";
 import { createDemoStore } from "@/store/demo-store";
-import { selectAcademicState, selectAgenda } from "@/store/selectors";
+import { selectAgenda } from "@/store/deadline-selectors";
+import { selectAcademicState } from "@/store/selectors";
 import {
   addCalendarDays,
   calendarDay,

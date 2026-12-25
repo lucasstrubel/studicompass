@@ -9,7 +9,10 @@ package "src/domain" {
   component "progress\nbestanden, ECTS Ist/Soll,\nVersuche, offene Grundstudiums-\nprüfungen (DR-1, 2, 5–8)" as progress
   component "rules\nAmpel (DR-3, DR-7), Regelkonstanten\n(ADR 0007), nächstes Angebot (DR-4)" as rules
   component "channels\nKanalliste und Kanalnamen\n(einzige Stelle)" as channels
-  component "projection\nSemesterplan bis zum Abschluss,\nMeilensteine, Folgen\n(DR-6, 11, 12)" as projection #FDEBD8
+  component "projection\nSemesterplan bis zum Abschluss,\nECTS und Ampel je Semester" as projection #FDEBD8
+  component "plan-placement\nerster Platz je Modul,\nVerschiebungen (DR-4, 15)" as placement #FDEBD8
+  component "plan-milestones\nProjekt, Praxissemester und\nalles danach (DR-6, 11)" as planmilestones #FDEBD8
+  component "plan-consequences\nFolgen mit Text und Schwere\n(DR-6, 7, 10, 11, 12)" as consequences #FDEBD8
   component "decision\nFolgen-Check: drei Optionen\nim Vergleich (DR-5, 8, 15)" as decision #FDEBD8
   component "grades\nNotenschnitt (DR-9)" as grades
   component "load\nBelastungsgrenze (DR-10)" as load
@@ -24,10 +27,16 @@ decision --> projection
 decision --> progress
 decision --> rules
 decision --> terms
+projection --> placement
+projection --> planmilestones
+projection --> consequences
 projection --> progress
 projection --> rules
-projection --> terms
-projection --> load
+placement --> progress
+placement --> rules
+consequences --> planmilestones
+consequences --> rules
+consequences --> load
 rules --> terms
 progress --> terms
 grades --> progress
@@ -41,7 +50,8 @@ note bottom of matching
 end note
 
 legend right
-  Alle Bausteine außer channels hängen zusätzlich von types ab
-  (nicht eingezeichnet). Keine Zyklen.
+  Alle Bausteine außer channels hängen zusätzlich von types ab,
+  projection und plan-* außerdem von terms und plan-terms
+  (gemeinsame Semesterrechnung); nicht eingezeichnet. Keine Zyklen.
 endlegend
 @enduml
