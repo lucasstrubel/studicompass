@@ -2,7 +2,7 @@
 
 Anleitung für den Usability-Test aus dem [Testkonzept, Abschnitt 12](testkonzept.md#12-validierung-usability-test). Sie ist so geschrieben, dass eine Person den Test ohne weitere Vorbereitung durchführen kann: Vorbereitung, Text zum Vorlesen, Aufgaben mit erwarteter Lösung, Bogen zum Mitschreiben und Auswertung.
 
-Stand: 25.12.2026. Der Test ist vorbereitet, aber **noch nicht durchgeführt** (Befund T-2). Ergebnisse trägt die durchführende Person in Abschnitt 10 ein.
+Stand: 25.12.2026. Der Test wurde vorbereitet, aber **nicht durchgeführt**, und das Projekt ist ohne ihn abgeschlossen. Es gibt keine Ergebnisse; ob Außenstehende die Folgen verstehen, ist nicht belegt (Befund T-2). Der Leitfaden bleibt als Vorlage stehen, falls jemand den Test später durchführt.
 
 ## Inhalt
 
@@ -326,7 +326,7 @@ Jedes beobachtete Problem bekommt eine Schwere nach Nielsen. Gleiche Probleme be
 
 ## 10 Ergebnis
 
-Noch nicht durchgeführt. Nach der Testreihe hier eintragen.
+Nicht durchgeführt, deshalb leer. Wer den Test später durchführt, trägt die Ergebnisse hier ein.
 
 | Aufgabe                  | gelöst | teilweise | mit Hilfe | nicht gelöst | Zeit (Median) | SEQ (Median) | Kriterium |
 | ------------------------ | -----: | --------: | --------: | -----------: | ------------: | -----------: | --------- |

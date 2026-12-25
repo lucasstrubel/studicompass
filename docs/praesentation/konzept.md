@@ -2,6 +2,8 @@
 
 Stand: 08.11.2026 (App-Stand `3819e9d`, echte StuPO integriert) · Termin: Fr, 13.11.2026 · **15 Minuten, ein Sprecher, vor Ort, keine Abgabe**
 
+**Nachtrag 25.12.2026:** Konzept und Folien zeigen den Stand der Präsentation. Die dort genannten nächsten Schritte wurden nicht umgesetzt: Der Usability-Test ist vorbereitet, aber nicht durchgeführt ([Leitfaden](../usability-test.md)), und die Anbindung von Moodle und Mail wurde verworfen ([ADR 0010](../adr/0010-moodle-schluessel.md), [ADR 0011](../adr/0011-verbindungsaufbau-je-kanal.md)).
+
 **Grundlagen:** Vorlesungen 01–05 · Miro-Board „PVL1" · `claude/StudiCompass-Konzept.md` · „Erkenntnisse aus der Nutzerforschung" · Repo `lucasstrubel/studicompass` (Daten, Regeln, Testszenarien) · Teamrunde und Befundliste vom 28.10. (Git-History, Commit `7e23f87`, `docs/evaluation/`)
 
 ---
