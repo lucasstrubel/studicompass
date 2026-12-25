@@ -1,11 +1,16 @@
 import { APP_NAME, DEMO_NOW } from "@/config/demo";
 import type { AgendaItem, Deadline } from "@/domain/types";
 import { CHANNEL_LABELS } from "@/domain/channels";
+import { zonedInstant } from "./zoned-time";
 
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** RFC 5545 §3.3.11: escapes separators and line breaks; other control characters except tab are not allowed. */
 function escapeText(value: string) {
   return value
     .replaceAll("\\", "\\\\")
     .replace(/\r\n|\r|\n/g, "\\n")
+    .replace(/[^\P{Cc}\t]/gu, "")
     .replaceAll(";", "\\;")
     .replaceAll(",", "\\,");
 }
@@ -33,6 +38,12 @@ function fold(value: string) {
   }
   return [...lines, line].join("\r\n");
 }
+/** A start without a time begins at German midnight, not at midnight UTC. */
+function startInstant(value: string) {
+  return DATE_ONLY.test(value)
+    ? (zonedInstant(value, "00:00") ?? value)
+    : value;
+}
 function followingDay(value: string) {
   return new Date(Date.parse(`${value}T00:00:00Z`) + 86400000)
     .toISOString()
@@ -40,7 +51,10 @@ function followingDay(value: string) {
     .replaceAll("-", "");
 }
 
-/** RFC 5545: timed deadlines are UTC instants; date-only deadlines are inclusive all-day events. */
+/**
+ * RFC 5545: timed deadlines are UTC instants; date-only deadlines are inclusive all-day events. The due date
+ * decides which of the two, and the start follows, because DTSTART and DTEND must have the same type.
+ */
 export function deadlinesToIcs(deadlines: (Deadline | AgendaItem)[]): string {
   const lines = [
     "BEGIN:VCALENDAR",
@@ -54,14 +68,14 @@ export function deadlinesToIcs(deadlines: (Deadline | AgendaItem)[]): string {
       `UID:${encodeURIComponent(deadline.id)}@studicompass.example`,
       `DTSTAMP:${utc(DEMO_NOW)}`,
     );
-    if (/^\d{4}-\d{2}-\d{2}$/.test(deadline.dueAt)) {
+    if (DATE_ONLY.test(deadline.dueAt)) {
       lines.push(
-        `DTSTART;VALUE=DATE:${(deadline.startsAt ?? deadline.dueAt).replaceAll("-", "")}`,
+        `DTSTART;VALUE=DATE:${(deadline.startsAt ?? deadline.dueAt).slice(0, 10).replaceAll("-", "")}`,
         `DTEND;VALUE=DATE:${followingDay(deadline.dueAt)}`,
       );
     } else if (deadline.startsAt)
       lines.push(
-        `DTSTART:${utc(deadline.startsAt)}`,
+        `DTSTART:${utc(startInstant(deadline.startsAt))}`,
         `DTEND:${utc(deadline.dueAt)}`,
       );
     else lines.push(`DTSTART:${utc(deadline.dueAt)}`);
