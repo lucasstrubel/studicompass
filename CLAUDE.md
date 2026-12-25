@@ -57,7 +57,7 @@ src/
 public/praesentation/   reveal.js-Folien für SE2 (statisch, nicht von Vite gebaut); Quelle: docs/praesentation/konzept.md
 docs/                   PROZESS.md (Entstehung, für Besucher des Repos), TECHNIK.md (technische Details), img/ (Screenshots fürs README)
                         studienleistung/ (Einstieg SE2 Teil 2), architektur/arc42.md, adr/, testkonzept.md, uebungen/,
-                        sicherheit/ (bedrohungsanalyse.md für die geplante Moodle-Anbindung, sicherheitskonzept.md),
+                        sicherheit/ (bedrohungsanalyse.md für die verworfene Moodle-Anbindung, ADR 0010, sicherheitskonzept.md),
                         definition-of-done.md, usability-test.md, diagramme/ (PlantUML + SVG);
                         neben jedem Dokument seine PDF (aus `npm run docs:pdf`, nie von Hand bearbeiten)
 .github/workflows/      check.yml: `npm run check`, `npm run coverage`, `npm audit` und `npm run e2e` bei jedem PR und auf main;

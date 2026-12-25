@@ -1,6 +1,6 @@
 # ADR NNNN: Titel der Entscheidung
 
-**Status:** vorgeschlagen | angenommen (TT.MM.JJJJ) | veraltet | abgelöst durch [ADR n](nnnn-titel.md)
+**Status:** vorgeschlagen | angenommen (TT.MM.JJJJ) | abgelehnt (TT.MM.JJJJ) | veraltet | abgelöst durch [ADR n](nnnn-titel.md)
 
 ## Kontext
 

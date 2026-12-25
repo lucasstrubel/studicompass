@@ -1,6 +1,6 @@
 # ADR 0011: Eigenes Interface für den Verbindungsaufbau
 
-**Status:** vorgeschlagen (22.12.2026). Zu entscheiden, bevor der erste echte Kanal angebunden wird; ergänzt [ADR 0001](0001-service-interface-je-kanal.md).
+**Status:** abgelehnt (25.12.2026), vorgeschlagen am 22.12.2026. Es wird kein echter Kanal angebunden, damit gibt es für das Interface keinen Nutzer. Die Lücke in [ADR 0001](0001-service-interface-je-kanal.md) bleibt beschrieben.
 
 ## Kontext
 
@@ -21,9 +21,23 @@ Kräfte:
 
 ## Entscheidung
 
-Vorgeschlagen ist Option 3: Ein Kanal, der einen Zugang braucht, implementiert neben seinem Service-Interface ein Interface `ChannelConnection` mit `connect(credentials)`, `disconnect()` und einem Stand (`disconnected`, `connected`, `expired`). Der Zugang bleibt in der Implementierung des Kanals. Fehler übersetzt sie in Fehlerarten, die für alle Kanäle gelten.
+Wir führen `ChannelConnection` nicht ein, weil wir weder Moodle noch die Hochschul-Mail anbinden (25.12.2026):
+
+- **Moodle:** Der Zugang hängt an der Hochschule, die Gründe stehen in [ADR 0010](0010-moodle-schluessel.md#ablehnung-25122026).
+- **Hochschul-Mail:** Das Postfach ist über IMAP erreichbar, das ein Browser nicht spricht, und die Anmeldung braucht das [normale Passwort des Hochschul-Kontos](https://www.cit.hs-mannheim.de/service/e-mail-dienste-kalender/studierende-mailclients/smartphone.html). Öffentlich betrieben müsste ein Server von StudiCompass die Passwörter anderer annehmen. Die [Benutzerordnung der Campus IT](https://www.cit.hs-mannheim.de/campus-it/verwaltungs-und-benutzerordnung.html) verlangt, Passwörter vor anderen geheim zu halten, und untersagt automatische Weiterleitungen (§ 7 Abs. 2). Die lokale Brücke in `archive/v1.1.0` umgeht das, nützt aber nur, wer die App selbst startet.
+
+Ein Interface ohne Implementierung wäre Vorarbeit auf Verdacht, gestützt auf einen einzigen Versuch.
+
+**Der Vorschlag vom 22.12.2026** war Option 3: Ein Kanal, der einen Zugang braucht, implementiert neben seinem Service-Interface ein Interface `ChannelConnection` mit `connect(credentials)`, `disconnect()` und einem Stand (`disconnected`, `connected`, `expired`). Der Zugang bleibt in der Implementierung des Kanals. Fehler übersetzt sie in Fehlerarten, die für alle Kanäle gelten.
 
 ## Konsequenzen
+
+**Der Ablehnung**
+
+- Kein ungenutzter Code. Alle Kanäle bleiben bei `load()` und Beispieldaten.
+- Wer später einen echten Kanal anbindet, muss den Verbindungsaufbau zuerst entscheiden; dieser ADR ist dafür der Ausgangspunkt. QZ-4 bleibt bis dahin nur teilweise belegt ([ADR 0001, Erfahrungen](0001-service-interface-je-kanal.md#erfahrungen)).
+
+**Des Vorschlags, wäre er umgesetzt worden**
 
 **Positiv**
 
@@ -38,5 +52,6 @@ Vorgeschlagen ist Option 3: Ein Kanal, der einen Zugang braucht, implementiert n
 
 ## Überprüfen, wenn
 
+- doch ein echter Kanal angebunden werden soll;
 - der zweite echte Kanal angebunden wird und seine Anmeldung nicht in dieses Muster passt;
 - die Hochschule eine Anmeldung über Single Sign-on anbietet, die für mehrere Kanäle gilt.

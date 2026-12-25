@@ -1,6 +1,6 @@
 # Sicherheitskonzept StudiCompass
 
-Wie StudiCompass vor Angriffen geschützt ist, was bewusst offen bleibt und was vor einem echten Betrieb fehlt. Das Konzept wendet Security II auf das Projekt an; die Bedrohungen eines einzelnen Ausschnitts, der geplanten Anbindung an Moodle, untersucht die [Bedrohungsanalyse](bedrohungsanalyse.md). Die zugehörigen Übungen und die Liste der Befunde S-1 bis S-9 stehen in der [Security-Übung](../uebungen/security.md#3-befunde-und-folgen).
+Wie StudiCompass vor Angriffen geschützt ist, was bewusst offen bleibt und was vor einem echten Betrieb fehlt. Das Konzept wendet Security II auf das Projekt an; die Bedrohungen eines einzelnen Ausschnitts, der am 25.12.2026 verworfenen Anbindung an Moodle, untersucht die [Bedrohungsanalyse](bedrohungsanalyse.md). Die zugehörigen Übungen und die Liste der Befunde S-1 bis S-9 stehen in der [Security-Übung](../uebungen/security.md#3-befunde-und-folgen).
 
 **Stand:** 18.12.2026. Gemessene Zahlen stammen von diesem Tag; der Befehl steht jeweils dabei.
 
@@ -42,7 +42,7 @@ Die Prinzipien aus Security II (Folie 8) mit dem Beleg im Projekt. Die ersten f�
 
 | Prinzip                    | Bedeutung                                   | Bei StudiCompass                                                                                                                                                                                                                               | Wo es fehlt oder endet                                                                                |
 | -------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **minimale Rechte**        | so wenig Berechtigungen wie nötig           | Workflows laufen mit `contents: read`; nur CodeQL darf zusätzlich Befunde eintragen. `Permissions-Policy` sperrt Kamera, Mikrofon und Standort. Die Anbindung an Moodle dürfte nur lesen ([ADR 0010](../adr/0010-moodle-schluessel.md))        | Alle Laufzeit-Pakete laufen mit den vollen Rechten der Seite; der Browser kennt keine Rechte je Paket |
+| **minimale Rechte**        | so wenig Berechtigungen wie nötig           | Workflows laufen mit `contents: read`; nur CodeQL darf zusätzlich Befunde eintragen. `Permissions-Policy` sperrt Kamera, Mikrofon und Standort. Eine Anbindung an Moodle hätte nur lesen dürfen ([ADR 0010](../adr/0010-moodle-schluessel.md)) | Alle Laufzeit-Pakete laufen mit den vollen Rechten der Seite; der Browser kennt keine Rechte je Paket |
 | **sichere Voreinstellung** | ohne ausdrückliche Erlaubnis kein Zugriff   | Die Content-Security-Policy beginnt mit `default-src 'self'` und erlaubt nur Genanntes. `parseWebUrl` gibt `null` zurück, wenn eine Adresse nicht eindeutig gültig ist. Ein unbekanntes Feld im gespeicherten Stand fällt auf den Ausgangswert | `style-src` erlaubt Inline-Styles ([ADR 0009](../adr/0009-sicherheits-header-und-csp.md))             |
 | **vollständige Prüfung**   | Prüfung bei jedem Zugriff                   | Links werden beim Speichern **und** bei jedem Laden geprüft. Ein Link, der am Formular vorbei in den Speicher kam, erscheint nicht (`readCourseLink` in `persistence.ts`, Systemtest)                                                          | –                                                                                                     |
 | **offener Entwurf**        | Sicherheit hängt nicht an der Geheimhaltung | Repository, Workflows, Policy und dieses Dokument sind öffentlich. Keine Schutzmaßnahme wird dadurch schwächer                                                                                                                                 | –                                                                                                     |
@@ -293,7 +293,7 @@ Für einen echten Betrieb gälten die Grundsätze der DSGVO (Art. 5), allen vora
 - Kein Penetrationstest und keine zweite Person, die angreift. Die negativen Tests prüfen, woran wir gedacht haben.
 - Keine Aussage über Vercel, GitHub und npm; ihnen wird vertraut.
 - Kein Schutz auf einem kompromittierten Gerät.
-- Keine Freigabe für echte Daten. Vorher wären mindestens zu klären: die offenen Punkte in [ADR 0010](../adr/0010-moodle-schluessel.md), Datenschutz, eine Anmeldung über die Hochschule und ein eigenes Bedrohungsmodell je Kanal.
+- Keine Freigabe für echte Daten. Vorher wären mindestens zu klären: die Fragen an die Hochschule in [ADR 0010](../adr/0010-moodle-schluessel.md), Datenschutz, eine Anmeldung über die Hochschule und ein eigenes Bedrohungsmodell je Kanal.
 
 **Offene Entscheidungen** (Einstellungen des Repositorys, nicht im Code zu lösen):
 
